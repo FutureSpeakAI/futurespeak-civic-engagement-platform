@@ -6,16 +6,16 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "c77b43c054d585863771c8c178abfc58b3747b43ce3640f9549235a59f3a366e",
-      "files": 216
+      "sha256": "73496e50a83e9bb583fb30ad6b79cc43c2bd1b36a87f402ca853f67eecf4ea53",
+      "files": 217
     },
     "dependencies": {
       "sha256": "4f376ba85c2f4bfb46cd8ca5cd5aed638eff744bf2e13c31ee3c7ecc2daf8c69",
       "files": 10
     },
     "migrations": {
-      "sha256": "46a1481a52fb9cf688fe526c6f65593a32ef25ce8d675771ea0e7f41667a59c7",
-      "files": 31
+      "sha256": "f806e5193e34b99cf21456c3cb24ed847b81008f96ce92392377c657cf2df77f",
+      "files": 32
     },
     "configuration": {
       "sha256": "3d9ab1a2855c07d381ec0e67a71a0f54d11259178cbe2520d440c5b6a514fef1",
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "110d0e6840ca7d47879fcdbc8cbd066452b7c6f5e9d74a43f7e5e0708b152256",
+  "treeContentSha256": "7bd34350dba54acd1f16412f72d700b7c74906aee5b138d79a46fa648b06f949",
   "files": [
     {
       "path": ".dockerignore",
@@ -64,8 +64,8 @@
     },
     {
       "path": ".github/workflows/portable-membership.yml",
-      "bytes": 8137,
-      "sha256": "5da5133aa87318327d17709a3a9515053f9c74155dd19b763aa75ff193d6a91b",
+      "bytes": 8163,
+      "sha256": "55fb1427a6c0a0c717e5a88c6dee7c20e39e0884ab07ad51bca8ce2945daede6",
       "mode": "100644"
     },
     {
@@ -11451,6 +11451,12 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/migrations/032-restricted-evidence-ledger.sql",
+      "bytes": 6082,
+      "sha256": "0132a4e8790b445922aa4258d54b5486d930fdad978b8b7776e373e5ea2aa311",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/package.json",
       "bytes": 1658,
       "sha256": "4182c522b416c637886c966785b08fb4a91444542e91a4128abd29aa998a2585",
@@ -11596,8 +11602,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/eligibility.ts",
-      "bytes": 29375,
-      "sha256": "0fa1a94f40e7e54d8429aa3af961920b2ece2ea6e42675ecb371380672c81c45",
+      "bytes": 30172,
+      "sha256": "a0396d4f983b17f6958c1565b087a52b46529ae12450fea5aac1b419110c24d1",
       "mode": "100644"
     },
     {
@@ -11793,6 +11799,12 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/src/platform/restricted-evidence-ledger.ts",
+      "bytes": 1846,
+      "sha256": "e83eaf8c754bd50b495663293f5bd5506d65b21070ccb25314745ea9b897140b",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/src/platform/restricted-evidence-local.ts",
       "bytes": 5303,
       "sha256": "87ceba69c03006d07308b57de1353221d3eb654501d19c84a35048284be72080",
@@ -11800,8 +11812,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/restricted-evidence-recovery.ts",
-      "bytes": 7782,
-      "sha256": "4ea98f8eeb7d9e5c9e29e77705fd12c4d6cbf0db961709042cc1267292c58827",
+      "bytes": 7875,
+      "sha256": "c0972bdecd514375b095fbe626b351667ec10cc4d66bb59b8c29e6a7f6d137c3",
       "mode": "100644"
     },
     {
@@ -11878,8 +11890,8 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/portable-membership.mjs",
-      "bytes": 12371,
-      "sha256": "30141e5b1113337cb0591f6b473ddcd614c75a236846c6dd18fe92a39f1360b6",
+      "bytes": 15496,
+      "sha256": "c655301c80f908f41cf6709677bbdc93f975d4f07da6ca5113eeeb8e1f9760c6",
       "mode": "100644"
     },
     {
@@ -12696,6 +12708,12 @@
       "path": "docs/RESTRICTED-EVIDENCE-FOUNDATION.md",
       "bytes": 4445,
       "sha256": "9407b82c3383150e5d0de49f93e4dce39bf679330aaa0254285f8d1e22b559b1",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/RESTRICTED-EVIDENCE-LEDGER.md",
+      "bytes": 1916,
+      "sha256": "000c598814542cb3b13b8926ce371325aee8790b6c3c7d221dd1f09507e3a4e7",
       "mode": "100644"
     },
     {

@@ -113,6 +113,7 @@ export async function restoreEvidence(options:{
   for(const [id,old] of before){
     const latest=after.get(id);
     if(!latest) refuse("Current ledger omitted an earlier evidence reference");
+    if(latest.expiresAt>old.expiresAt) refuse("Current ledger extended evidence retention");
     if((old.state==="deleted"||old.state==="expired")&&latest.state!=="deleted"&&latest.state!=="expired")
       refuse("Current ledger attempted to resurrect inactive evidence");
   }

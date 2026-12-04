@@ -136,6 +136,7 @@ jobs:
           printf '%s' '{"rules":{"years":[],"participationRequired":false,"residencyRequired":true,"municipality":"Example region","party":"Example association"},"reason":"Synthetic residency fixture policy"}' >"$FIXTURE/policy.json"
           (cd "$WORKSPACE/scripts"; node --import tsx configure-eligibility-policy.mts "$FIXTURE/policy.json")
           start_app "$WORKSPACE"
-          node "$WORKSPACE/artifacts/api-server/tests/integration/portable-membership.mjs"
+          cd "$WORKSPACE/artifacts/api-server"
+          node --import tsx tests/integration/portable-membership.mjs
           SH
           sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env -i PATH="$2" FIXTURE="$3" WORKSPACE="$4" PG_BIN="$5" BACKEND="$6" GITHUB_ACTIONS=true bash "$3/run.sh"' _ "$(id -un)" "$PATH" "$FS_RUNTIME_FIXTURE" "$GITHUB_WORKSPACE" "$pg_bin" "$BACKEND"

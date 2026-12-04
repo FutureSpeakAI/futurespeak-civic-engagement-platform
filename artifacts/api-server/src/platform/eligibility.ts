@@ -83,7 +83,8 @@ export async function expireEligibilitySources(){
     await audit(null,"eligibility-expired",a.id,{},c);
   });
   const tombstones=await query(`SELECT s.* FROM eligibility_sources s JOIN eligibility_applications a ON a.id=s.application_id
-    WHERE s.state='deleted' OR s.upload_expires_at<now() LIMIT 100`);
+    WHERE s.state='deleted' OR (s.upload_expires_at<now() AND (s.state='pending' OR s.staging_key NOT LIKE 'portable/%'))
+    ORDER BY CASE WHEN s.state IN ('pending','deleted') THEN 0 ELSE 1 END,s.upload_expires_at,s.id LIMIT 100`);
   for(const candidate of tombstones)await transaction(async c=>{
     await query("SELECT id FROM eligibility_applications WHERE id=$1 FOR UPDATE",[candidate.application_id],c);
     const [s]=await query("SELECT * FROM eligibility_sources WHERE id=$1 FOR UPDATE",[candidate.id],c);
@@ -92,8 +93,13 @@ export async function expireEligibilitySources(){
     if(s.state!=="deleted"&&!expired)return;
     await removeSource(s.staging_key);
     if(s.state==="pending"&&expired)await removeSource(sealedKey(s.staging_key));
-    if(["deleted","pending"].includes(s.state)&&expired)
+    if(["deleted","pending"].includes(s.state)&&expired){
+      // Storage deletion succeeded first. Retain a durable portable tombstone
+      // through the DB trigger before removing the transient upload row.
+      if(s.state==="pending"&&portableKey(s.staging_key))
+        await query("UPDATE eligibility_sources SET state='deleted',object_key=NULL,sealed_sha256=NULL,sealed_bytes=NULL WHERE id=$1",[s.id],c);
       await query("DELETE FROM eligibility_sources WHERE id=$1",[s.id],c);
+    }
   });
   const detached=await query(`SELECT j.source_id,j.upload_expires_at,s.state,s.application_id
     FROM eligibility_upload_cleanup j LEFT JOIN eligibility_sources s ON s.id=j.source_id
@@ -371,16 +377,21 @@ eligibilityRouter.get("/eligibility/evidence/:id",async(req,res)=>{
   const params=GetEligibilityEvidenceParams.parse(req.params);
   const who=await actor(req);requireActor(who);assert(who.status==="active",403,"This account is restricted.");
   await expireEligibilitySources();
-  await transaction(async c=>{
+  const result=await transaction(async c=>{
     const [s]=await query(`SELECT s.*,a.user_id,a.status AS application_status FROM eligibility_sources s
       JOIN eligibility_applications a ON a.id=s.application_id WHERE s.id=$1 FOR UPDATE OF a,s`,[params.id],c);
     assert(s&&s.state==="ready"&&s.object_key&&new Date(s.expires_at)>new Date()&&["draft","submitted"].includes(s.application_status),404,"Source evidence is unavailable or deleted.");
     if(s.user_id!==who.id)await assigned(who,s.application_id,c);else await applicant(who);
     // Never redirect to a transferable signed download URL.
     const bytes=await readSource(s);
-    await audit(who.id,"eligibility-evidence-read",s.application_id,{},c);
-    res.set({"Cache-Control":"private, no-store","Content-Disposition":'inline; filename="redacted-evidence"',
-      "X-Robots-Tag":"noindex, nofollow, noarchive","Content-Security-Policy":"default-src 'none'; sandbox"});
-    res.type(s.content_type).send(bytes);
+    try{
+      await audit(who.id,"eligibility-evidence-read",s.application_id,{},c);
+      return {bytes,contentType:s.content_type};
+    }catch(error){bytes.fill(0);throw error;}
   });
+  // Commit the authorization/audit transaction before releasing the response.
+  // A failed audit commit must never send evidence to the client.
+  res.set({"Cache-Control":"private, no-store","Content-Disposition":'inline; filename="redacted-evidence"',
+    "X-Robots-Tag":"noindex, nofollow, noarchive","Content-Security-Policy":"default-src 'none'; sandbox"});
+  res.type(result.contentType).send(result.bytes);
 });
