@@ -6,8 +6,8 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "95285e7397ea58cd6130624fffbbafcb3c7e948bed7d41e2ae5fe0c4e6671973",
-      "files": 211
+      "sha256": "cbfbff933d4e88f4e3f7fc3a2bb59e7d0065801fc4a57486eceabbaec9af4ddd",
+      "files": 218
     },
     "dependencies": {
       "sha256": "4f376ba85c2f4bfb46cd8ca5cd5aed638eff744bf2e13c31ee3c7ecc2daf8c69",
@@ -18,11 +18,11 @@
       "files": 30
     },
     "configuration": {
-      "sha256": "3d9ab1a2855c07d381ec0e67a71a0f54d11259178cbe2520d440c5b6a514fef1",
+      "sha256": "658214f4e0aa4965c94da0b9d9409a0a4756de4ca61cec2c4167f89b08aa20c5",
       "files": 16
     },
     "helpers": {
-      "sha256": "acfdf8b057c0b191ca9eb3cb7dd5b6f63450301bc947afe4d101e4de9382dc4c",
+      "sha256": "468144d9ca636d2e00235e1f706c0627a548168d90dae85655b45ace6149817b",
       "files": 15
     },
     "assets": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "f55ce48c7cbf36601bb0c0ee70506ad921fd58fd2102ec883c679147d67c0d93",
+  "treeContentSha256": "fd7081789a2d84dfb38e4c19faddf91805cfda2ad50df64cfebe92f11d9fc35a",
   "files": [
     {
       "path": ".dockerignore",
@@ -40,14 +40,20 @@
     },
     {
       "path": ".env.example",
-      "bytes": 2092,
-      "sha256": "31ad70262f9beb23e3e8c0e2cd991624689672597da9bdc3d7132c50685fdbd3",
+      "bytes": 3376,
+      "sha256": "953188c8bec12f821bf44ed2f3fa503d9058f0115a95ad4d06957d43bd49d094",
       "mode": "100644"
     },
     {
       "path": ".github/README.md",
       "bytes": 274,
       "sha256": "3a90ea16dc5205b0044f0ce61f94402428a8eb179b7e151d62d2197eb00baa95",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 7381,
+      "sha256": "545ad7c19fb7e16d51dfbd374adcf90de6c7c09f46f308646d798f5f15ab9d23",
       "mode": "100644"
     },
     {
@@ -58,8 +64,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 1505,
-      "sha256": "dcd5854c7266d428974365fe5053d21130d33643de00dff32fcca080bf70c168",
+      "bytes": 2508,
+      "sha256": "513f93f3410bf63a7c41eb7e2563c82ed2ca2648b6ad6ad75ecc82d960ef0c4c",
       "mode": "100644"
     },
     {
@@ -11224,8 +11230,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5193,
-      "sha256": "fcb8033c2e18813517f426f78406655ec2d1da2ee800daf48c6133b54933dc6e",
+      "bytes": 5966,
+      "sha256": "28f6b94e3d0eaab4cf97bca637a74a6556b46f0e1a63c6610b6877d780b3f446",
       "mode": "100644"
     },
     {
@@ -11446,8 +11452,8 @@
     },
     {
       "path": "artifacts/api-server/src/lib/logger.ts",
-      "bytes": 649,
-      "sha256": "9fe3d03af80e393c77289b38ada286799903bb6700458d5a609ab3abf219ee76",
+      "bytes": 716,
+      "sha256": "3553a433a4e2fc245c8cbfd29cf1d676a4f1a8b2b4dde35923a3a7c99cf1faed",
       "mode": "100644"
     },
     {
@@ -11458,8 +11464,8 @@
     },
     {
       "path": "artifacts/api-server/src/operations-cli.ts",
-      "bytes": 14632,
-      "sha256": "810db707a14c0f48b43311a9df2214b15d33e54fcc464a287d19756c926e15c6",
+      "bytes": 17474,
+      "sha256": "6d4b5f95112eda68a714a4fc7f8497087fb51161b63d712588015f25bf7cf331",
       "mode": "100644"
     },
     {
@@ -11553,15 +11559,21 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/src/platform/eligibility-storage-replit.ts",
+      "bytes": 1651,
+      "sha256": "ddd0563c40be4dd922479face470ccb16a0d5346b87cacc6e2d5bd7bee4640b2",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/src/platform/eligibility-storage.ts",
-      "bytes": 4057,
-      "sha256": "3c4003d24759dc07d49827932fd4338d9306e0dd7eaddb2f78b9525cf24fd7f6",
+      "bytes": 6414,
+      "sha256": "b9ba5db4117d277afc092cd7361ced495167935d09307f520a44873a517b95ae",
       "mode": "100644"
     },
     {
       "path": "artifacts/api-server/src/platform/eligibility.ts",
-      "bytes": 20356,
-      "sha256": "b036585c80a0046958820a0cfe796d70ecfff99f402ca02cbd236b828cd8a301",
+      "bytes": 23727,
+      "sha256": "b8f05e390af0823ef2268ab121153a29c62d9646c908f3ed25f972f522f1db4a",
       "mode": "100644"
     },
     {
@@ -11751,6 +11763,42 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/src/platform/restricted-evidence/contracts.ts",
+      "bytes": 2574,
+      "sha256": "96648d5d67ddcc7d17d203f9c56e303446f5ac5170c89272f6abfe98df8d46dd",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restricted-evidence/keyring.ts",
+      "bytes": 2635,
+      "sha256": "d22300b731ad62e81ae452efd75229ce96e7021bea6f1259d5b6d7f45c06fc80",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restricted-evidence/local-store.ts",
+      "bytes": 10085,
+      "sha256": "13e8ee294c14442d2c48db18db7d039a4453e189b413135bcca3601af45d0db0",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restricted-evidence/recovery.ts",
+      "bytes": 8464,
+      "sha256": "4b25764a9e03628db399d4f8a93d99f856e47e74291e354810aa798ec55c714d",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restricted-evidence/s3-store.ts",
+      "bytes": 9070,
+      "sha256": "6bf71c0205e1f9dea2d992d1ebafc2fd55ceb486b9b9aacd7077a5b956250039",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restricted-evidence/vault.ts",
+      "bytes": 14151,
+      "sha256": "17e214f49e1096452a093143224c515d54e3ee250926e1fd67751b6008108749",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/src/platform/routes.ts",
       "bytes": 18295,
       "sha256": "8ec6e2fd04925cd7a560495aa25e5fc0609f3c47e42abebb2af3fd6dd791c1e7",
@@ -11808,6 +11856,66 @@
       "path": "artifacts/api-server/src/routes/index.ts",
       "bytes": 171,
       "sha256": "957c7d2e44a720dc48ffc511a738c57bb7659a3ab273c8b64b919a9d2a06b232",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/evidence-adapters.test.ts",
+      "bytes": 14781,
+      "sha256": "cb1fe7cfc544aadee6b00717cfc34d8544f973a912c537b8aff46a5becdc0116",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/evidence-database.integration.ts",
+      "bytes": 22614,
+      "sha256": "caea71232a358ce9db393de6bc1026a611c43a2f35a6cb384769be4e87bdcbd0",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/evidence-facade.test.ts",
+      "bytes": 15562,
+      "sha256": "6e763b0ff715a1accb04d7887de641d2bec6633f33785bc8c693ebba95627867",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/evidence-recovery.test.ts",
+      "bytes": 8589,
+      "sha256": "d4cff2bd4d80c88b0f007d7aaef485062bc7e039fddfd0cb6b701c403d86add9",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/evidence-routes.test.ts",
+      "bytes": 1313,
+      "sha256": "68aa113e32ed3c0effbee6f442a7ea2bd84b8b4c2cf1acb939ebf84dcc923131",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/evidence-s3.integration.ts",
+      "bytes": 12814,
+      "sha256": "c538b8cd4f58f0126037d0a7f4836d541e66713b5121b318bfb6d445cc72678d",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/evidence-vault.test.ts",
+      "bytes": 28785,
+      "sha256": "4597510a24b4237153299c349cd0c1d67d2aa1121d9e9cd168cd13fc66bf7712",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/fixtures/evidence-database-network.mjs",
+      "bytes": 862,
+      "sha256": "9b2e377b1023d1031b14d52a789ab026cf428a16f2a1dc32e22ee6ecbe88b711",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/fixtures/evidence-router.fixture.mjs",
+      "bytes": 15077,
+      "sha256": "54f0e3fc86036f6ff60c805019becd3b6b6fa128457a16288a99a8af444fb945",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/logger-paths.test.ts",
+      "bytes": 1661,
+      "sha256": "cb69cd486eb0080bf5811ade62f3428fd54019f058672901973e622c049a44a0",
       "mode": "100644"
     },
     {
@@ -12525,9 +12633,15 @@
       "mode": "100644"
     },
     {
+      "path": "docs/ARCHITECTURE-DELTA.md",
+      "bytes": 3826,
+      "sha256": "f0a33f28b2a473781093ac1f0436a9e4cbe03f1d97086be35de681f5fbf2300a",
+      "mode": "100644"
+    },
+    {
       "path": "docs/ARCHITECTURE.md",
-      "bytes": 9293,
-      "sha256": "40ea4b2e6c63eb91c590dc8585ada00878662c5e1ec4e178caa40119ab545a7a",
+      "bytes": 11009,
+      "sha256": "56abf9d6f9758f66e8fef13ce04e8a7c567b3eeb77b603be1ba77af4e506f989",
       "mode": "100644"
     },
     {
@@ -12540,6 +12654,12 @@
       "path": "docs/DEVELOPMENT.md",
       "bytes": 2621,
       "sha256": "85c04c62595281319a6d7ed4a0cb8a8d3f68a6fb0bb92ef9504b5a3ea4216606",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/EVIDENCE-SECURITY.md",
+      "bytes": 11986,
+      "sha256": "df5786adcd877e69e489393d8e88d4a4f99e185d37e8f6182527b2d21a6fb167",
       "mode": "100644"
     },
     {
@@ -12562,14 +12682,14 @@
     },
     {
       "path": "docs/OPERATIONS.md",
-      "bytes": 6861,
-      "sha256": "7c3f032a1b0e4ce91d644ddee194913e01010cf89c4d5e93ec5409b1d34ac643",
+      "bytes": 7767,
+      "sha256": "749ad25fba453dece8b5fcee57249c342a52c681e76dcfdc2a030574547d197d",
       "mode": "100644"
     },
     {
       "path": "docs/PORTABILITY.md",
-      "bytes": 3578,
-      "sha256": "48b110bcbbae6c13c7f0ee791f04b44d5ee1400d17a529e1e4a51db4ee3b27e6",
+      "bytes": 3836,
+      "sha256": "2a94714c41df9cbaddbb227e9e8f3b7ac7e5ae3eb70ca355299cf4e350b7aec8",
       "mode": "100644"
     },
     {
@@ -12585,9 +12705,15 @@
       "mode": "100644"
     },
     {
+      "path": "docs/RELEASE-STATUS.md",
+      "bytes": 5572,
+      "sha256": "f8d1fbfe1dc86b041834cffa23c077a6bf8f0ddbe4f43379b366070de92c2159",
+      "mode": "100644"
+    },
+    {
       "path": "docs/RELEASE-VERIFICATION.md",
-      "bytes": 3679,
-      "sha256": "18f7ba04c3f47117c9aba4dda8f9692c8540c1ee27bc4247068ff688e5aad541",
+      "bytes": 3900,
+      "sha256": "4381391e5abc14bdca08438a4c45e040262cf32a288ddf313b1d0d0d9164bd00",
       "mode": "100644"
     },
     {
@@ -12598,8 +12724,14 @@
     },
     {
       "path": "docs/STORAGE.md",
-      "bytes": 3341,
-      "sha256": "8565dbc6d5ec05a351ba6a16eff512581e22a2cb4daef77918cbf8d260dec768",
+      "bytes": 9674,
+      "sha256": "0a0450327baef8d39906ebd970d33fbda41dd59fefd406e6703dadbbea0f6b59",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/TEST-EVIDENCE.md",
+      "bytes": 9766,
+      "sha256": "2142d4c4e99d21c1d8a75d1aea40466ce466448072dfe87debfc4476ec163aac",
       "mode": "100644"
     },
     {
@@ -12940,14 +13072,14 @@
     },
     {
       "path": "scripts/check-selfhost.mjs",
-      "bytes": 3668,
-      "sha256": "bd60210e32d36b3a4dcebe1d96092c5af72c313f42d13491abdbc70e0cbbc3df",
+      "bytes": 4012,
+      "sha256": "70741eb55b14f0a350c4cc1b56882626458572726d042a6e763e7508c216de5f",
       "mode": "100644"
     },
     {
       "path": "scripts/check-selfhost.test.mjs",
-      "bytes": 954,
-      "sha256": "54dc022dcabc0e47943b0a9c2fb3896018045e68011b49c6e898419235dbc1ca",
+      "bytes": 1341,
+      "sha256": "f28bf68352e39216d76e056acc8f105b93a18bbcd9df3188d7d08e3e10d97762",
       "mode": "100644"
     },
     {

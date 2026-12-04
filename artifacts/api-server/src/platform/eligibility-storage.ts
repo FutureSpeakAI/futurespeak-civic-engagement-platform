@@ -1,68 +1,101 @@
-import {Client} from "@replit/object-storage";
-import sharp from "sharp";
-import {createHash} from "node:crypto";
-import {assert} from "./database";
-import {assertEligibilityIntake} from "./eligibility-intake";
+import { isAbsolute, relative, resolve, sep } from "node:path";
+import { assert, HttpError } from "./database";
+import { root } from "./config";
+import { assertEligibilityIntake } from "./eligibility-intake";
+import { EvidenceStorageError, assertEvidenceKey, type EvidenceContext } from "./restricted-evidence/contracts";
+import { EvidenceVault } from "./restricted-evidence/vault";
+import { loadEvidenceKeyring } from "./restricted-evidence/keyring";
 
-// Dedicated private namespace, never registered as general/public media.
-function file(key:string){
-  const parts=(process.env.PRIVATE_OBJECT_DIR||"").replace(/^\/+/,"").split("/");
-  assert(parts.length>1&&/^eligibility\/[a-f0-9-]{36}\/(incoming|sealed)$/.test(key),503,"Private eligibility storage is unavailable.");
-  return {bucketName:parts[0],client:new Client({bucketId:parts[0]}),name:`${parts.slice(1).join("/")}/${key}`};
+// Installed native data remains readable through its existing explicit config.
+// Never fall back to native or general media after an independent backend fails.
+export function evidenceBackend(): string {
+  return process.env.EVIDENCE_STORAGE_BACKEND || (process.env.PRIVATE_OBJECT_DIR ? "replit" : "disabled");
 }
-async function remove(key:string){
-  const f=file(key),result=await f.client.delete(f.name,{ignoreNotFound:true});
-  assert(result.ok,503,"Private source deletion failed; the operation was not completed. Retry safely.");
+function unavailable(): never { throw new HttpError(503, "Restricted evidence storage is unavailable. Intake remains closed; contact the operator."); }
+function beneath(path: string, directory: string): boolean {
+  const rel = relative(resolve(directory), resolve(path));
+  return rel === "" || (rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel));
 }
-async function read(key:string){
-  const f=file(key),stream=f.client.downloadAsStream(f.name),chunks:Buffer[]=[];let length=0;
-  try{
-    for await(const chunk of stream){length+=chunk.length;assert(length<=3145728,413,"Evidence exceeds the safe size limit.");chunks.push(Buffer.from(chunk));}
-  }finally{stream.destroy();}
-  return Buffer.concat(chunks);
+async function vault(): Promise<EvidenceVault> {
+  const backend = evidenceBackend();
+  let store;
+  if (backend === "local") {
+    const directory = process.env.EVIDENCE_LOCAL_DIR || "";
+    assert(isAbsolute(directory) && resolve(directory) === directory, 503, "Configure a dedicated absolute restricted evidence directory.");
+    const forbidden = [root, process.env.MEDIA_DIR, process.env.BACKUP_DIR].filter(Boolean) as string[];
+    assert(forbidden.every(d => !beneath(directory, d) && !beneath(d, directory)), 503, "Restricted evidence storage must be separate from source, media and backup directories.");
+    const { LocalEvidenceObjectStore } = await import("./restricted-evidence/local-store");
+    store = new LocalEvidenceObjectStore({ directory });
+  } else if (backend === "s3") {
+    const bucket = process.env.EVIDENCE_S3_BUCKET || "";
+    assert(bucket && bucket !== process.env.S3_BUCKET, 503, "Configure a dedicated restricted evidence bucket, separate from general media.");
+    assert(process.env.EVIDENCE_S3_ACCESS_KEY_ID && process.env.EVIDENCE_S3_SECRET_ACCESS_KEY, 503, "Restricted evidence requires explicit storage credentials.");
+    const { S3EvidenceObjectStore } = await import("./restricted-evidence/s3-store");
+    store = new S3EvidenceObjectStore({
+      bucket, prefix: process.env.EVIDENCE_S3_PREFIX || "", endpoint: process.env.EVIDENCE_S3_ENDPOINT || "",
+      region: process.env.EVIDENCE_S3_REGION || "", forcePathStyle: process.env.EVIDENCE_S3_FORCE_PATH_STYLE === "true",
+      credentials: { accessKeyId: process.env.EVIDENCE_S3_ACCESS_KEY_ID!, secretAccessKey: process.env.EVIDENCE_S3_SECRET_ACCESS_KEY! },
+    });
+  } else return unavailable();
+  const keyFile = process.env.EVIDENCE_KEYRING_FILE || "";
+  if (keyFile) {
+    const forbidden = [root, process.env.MEDIA_DIR, process.env.BACKUP_DIR, process.env.EVIDENCE_LOCAL_DIR].filter(Boolean) as string[];
+    assert(forbidden.every(d => !beneath(keyFile, d)), 503, "Restricted evidence keys require separate protected storage.");
+  }
+  return new EvidenceVault(store, () => loadEvidenceKeyring(keyFile));
 }
-export const eligibilityStore={
-  namespaceFingerprint(){
-    // Compare namespaces without placing the private bucket/path in a manifest.
-    const parts=(process.env.PRIVATE_OBJECT_DIR||"").replace(/^\/+/,"").split("/");
-    assert(parts.length>1,503,"Private eligibility storage is unavailable.");
-    return createHash("sha256").update(parts.join("/")).digest("hex");
+async function safe<T>(fn: () => Promise<T>): Promise<T> {
+  try { return await fn(); }
+  catch (error) {
+    if (error instanceof EvidenceStorageError) {
+      const status = error.code === "invalid" ? 400 : error.code === "conflict" ? 409 : ["expired", "deleted"].includes(error.code) ? 410 : 503;
+      throw new HttpError(status, error.message);
+    }
+    throw error;
+  }
+}
+async function legacy() { return (await import("./eligibility-storage-replit")).eligibilityStore; }
+const nativeRecoveryBlocked = (): never => { throw new HttpError(503, "Native evidence recovery requires an audited encrypted migration. No plaintext evidence backup or restore was performed."); };
+
+export const eligibilityStore = {
+  async namespaceFingerprint(): Promise<string> {
+    return safe(async () => evidenceBackend() === "replit" ? (await legacy()).namespaceFingerprint() : (await vault()).fingerprint);
   },
-  /** Trusted offline restore only; never exposed by eligibility HTTP actions. */
-  async restoreSealed(key:string,data:Buffer){
-    assert(key.endsWith("/sealed")&&data.length>0&&data.length<=3145728,400,"Invalid private evidence backup.");
-    const target=file(key);
-    const exists=await target.client.exists(target.name);
-    assert(exists.ok,503,"Private restore destination could not be checked.");
-    assert(!exists.value,409,"Private evidence restore refuses to overwrite an existing object.");
-    const saved=await target.client.uploadFromBytes(target.name,data,{compress:false});
-    assert(saved.ok,503,"Private evidence restore failed.");
-    assert((await read(key)).equals(data),503,"Private evidence restore checksum verification failed.");
-  },
-  async uploadUrl(key:string){
+  async uploadUrl(key: string): Promise<string> {
     await assertEligibilityIntake();
-    const f=file(key);
-    const response=await fetch("http://127.0.0.1:1106/object-storage/signed-object-url",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({bucket_name:f.bucketName,object_name:f.name,method:"PUT",expires_at:new Date(Date.now()+60000).toISOString()}),signal:AbortSignal.timeout(30000)});
-    assert(response.ok,503,"Private upload authorization is unavailable.");
-    const result=await response.json() as {signed_url:string};
-    return result.signed_url;
+    assertEvidenceKey(key);
+    assert(key.endsWith("/incoming"), 400, "Invalid evidence upload purpose.");
+    // Compatibility is read/delete only. Never generate a raw signed PUT.
+    if (!["local", "s3"].includes(evidenceBackend())) return unavailable();
+    await safe(vault);
+    return `/api/eligibility/evidence/${key.split("/")[1]}/upload`;
   },
-  async seal(key:string,output:string,expectedSize:number,type:string){
+  async upload(context: EvidenceContext, data: Buffer) {
     await assertEligibilityIntake();
-    const data=await read(key);
-    assert(data.length===expectedSize&&expectedSize<=3145728,400,"Evidence size does not match its declaration.");
-    const image=sharp(data,{limitInputPixels:16000000}),meta=await image.metadata().catch(()=>null);
-    const types:Record<string,string>={png:"image/png",jpeg:"image/jpeg",webp:"image/webp"};
-    assert(meta&&types[meta.format||""]===type,400,"Supply a redacted PNG, JPEG or WebP image, not an executable or another file type.");
-    // Re-encoding strips EXIF, GPS and unrelated metadata.
-    const cleaned=await image.rotate().toBuffer();
-    assert(cleaned.length<=3145728,413,"The cleaned image exceeds 3 MiB. Resize and redact it before submitting.");
-    const target=file(output),saved=await target.client.uploadFromBytes(target.name,cleaned,{compress:false});
-    assert(saved.ok,503,"Private source storage failed.");
-    // Immediately erase the original bytes, including metadata.
-    await remove(key);
+    return safe(async () => (await vault()).upload(context, data));
   },
-  read,
-  remove,
+  async seal(key: string, output: string, expectedSize: number, type: string, context: EvidenceContext) {
+    await assertEligibilityIntake();
+    assert(key === `eligibility/${context.sourceId}/incoming` && output === `eligibility/${context.sourceId}/sealed` &&
+      expectedSize === context.expectedSize && type === context.contentType, 400, "Evidence declaration does not match the application.");
+    return safe(async () => (await vault()).seal(context));
+  },
+  async read(key: string, context: EvidenceContext): Promise<Buffer> {
+    return safe(async () => evidenceBackend() === "replit" ? (await legacy()).read(key) : (await vault()).read(key, context));
+  },
+  async remove(key: string): Promise<void> {
+    return safe(async () => evidenceBackend() === "replit" ? (await legacy()).remove(key) : (await vault()).remove(key));
+  },
+  async exportSealed(key: string, context: EvidenceContext): Promise<Buffer> {
+    if (evidenceBackend() === "replit") return nativeRecoveryBlocked();
+    return safe(async () => (await vault()).exportSealed(key, context));
+  },
+  async verifyExportSealed(key: string, data: Buffer, context: EvidenceContext, sourceNamespace: string): Promise<void> {
+    if (evidenceBackend() === "replit") return nativeRecoveryBlocked();
+    return safe(async () => (await vault()).verifyExportSealed(key, data, context, sourceNamespace));
+  },
+  async restoreSealed(key: string, data: Buffer, context: EvidenceContext, sourceNamespace: string): Promise<void> {
+    if (evidenceBackend() === "replit") return nativeRecoveryBlocked();
+    return safe(async () => (await vault()).restoreSealed(key, data, context, sourceNamespace));
+  },
 };

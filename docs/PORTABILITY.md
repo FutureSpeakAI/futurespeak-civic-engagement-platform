@@ -9,9 +9,10 @@ is guaranteed. Keep your own source archive, dependency notices, lockfile, backu
 and operating instructions.
 
 Core Node/PostgreSQL hosting and persistent local general media do not require a
-Replit account. S3 general media and other providers are optional. Restricted
-evidence is the specific exception described in [storage](STORAGE.md); do not
-advertise universal active evidence intake.
+Replit account. S3 general media and other providers are optional. This development
+candidate adds separate encrypted local/S3 restricted-evidence storage; its full
+membership, policy and recovery acceptance gates remain open. Configuring storage
+does not enable active intake. See [storage](STORAGE.md).
 
 ## Four different exports
 
@@ -56,14 +57,16 @@ operator tooling, not preinstalled private content or public release data.
 Use the operations CLI with an empty isolated PostgreSQL target, empty general
 media/private storage and recovered encryption material. Verify hashes, record
 relationships, visibility, content/history, roles, suppression/consent handling and
-quarantined pending work. Native evidence requires its supported configured
-backend and a separate private namespace. Do not certify source-evidence recovery
-from decision rows alone.
+quarantined pending work. Evidence exports retain authenticated ciphertext and
+require separate recovery keys. The current CLI quarantines all restored evidence
+until current deletion-state reconciliation is implemented; it cannot certify
+active evidence recovery from a snapshot or decision rows alone.
 
 ## Supported upgrade evidence
 
 Distinguish actual earlier application execution from a populated prior-schema
 fixture. This release's verification report must name the baseline and actual
-result. A new public repository has no earlier public release; a previous neutral
-source artifact can be a local upgrade baseline without becoming a claim about a
-previous public release. Do not publish inherited private Git history to create one.
+result. The named earlier public baseline is v0.1.0 at
+`e406e93fac25957d3a639e629265f1fe1508cc8b`. A fresh upgrade from that release to this
+candidate remains a separate gate; do not substitute a synthetic prior schema or
+publish private Git history to create an earlier baseline.

@@ -1,4 +1,4 @@
-import {Router} from "express";
+import {Router,raw} from "express";
 import {z} from "zod";
 import type {PoolClient} from "pg";
 import {actor,requireActor,privileged,type Actor} from "./auth";
@@ -7,6 +7,7 @@ import {currentEligibilityPolicy,eligibilityRules} from "./eligibility-policy";
 import {eligibilityStore} from "./eligibility-storage";
 import {assertEligibilityIntake, isolatedEligibilityFixture, intakeUnavailable} from "./eligibility-intake";
 import {GetEligibilityEvidenceParams} from "@workspace/api-zod";
+import {evidenceContextFromRow,MAX_EVIDENCE_BYTES} from "./restricted-evidence/contracts";
 
 const base="prelaunch-eligibility-";
 const reasons={
@@ -164,13 +165,16 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
   if(operation==="confirm"){
     await applicant(who);
     await transaction(async c=>{
+      const lockedPolicy=await currentEligibilityPolicy(c,true);
       const a=await application(id,c);assert(a.user_id===who.id,404,"Application not found.");
       assert(a.status==="draft"&&new Date(a.expires_at)>new Date(),409,"This application cannot receive evidence.");
+      assert(a.policy_version===lockedPolicy.version,409,"The policy changed. Withdraw and apply under the current policy.");
       const [s]=await query("SELECT * FROM eligibility_sources WHERE id=$1 AND application_id=$2 FOR UPDATE",[z.string().uuid().parse(value.sourceId),id],c);
-      assert(s&&s.state==="pending",409,"Pending evidence not found.");
+      assert(s&&["pending","ready"].includes(s.state),409,"Pending evidence not found.");
       const key=`eligibility/${s.id}/sealed`;
-      await eligibilityStore.seal(s.staging_key,key,s.size,s.content_type);
+      const receipt=await eligibilityStore.seal(s.staging_key,key,s.size,s.content_type,evidenceContextFromRow({...s,user_id:a.user_id}));
       await query("UPDATE eligibility_sources SET state='ready',object_key=$2 WHERE id=$1",[s.id,key],c);
+      await audit(who.id,"eligibility-evidence-sealed",a.id,{sourceId:s.id,sha256:receipt.sha256,bytes:receipt.bytes,keyId:receipt.keyId},c);
     });
     return {ok:true,message:"Redacted evidence stored privately. No membership approval was granted."};
   }
@@ -252,20 +256,55 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
   assert(false,400,"Unknown eligibility action.");
 }
 export const eligibilityRouter=Router();
+// Authenticate, check purpose/expiry and the hard intake lock BEFORE parsing bytes.
+// No bearer upload token or transferable object URL is issued.
+eligibilityRouter.put("/eligibility/evidence/:id/upload",async(req,res,next)=>{
+  await assertEligibilityIntake();
+  const who=await applicant(await actor(req));
+  const id=z.string().uuid().parse(req.params.id);
+  const [s]=await query(`SELECT s.*,a.user_id,a.status AS application_status,a.expires_at AS application_expires_at
+    FROM eligibility_sources s JOIN eligibility_applications a ON a.id=s.application_id WHERE s.id=$1`,[id]);
+  assert(s&&s.user_id===who.id,404,"Evidence upload not found.");
+  assert(s.state==="pending"&&s.application_status==="draft"&&new Date(s.upload_expires_at)>new Date()&&
+    new Date(s.expires_at)>new Date()&&new Date(s.application_expires_at)>new Date(),409,"This evidence upload has expired or is unavailable.");
+  assert(req.get("content-type")===s.content_type&&!req.get("content-encoding"),400,"Use the declared evidence image type without transport compression.");
+  const length=req.get("content-length");
+  if(length!==undefined)assert(/^\d+$/.test(length)&&Number(length)===s.size,400,"Evidence size does not match its declaration.");
+  res.locals.evidenceSourceId=id;
+  next();
+},raw({type:()=>true,limit:MAX_EVIDENCE_BYTES,inflate:false}),async(req,res)=>{
+  // Recheck current actor and locked rows after the bounded body has arrived.
+  await assertEligibilityIntake();
+  const who=await applicant(await actor(req));
+  await transaction(async c=>{
+    const policy=await currentEligibilityPolicy(c,true);
+    const [s]=await query(`SELECT s.*,a.user_id,a.status AS application_status,a.policy_version,a.expires_at AS application_expires_at
+      FROM eligibility_sources s JOIN eligibility_applications a ON a.id=s.application_id WHERE s.id=$1 FOR UPDATE OF a,s`,[res.locals.evidenceSourceId],c);
+    assert(s&&s.user_id===who.id,404,"Evidence upload not found.");
+    assert(s.state==="pending"&&s.application_status==="draft"&&s.policy_version===policy.version&&
+      new Date(s.upload_expires_at)>new Date()&&new Date(s.expires_at)>new Date()&&new Date(s.application_expires_at)>new Date(),409,"This evidence upload has expired or changed.");
+    assert(req.get("content-type")===s.content_type&&Buffer.isBuffer(req.body)&&req.body.length===s.size,400,"Evidence does not match its declaration.");
+    await eligibilityStore.upload(evidenceContextFromRow(s),req.body);
+    await audit(who.id,"eligibility-evidence-uploaded",s.application_id,{sourceId:s.id},c);
+  });
+  res.status(204).end();
+});
 eligibilityRouter.get("/eligibility/evidence/:id",async(req,res)=>{
   const params=GetEligibilityEvidenceParams.parse(req.params);
   const who=await actor(req);requireActor(who);assert(who.status==="active",403,"This account is restricted.");
   await expireEligibilitySources();
-  await transaction(async c=>{
-    const [s]=await query(`SELECT s.*,a.user_id,a.status AS application_status FROM eligibility_sources s
+  const payload=await transaction(async c=>{
+    const [s]=await query(`SELECT s.*,a.user_id,a.status AS application_status,a.expires_at AS application_expires_at FROM eligibility_sources s
       JOIN eligibility_applications a ON a.id=s.application_id WHERE s.id=$1 FOR UPDATE OF a,s`,[params.id],c);
-    assert(s&&s.state==="ready"&&s.object_key&&new Date(s.expires_at)>new Date()&&["draft","submitted"].includes(s.application_status),404,"Source evidence is unavailable or deleted.");
+    assert(s&&s.state==="ready"&&s.object_key&&new Date(s.expires_at)>new Date()&&new Date(s.application_expires_at)>new Date()&&["draft","submitted"].includes(s.application_status),404,"Source evidence is unavailable or deleted.");
     if(s.user_id!==who.id)privileged(who,"owner","administrator");
     // Never redirect to a transferable signed download URL.
-    const bytes=await eligibilityStore.read(s.object_key);
+    const bytes=await eligibilityStore.read(s.object_key,evidenceContextFromRow(s));
     await audit(who.id,"eligibility-evidence-read",s.application_id,{},c);
-    res.set({"Cache-Control":"private, no-store","Content-Disposition":'inline; filename="redacted-evidence"',
-      "X-Robots-Tag":"noindex, nofollow, noarchive","Content-Security-Policy":"default-src 'none'; sandbox"});
-    res.type(s.content_type).send(bytes);
+    return {bytes,contentType:s.content_type};
   });
+  // COMMIT (including the read audit) must succeed before any plaintext is sent.
+  res.set({"Cache-Control":"private, no-store","Content-Disposition":'inline; filename="redacted-evidence"',
+    "X-Robots-Tag":"noindex, nofollow, noarchive","Content-Security-Policy":"default-src 'none'; sandbox"});
+  res.type(payload.contentType).send(payload.bytes);
 });

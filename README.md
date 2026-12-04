@@ -12,8 +12,11 @@ availability of optional providers. See [licensing and attribution](docs/LICENSE
 
 ## Start here
 
-**Verified installation path:** Linux, Node and PostgreSQL as described below.
-See [release verification scope](docs/RELEASE-VERIFICATION.md) for the shipped
+**Development candidate, not v1.0.** Start with the current
+[release status](docs/RELEASE-STATUS.md) and [test evidence](docs/TEST-EVIDENCE.md).
+The Linux/Node/PostgreSQL path has prior v0.1.0 verification as described below;
+that does not establish runtime acceptance of this development candidate.
+See [v0.1.0 release verification scope](docs/RELEASE-VERIFICATION.md) for the shipped
 read-only checker, separately executed integration scope and explicit exclusions.
 Historical private-candidate results are not fresh execution of this package.
 The included Docker/Compose recipe is **experimental and unverified for this
@@ -35,12 +38,17 @@ Optional generic demonstration seeding is explicit, not automatic.
 
 ## Important membership-evidence limitation
 
-Local filesystem and S3-compatible storage support **general media**, not
-restricted membership evidence. The implemented evidence adapter uses native
-Replit App Storage. **Ordinary evidence intake is deliberately locked on all
+This development branch implements a **separate encrypted local/S3 evidence
+backend**, with immutable sealing, authenticated context, protected recovery keys
+and persistent deletion tombstones. It is not a completed membership release.
+Native Replit compatibility retains existing reads/deletion only.
+**Ordinary evidence intake is deliberately locked on all
 installations, including configured native-storage installations.** Only isolated
 synthetic fixtures can exercise that workflow. There is no production intake
-unlock switch in this release. Do not solicit personal evidence.
+unlock switch in this release. Do not solicit personal evidence. Operator restore
+quarantines evidence until a current deletion ledger can be reconciled; it does
+not reactivate documents from an old backup. See the
+[evidence threat model and remaining gates](docs/EVIDENCE-SECURITY.md).
 
 The eligibility schema is optional and owner-versioned: locality, group label,
 qualifying years and evidence requirements are configuration, not an installed
@@ -57,13 +65,14 @@ See [storage](docs/STORAGE.md) and [administration](docs/ADMIN-GUIDE.md).
 | Environment and safe defaults | [Configuration](docs/CONFIGURATION.md) |
 | Workers, monitoring, backup, upgrade and recovery | [Operations](docs/OPERATIONS.md) |
 | Privacy, retention, deletion and TLS | [Security/privacy](docs/SECURITY-PRIVACY.md), [SECURITY](SECURITY.md) |
-| Local/S3 media and restricted native evidence | [Storage](docs/STORAGE.md) |
+| General media and separate encrypted restricted evidence | [Storage](docs/STORAGE.md), [Evidence security](docs/EVIDENCE-SECURITY.md) |
 | Data transfer and corresponding source | [Portability](docs/PORTABILITY.md) |
 | Reader/member/contributor journeys | [User guide](docs/USER-GUIDE.md) |
 | Staff, owner and launch/reclose controls | [Admin guide](docs/ADMIN-GUIDE.md) |
 | Optional providers and honest unavailable states | [Integrations](docs/INTEGRATIONS.md) |
 | Building, isolated checks and contributing | [Development](docs/DEVELOPMENT.md), [CONTRIBUTING](CONTRIBUTING.md) |
-| Release gates and evidence limitations | [Release checklist](docs/RELEASE-CHECKLIST.md), [Changelog](CHANGELOG.md) |
+| Current development gates and executed checks | [Release status](docs/RELEASE-STATUS.md), [Test evidence](docs/TEST-EVIDENCE.md) |
+| Release process and historical changes | [Release checklist](docs/RELEASE-CHECKLIST.md), [Changelog](CHANGELOG.md) |
 
 Architecture diagrams use Mermaid, rendered by GitHub. They describe implemented
 relationships and safety gates, not proof of provider approval or legal compliance.
