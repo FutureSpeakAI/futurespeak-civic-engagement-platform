@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "905a1f923278b5b292d88c4de6148f8e0dfc48884ea698b9e02caaf0ed46b885",
+  "treeContentSha256": "3bcf973d2f38c099940c0b85d319b809cea4656242ba69fb0daceecd7b7399fd",
   "files": [
     {
       "path": ".dockerignore",
@@ -60,6 +60,12 @@
       "path": ".github/workflows/isolated-storage.yml",
       "bytes": 3443,
       "sha256": "45c4148092fe645f4c9413ba096afd4c0281e3ca8651a778b88a6b9464c6a9ab",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/portable-membership.yml",
+      "bytes": 8137,
+      "sha256": "5da5133aa87318327d17709a3a9515053f9c74155dd19b763aa75ff193d6a91b",
       "mode": "100644"
     },
     {
@@ -11868,6 +11874,12 @@
       "path": "artifacts/api-server/tests/integration/independent-runtime.mjs",
       "bytes": 9345,
       "sha256": "ec093a3c2cdcebc99c84e5ef8d649547f759b65bc692e653b9c0a796ca613521",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/integration/portable-membership.mjs",
+      "bytes": 11710,
+      "sha256": "70c0f71d99409c525d2df80d8b5d65522fdce38034f37ee5c45667568b2c73d4",
       "mode": "100644"
     },
     {

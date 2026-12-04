@@ -1,0 +1,158 @@
+/**
+ * Hosted CI fixture only: no arbitrary endpoint or existing-installation input.
+ * Uses normal application registration/authentication APIs and synthetic data.
+ * The test runner creates the process/DB namespace before invoking this file.
+ */
+import assert from "node:assert/strict";
+import {randomBytes,randomUUID,createHmac,createHash} from "node:crypto";
+import {networkInterfaces} from "node:os";
+import {readFile,writeFile,lstat} from "node:fs/promises";
+import {join} from "node:path";
+import sharp from "sharp";
+import pg from "pg";
+import {ownsListener} from "../../../../scripts/check-selfhost.mjs";
+assert.equal(process.env.GITHUB_ACTIONS,"true");
+assert.ok(process.getuid()!==0);
+assert.ok(Object.values(networkInterfaces()).flat().every(a=>a?.internal));
+assert.equal((await readFile("/proc/self/net/route","utf8")).trim().split("\n").length,1);
+const dir=process.env.FIXTURE;
+assert.ok(dir&&/\/fs-elig-[A-Za-z0-9]+$/.test(dir));
+const ds=await lstat(dir);assert.ok(ds.isDirectory()&&ds.uid===process.getuid()&&(ds.mode&0o777)===0o700);
+const port=3000,origin="http://127.0.0.1:3000",pid=Number(process.env.FS_WEB_PID);
+assert.equal(process.env.DATABASE_URL,"postgresql://fixture@localhost:55432/eligibility?host="+dir+"/socket");
+assert.equal(process.env.ELIGIBILITY_SYNTHETIC_FIXTURE,"disposable-unix");
+assert.equal(process.env.NODE_ENV,"test");
+assert.ok(["local","s3"].includes(process.env.RESTRICTED_EVIDENCE_BACKEND));
+const hash=data=>createHash("sha256").update(data).digest("hex");
+class Browser {
+  jar=new Map();
+  constructor(cookies=[]){this.jar=new Map(cookies);}
+  async request(path,{method="GET",body,raw,type="application/json",status=200,label=path}={}){
+    assert.ok(path.startsWith("/")&&!path.startsWith("//"));
+    await ownsListener(pid,port);
+    const headers={origin};
+    if(this.jar.size)headers.cookie=[...this.jar].map(([k,v])=>k+"="+v).join("; ");
+    if(body!==undefined||raw!==undefined)headers["content-type"]=type;
+    const response=await fetch(origin+path,{method,headers,body:raw??(body===undefined?undefined:JSON.stringify(body)),redirect:"error",signal:AbortSignal.timeout(10000)});
+    for(const line of response.headers.getSetCookie()){
+      const first=line.split(";")[0],at=first.indexOf("=");
+      if(at<1)continue;
+      const k=first.slice(0,at),v=first.slice(at+1);
+      if(!v||/max-age=0(?:;|$)/i.test(line))this.jar.delete(k);else this.jar.set(k,v);
+    }
+    const expected=Array.isArray(status)?status:[status];
+    assert.ok(expected.includes(response.status),label+" returned "+response.status+", expected "+expected.join("/"));
+    const bytes=Buffer.from(await response.arrayBuffer());
+    if(response.headers.get("content-type")?.includes("application/json"))return JSON.parse(bytes.toString());
+    return bytes;
+  }
+  action(action,value={},id,status=200){return this.request("/api/action",{method:"POST",body:{action,value,...(id?{id}:{})},status,label:action});}
+  session(){return this.request("/api/session");}
+}
+function newIdentity(name){return {name,email:randomUUID()+"@example.invalid",password:"Synthetic-"+randomBytes(24).toString("hex")};}
+function totp(uri){
+  const key=new URL(uri).searchParams.get("secret");assert.ok(key);
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";let bits=0,acc=0,bytes=[];
+  for(const c of key.toUpperCase().replace(/=+$/,"")){
+    const v=alphabet.indexOf(c);assert.ok(v>=0);acc=(acc<<5)|v;bits+=5;
+    if(bits>=8){bits-=8;bytes.push((acc>>bits)&255);}
+  }
+  const counter=Buffer.alloc(8);counter.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));
+  const d=createHmac("sha1",Buffer.from(bytes)).update(counter).digest(),off=d[d.length-1]&15;
+  return String((d.readUInt32BE(off)&0x7fffffff)%1000000).padStart(6,"0");
+}
+async function verifyMfa(browser,uri){
+  if(Date.now()%30000>28000)await new Promise(r=>setTimeout(r,3000));
+  await browser.request("/api/auth/two-factor/verify-totp",{method:"POST",body:{code:totp(uri)},label:"synthetic TOTP"});
+  const s=await browser.session();assert.ok(s.authenticated&&s.twoFactorEnabled&&s.mfaVerified,"MFA session proof missing");
+  return s;
+}
+async function register(browser,identity){
+  await browser.request("/api/auth/sign-up/email",{method:"POST",body:identity,status:202,label:"registration"});
+  await browser.request("/api/auth/sign-in/email",{method:"POST",body:{email:identity.email,password:identity.password},label:"sign-in"});
+  const s=await browser.session();assert.ok(s.authenticated);assert.deepEqual(s.roles,["member"]);assert.ok(!s.mfaVerified);
+  return s;
+}
+
+const db=new pg.Client({connectionString:process.env.DATABASE_URL});
+await db.connect();
+try{
+  const {rows:[target]}=await db.query("SELECT current_database() AS name, inet_server_addr() IS NULL AS local");
+  assert.equal(target.name,"eligibility");assert.equal(target.local,true);
+  // Email delivery stays disabled. Mark only newly registered fictional
+  // identities verified in this disposable DB; never elevate roles via SQL.
+  async function verifiedIdentity(browser,name){
+    const identity=newIdentity(name),s=await register(browser,identity);
+    const result=await db.query('UPDATE "user" SET "emailVerified"=true WHERE id=$1 AND email=$2 AND email LIKE $3',[s.id,identity.email,"%@example.invalid"]);
+    assert.equal(result.rowCount,1);return {identity,id:s.id};
+  }
+  const guest=new Browser(),ob=new Browser(),rb=new Browser(),ab=new Browser(),other=new Browser();
+  assert.equal((await guest.request("/api/site")).prelaunch.closed,true);
+  const policy=await guest.action("prelaunch-eligibility-policy");
+  assert.equal(policy.data.retention.intakeAvailable,true);
+  assert.equal(policy.data.policy.rules.residencyRequired,true);
+  const owner=await verifiedIdentity(ob,"Synthetic owner");
+  const oe=await ob.request("/api/auth/two-factor/enable",{method:"POST",body:{password:owner.identity.password}});
+  await verifyMfa(ob,oe.totpURI);await ob.action("setup",{secret:process.env.OWNER_SETUP_SECRET});
+  const reviewer=await verifiedIdentity(rb,"Synthetic reviewer");
+  const re=await rb.request("/api/auth/two-factor/enable",{method:"POST",body:{password:reviewer.identity.password}});
+  await verifyMfa(rb,re.totpURI);await ob.action("role",{role:"administrator"},reviewer.id);
+  assert.ok((await rb.session()).roles.includes("administrator"));
+  const applicant=await verifiedIdentity(ab,"Synthetic applicant");await verifiedIdentity(other,"Synthetic unrelated member");
+  const action=(b,name,v={},id,status=200)=>b.action("prelaunch-eligibility-"+name,v,id,status);
+  const assign=(id,reviewerId,assigned=true)=>action(ob,"assign",{reviewerId,assigned},id);
+  const image=await sharp({create:{width:8,height:8,channels:3,background:"#234567"}}).png().toBuffer();
+  const evidencePath=id=>"/api/eligibility/evidence/"+id;
+  const begin=async()=>{
+    const {data:{id}}=await action(ab,"start",{policyVersion:policy.data.policy.version,consent:true,ownRecords:true,redacted:true});
+    await action(ab,"submit",{},id,409);
+    const {data:{sourceId,uploadURL}}=await action(ab,"upload",{category:"residency",contentType:"image/png",size:image.length},id);
+    const u=new URL(uploadURL);assert.equal(u.origin,origin);
+    await action(ab,"confirm",{sourceId},id,409);
+    await guest.request(u.pathname,{method:"PUT",raw:image,type:"image/png",status:[401,403]});
+    await other.request(u.pathname,{method:"PUT",raw:image,type:"image/png",status:404});
+    await ab.request(u.pathname,{method:"PUT",raw:image,type:"text/plain",status:400});
+    await ab.request(u.pathname,{method:"PUT",raw:image,type:"image/png",status:204});
+    await ab.request(u.pathname,{method:"PUT",raw:image,type:"image/png",status:204,label:"identical immutable retry"});
+    await action(ab,"confirm",{sourceId},id);await action(ab,"confirm",{sourceId},id);
+    const read=await ab.request(evidencePath(sourceId));assert.ok(Buffer.isBuffer(read));
+    const {rows:[sealed]}=await db.query("SELECT sealed_sha256,sealed_bytes,state FROM eligibility_sources WHERE id=$1",[sourceId]);
+    assert.equal(sealed.state,"ready");assert.equal(sealed.sealed_bytes,read.length);assert.equal(sealed.sealed_sha256,hash(read));
+    await other.request(evidencePath(sourceId),{status:403});
+    await action(ab,"submit",{},id);
+    return {id,sourceId,digest:hash(read)};
+  };
+  const first=await begin();
+  await ob.action("prelaunch-membership",{approval:"approved"},applicant.id,409);
+  assert.equal((await action(rb,"queue")).data.items.length,0);
+  await action(rb,"inspect",{},first.id,403);
+  await rb.request(evidencePath(first.sourceId),{status:403});await ob.request(evidencePath(first.sourceId),{status:403});
+  await assign(first.id,reviewer.id);
+  assert.equal((await action(rb,"queue")).data.items[0].id,first.id);
+  assert.equal(hash(await rb.request(evidencePath(first.sourceId))),first.digest);
+  await assign(first.id,reviewer.id,false);
+  await rb.request(evidencePath(first.sourceId),{status:403});await action(rb,"inspect",{},first.id,403);
+  await assign(first.id,reviewer.id);
+  const details=await action(rb,"inspect",{},first.id);
+  await action(rb,"review",{revision:details.data.application.revision,participation:"accepted",residency:"denied",participationReason:"accepted",residencyReason:"residency"},first.id);
+  await rb.request(evidencePath(first.sourceId),{status:404});await ab.request(evidencePath(first.sourceId),{status:404});
+  assert.equal((await action(ab,"mine")).data.application.status,"denied");
+  await action(ab,"appeal",{reason:"procedure"},first.id);await action(ab,"appeal",{reason:"procedure"},first.id,409);
+  await action(rb,"appeal-review",{resolution:"reopened"},first.id,403);
+  await assign(first.id,owner.id);await action(ob,"appeal-review",{resolution:"reopened"},first.id);
+  const after=await action(ab,"mine");assert.equal(after.data.application.status,"correction");assert.equal(after.data.appeals[0].state,"reopened");
+  const second=await begin();await assign(second.id,reviewer.id);
+  const next=await action(rb,"inspect",{},second.id);
+  await action(rb,"review",{revision:next.data.application.revision,participation:"accepted",residency:"accepted",participationReason:"accepted",residencyReason:"accepted"},second.id);
+  assert.equal((await action(ab,"mine")).data.application.status,"accepted");
+  await rb.request(evidencePath(second.sourceId),{status:404});await ab.request(evidencePath(second.sourceId),{status:404});
+  assert.equal((await db.query("SELECT access_approval FROM membership WHERE user_id=$1",[applicant.id])).rows[0].access_approval,"pending");
+  await ob.action("prelaunch-membership",{approval:"approved"},applicant.id);
+  assert.equal((await db.query("SELECT access_approval FROM membership WHERE user_id=$1",[applicant.id])).rows[0].access_approval,"approved");
+  assert.equal((await guest.request("/api/site")).prelaunch.closed,true);
+  const {rows:decisions}=await db.query("SELECT decision FROM eligibility_review_decisions WHERE application_id IN ($1,$2) ORDER BY decided_at",[first.id,second.id]);
+  assert.deepEqual(decisions.map(d=>d.decision),["denied","accepted"]);
+  const {rows:remaining}=await db.query("SELECT state,sealed_sha256,sealed_bytes,object_key FROM eligibility_sources WHERE id IN ($1,$2)",[first.sourceId,second.sourceId]);
+  assert.ok(remaining.every(r=>r.state==="deleted"&&!r.sealed_sha256&&!r.sealed_bytes&&!r.object_key));
+  console.log("PASS "+process.env.RESTRICTED_EVIDENCE_BACKEND+": real HTTP + PostgreSQL membership lifecycle, scoped assignment/revocation, immutable retries, source digest, denied/accepted decisions, independent appeal, evidence deletion, explicit approval and continued community closure");
+}finally{await db.end();}
