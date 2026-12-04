@@ -40,10 +40,13 @@ Restrict access, encrypt off-host copies and adopt retention/deletion obligation
 Preserve authentication encryption material separately; the bundle excludes
 environment secrets. Losing keys can make retained encrypted material unusable.
 
-General media is checksummed through the configured backend. Configured native
-evidence backup includes ready, unexpired sealed sources separately, with their
-hashes/relationships. A database-only dump is not a complete file/evidence backup.
-See [storage](STORAGE.md) for unsupported independent evidence paths.
+General media is checksummed through its configured backend. Format-v2 exports
+use the independent evidence backend's authenticated ciphertext export, with
+case context, checksums and reference integrity. Recovery keys are excluded.
+The database, other media and manifest metadata remain sensitive: this utility
+does not encrypt the whole bundle. Native plaintext evidence export is refused
+pending an audited migration. A database-only dump is not a complete backup.
+See [storage](STORAGE.md) and [evidence security](EVIDENCE-SECURITY.md).
 
 The built health status distinguishes backup freshness from successful restoration.
 A verified backup becomes stale after 24 hours; this warns about freshness rather
@@ -74,10 +77,20 @@ pnpm --filter @workspace/api-server migrate
    consent is suspended. Retained withdrawal tokens protect opt-outs. Pending
    external work is quarantined as `needs_review`, not blindly replayed.
 
-For configured native evidence, restoration requires a distinct private namespace
-and checks written bytes by reading them back. Pending/deleted/expired sources
-must not be resurrected. An older live-source database without source bytes is
-not certified as a complete evidence restore. Intake remains locked.
+Evidence recovery requires a different private namespace and validates the
+encrypted inventory, keys, contexts, hashes and database references. The current
+CLI then **quarantines every restored evidence reference**, clears stale upload
+cleanup jobs and retains ciphertext only in the protected backup. An old backup
+cannot prove that its documents were not deleted afterward. No bypass switch
+enables active recovery without a current authenticated deletion ledger.
+
+Evidence-bearing recovery records `needs_review`, `coreVerified: true` and
+`activeEvidenceRestored: 0`; it does not claim complete evidence restoration.
+The community is closed and nonstaff membership approvals return to pending.
+Existing decisions remain as history. Legacy backups with raw evidence are
+refused. Core-only legacy bundles remain eligible for core recovery, subject to
+all other checks. Intake remains locked. Populated recovery of this development
+candidate must still be tested before production use.
 
 Raw `pg_dump --format=custom` / `pg_restore --no-owner --no-privileges` are lower-level
 tools. They do not apply the application utility's session/consent revocation,

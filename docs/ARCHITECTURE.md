@@ -43,7 +43,9 @@ flowchart LR
   Worker --> Media
   Worker -. explicitly enabled .-> Providers[SMTP social payment providers]
   Web -. optional configured login .-> IdP[OAuth identity providers]
-  Web -. native backend only; intake locked .-> Evidence[Restricted evidence storage]
+  Web -. intake locked .-> Evidence[Encrypted restricted evidence vault]
+  Evidence --> EvidenceLocal[Dedicated local filesystem]
+  Evidence --> EvidenceS3[Dedicated S3 bucket and prefix]
 ```
 
 ## Long-running deployment
@@ -59,15 +61,23 @@ flowchart TB
   Worker --> Files
   Web --> Private[(Protected private configuration)]
   Worker --> Private
-  Operator[Offline operator CLI] --> Backups[(Protected encrypted backup destination)]
+  Operator[Offline operator CLI] --> Backups[(Protected backup destination)]
   PG --> Operator
   Files --> Operator
+  Evidence[(Separate encrypted evidence)] --> Operator
 ```
 
 A browser does not run the scheduler. Optional in-web polling only runs while its
 Node process is awake. On a self-managed server, supervise web and worker as
 separate services and restart failed processes. Do not run old and new binaries
 against a migrating authentication schema. Restrict direct backend/database ports.
+
+Evidence keys reside separately from source, media, evidence and backup storage.
+The operator utility exports encrypted evidence envelopes, but its database,
+general-media and runtime-configuration payloads are not encrypted as a complete
+bundle. Whole-bundle encryption and protected recovery custody remain operator
+responsibilities. The current evidence restore path quarantines references and
+retains ciphertext in the protected backup; it does not reactivate evidence.
 
 ## Main entities
 
@@ -216,8 +226,11 @@ flowchart TD
   Purpose --> General[General media adapter]
   General --> Local[Persistent filesystem]
   General --> S3[S3-compatible object store]
-  Purpose --> Restricted[Restricted native evidence adapter]
-  Restricted --> Lock[Ordinary intake locked]
+  Purpose --> Lock[Restricted intake remains locked]
+  Lock -. isolated synthetic intake only .-> Restricted[Authenticated envelope vault]
+  Keys[Separately protected keyring] --> Restricted
+  Restricted --> PrivateLocal[Dedicated local evidence directory]
+  Restricted --> PrivateS3[Dedicated S3 evidence bucket]
   PG[(Jobs in PostgreSQL)] --> Claim[Transactional SKIP LOCKED claim]
   Claim --> Validate[Approved snapshot and current authority]
   Validate --> Attempt[Bounded attempt]
@@ -229,3 +242,16 @@ flowchart TD
 Deletion is durable work with visible failure/retry status. Database backups alone
 do not contain file bytes. Restore must preserve relationships and checksums and
 must not replay pending external work automatically.
+
+Restricted evidence uses a separate ciphertext-only transport contract. The vault
+binds each encrypted object to its installation namespace and reconstructed case
+context; application routes remain responsible for actor and record permissions.
+Local atomic publication and S3 conditional creation never overwrite sealed bytes.
+The optional native adapter preserves explicitly configured legacy reads/deletion;
+it is not a dependency of local/S3 storage and is not a plaintext recovery fallback.
+
+Ordinary intake has no enable switch. Assigned-case reviewer controls, immutable
+decision/appeal history, authenticated audit/deletion history and legally adopted
+retention remain incomplete. The existing recovery quarantine does not pass full
+evidence-restoration acceptance. See [storage](STORAGE.md) and
+[evidence security](EVIDENCE-SECURITY.md) for configuration and threat boundaries.

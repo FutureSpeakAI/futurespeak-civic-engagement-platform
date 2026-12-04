@@ -3,7 +3,8 @@ import pino from "pino";
 const isProduction = process.env.NODE_ENV === "production";
 /** Never log query credentials or bearer capabilities embedded in URL paths. */
 export function safeRequestPath(url?:string){
-  return url?.split("?")[0].replace(/(\/(?:reset-password|media-upload)\/)[^/]+/g,"$1[redacted]");
+  return url?.split("?")[0].replace(/(\/(?:reset-password|media-upload)\/)[^/]+/gi,"$1[redacted]")
+    .replace(/(\/eligibility\/evidence\/)[^/]+/gi,"$1[redacted]");
 }
 
 export const logger = pino({

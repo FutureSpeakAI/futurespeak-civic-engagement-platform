@@ -1,4 +1,8 @@
-# Verification scope of this source release
+# Historical v0.1.0 verification scope
+
+This page records the v0.1.0 baseline. It does not certify subsequent development
+changes. Use [current release status](RELEASE-STATUS.md) and
+[current test evidence](TEST-EVIDENCE.md) for the independent-evidence candidate.
 
 This candidate replaces the earlier private neutral export's provisioning
 helpers. It does not re-upload those helpers under another name or encoding.

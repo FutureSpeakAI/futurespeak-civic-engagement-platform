@@ -28,11 +28,17 @@ export async function ownsListener(pid,port){
     for(const line of lines){
       const f=line.trim().split(/\s+/),[address,p]=f[1].split(":");
       if(parseInt(p,16)!==port||f[3]!=="0A"||!sockets.has(f[9]))continue;
-      const sameNamespace=(await readlink(`/proc/${pid}/ns/net`))===(await readlink("/proc/self/ns/net"));
-      const addresses=Object.values(networkInterfaces()).flat();
-      const routes=(await readFile(`/proc/${pid}/net/route`,"utf8")).trim().split("\n").slice(1);
-      const onlyLoopback=sameNamespace&&addresses.length>0&&addresses.every(a=>a.internal)&&routes.length===0;
-      assert(["0100007F","00000000000000000000000001000000"].includes(address)||(/^0+$/.test(address)&&onlyLoopback),"Listener must bind loopback or live in a loopback-only namespace.");
+      // A literal loopback bind is already proven by the owned socket above.
+      // Interface enumeration is needed only to establish wildcard isolation;
+      // restricted Linux environments may refuse that unrelated operation.
+      if(!["0100007F","00000000000000000000000001000000"].includes(address)){
+        assert(/^0+$/.test(address),"Listener must bind loopback or live in a loopback-only namespace.");
+        const sameNamespace=(await readlink(`/proc/${pid}/ns/net`))===(await readlink("/proc/self/ns/net"));
+        const addresses=Object.values(networkInterfaces()).flat();
+        const routes=(await readFile(`/proc/${pid}/net/route`,"utf8")).trim().split("\n").slice(1);
+        const onlyLoopback=sameNamespace&&addresses.length>0&&addresses.every(a=>a.internal)&&routes.length===0;
+        assert(onlyLoopback,"Listener must bind loopback or live in a loopback-only namespace.");
+      }
       found=true;
     }
   }
