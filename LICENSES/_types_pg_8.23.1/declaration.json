@@ -1,0 +1,16 @@
+{
+  "package": "@types/pg@8.23.1",
+  "name": "@types/pg",
+  "version": "8.23.1",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/pg",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fpg/-/pg-8.23.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_pg_8.23.1/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

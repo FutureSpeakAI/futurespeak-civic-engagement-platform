@@ -1,0 +1,17 @@
+{
+  "package": "electron-to-chromium@1.5.452",
+  "name": "electron-to-chromium",
+  "version": "1.5.452",
+  "license": "ISC",
+  "author": "Kilian Valkhof",
+  "homepage": "https://github.com/Kilian/electron-to-chromium#readme",
+  "packageArchive": "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.452.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/electron-to-chromium_1.5.452/LICENSE",
+      "sha256": "25ba5c59dad3e0dd8f9540beaa0f0a86a10e3aec35af5fdc8e88c5f6a5c0d8c6"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "react-smooth@4.0.4",
+  "name": "react-smooth",
+  "version": "4.0.4",
+  "license": "MIT",
+  "author": "JasonHzq",
+  "homepage": "https://github.com/recharts/react-smooth#readme",
+  "packageArchive": "https://registry.npmjs.org/react-smooth/-/react-smooth-4.0.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react-smooth_4.0.4/LICENSE",
+      "sha256": "258fe95d585e52a42eb5bec05b103a78400532103c4d01f94bc4cfca59486540"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

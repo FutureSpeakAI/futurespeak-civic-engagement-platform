@@ -1,0 +1,16 @@
+{
+  "package": "@types/babel__template@7.4.4",
+  "name": "@types/babel__template",
+  "version": "7.4.4",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/babel__template",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fbabel__template/-/babel__template-7.4.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_babel__template_7.4.4/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

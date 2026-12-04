@@ -1,0 +1,17 @@
+{
+  "package": "fdir@6.5.0",
+  "name": "fdir",
+  "version": "6.5.0",
+  "license": "MIT",
+  "author": "thecodrr",
+  "homepage": "https://github.com/thecodrr/fdir#readme",
+  "packageArchive": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/fdir_6.5.0/LICENSE",
+      "sha256": "9a39f2aadab11a3697edd668ff2d8ad885b649737b7ab4d3bf12b34e5ada0c86"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

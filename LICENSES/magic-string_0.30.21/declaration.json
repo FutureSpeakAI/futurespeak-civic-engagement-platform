@@ -1,0 +1,17 @@
+{
+  "package": "magic-string@0.30.21",
+  "name": "magic-string",
+  "version": "0.30.21",
+  "license": "MIT",
+  "author": "Rich Harris",
+  "homepage": "https://github.com/Rich-Harris/magic-string#readme",
+  "packageArchive": "https://registry.npmjs.org/magic-string/-/magic-string-0.30.21.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/magic-string_0.30.21/LICENSE",
+      "sha256": "1cbe51b907662f6cb1492b16c359384a595180bf0e4d101603ed525e75c4e484"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

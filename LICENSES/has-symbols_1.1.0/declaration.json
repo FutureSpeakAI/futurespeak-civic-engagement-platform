@@ -1,0 +1,17 @@
+{
+  "package": "has-symbols@1.1.0",
+  "name": "has-symbols",
+  "version": "1.1.0",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/ljharb/has-symbols#readme",
+  "packageArchive": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/has-symbols_1.1.0/LICENSE",
+      "sha256": "206c1adcf206dc0031b11232f5b054ec5f1662407ab1ca415247921cab2068ab"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

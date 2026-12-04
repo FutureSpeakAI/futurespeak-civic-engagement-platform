@@ -1,0 +1,17 @@
+{
+  "package": "formdata-polyfill@4.0.10",
+  "name": "formdata-polyfill",
+  "version": "4.0.10",
+  "license": "MIT",
+  "author": "Jimmy Wärting",
+  "homepage": "https://github.com/jimmywarting/FormData#readme",
+  "packageArchive": "https://registry.npmjs.org/formdata-polyfill/-/formdata-polyfill-4.0.10.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/formdata-polyfill_4.0.10/LICENSE",
+      "sha256": "435a6437e47e5e479942255680e7fbe5f333d55234ada1c35f6115ca641d5bb4"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

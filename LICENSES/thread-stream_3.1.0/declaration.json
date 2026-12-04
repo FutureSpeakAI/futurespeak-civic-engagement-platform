@@ -1,0 +1,17 @@
+{
+  "package": "thread-stream@3.1.0",
+  "name": "thread-stream",
+  "version": "3.1.0",
+  "license": "MIT",
+  "author": "Matteo Collina",
+  "homepage": "https://github.com/mcollina/thread-stream#readme",
+  "packageArchive": "https://registry.npmjs.org/thread-stream/-/thread-stream-3.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/thread-stream_3.1.0/LICENSE",
+      "sha256": "47404ffc18f1267832bc0623857871de5a3a93ebb19693f5e1b963af91fab54b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

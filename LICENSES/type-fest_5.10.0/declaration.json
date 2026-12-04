@@ -1,0 +1,21 @@
+{
+  "package": "type-fest@5.10.0",
+  "name": "type-fest",
+  "version": "5.10.0",
+  "license": "(MIT OR CC0-1.0)",
+  "author": "Sindre Sorhus",
+  "homepage": "https://github.com/sindresorhus/type-fest#readme",
+  "packageArchive": "https://registry.npmjs.org/type-fest/-/type-fest-5.10.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/type-fest_5.10.0/license-cc0",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "file": "LICENSES/type-fest_5.10.0/license-mit",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

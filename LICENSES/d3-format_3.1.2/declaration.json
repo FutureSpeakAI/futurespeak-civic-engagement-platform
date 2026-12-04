@@ -1,0 +1,17 @@
+{
+  "package": "d3-format@3.1.2",
+  "name": "d3-format",
+  "version": "3.1.2",
+  "license": "ISC",
+  "author": "Mike Bostock",
+  "homepage": "https://d3js.org/d3-format/",
+  "packageArchive": "https://registry.npmjs.org/d3-format/-/d3-format-3.1.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/d3-format_3.1.2/LICENSE",
+      "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

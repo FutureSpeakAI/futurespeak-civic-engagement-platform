@@ -1,0 +1,16 @@
+{
+  "package": "@types/d3-timer@3.0.2",
+  "name": "@types/d3-timer",
+  "version": "3.0.2",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-timer",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fd3-timer/-/d3-timer-3.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_d3-timer_3.0.2/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

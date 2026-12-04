@@ -1,0 +1,17 @@
+{
+  "package": "object-assign@4.1.1",
+  "name": "object-assign",
+  "version": "4.1.1",
+  "license": "MIT",
+  "author": "Sindre Sorhus",
+  "homepage": "https://github.com/sindresorhus/object-assign#readme",
+  "packageArchive": "https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/object-assign_4.1.1/license",
+      "sha256": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

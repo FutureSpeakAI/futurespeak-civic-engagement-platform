@@ -1,0 +1,17 @@
+{
+  "package": "@fontsource/bricolage-grotesque@5.3.0",
+  "name": "@fontsource/bricolage-grotesque",
+  "version": "5.3.0",
+  "license": "OFL-1.1",
+  "author": "Google Inc.",
+  "homepage": "https://fontsource.org/fonts/bricolage-grotesque",
+  "packageArchive": "https://registry.npmjs.org/%40fontsource%2Fbricolage-grotesque/-/bricolage-grotesque-5.3.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_fontsource_bricolage-grotesque_5.3.0/LICENSE",
+      "sha256": "923f4ddf0fd39f9b7794ab0df7332f3d95dc43e8ad7ec2289d6d9e8491177f51"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

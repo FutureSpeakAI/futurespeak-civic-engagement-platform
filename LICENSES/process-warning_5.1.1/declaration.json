@@ -1,0 +1,17 @@
+{
+  "package": "process-warning@5.1.1",
+  "name": "process-warning",
+  "version": "5.1.1",
+  "license": "MIT",
+  "author": "Tomas Della Vedova",
+  "homepage": "https://github.com/fastify/fastify-warning#readme",
+  "packageArchive": "https://registry.npmjs.org/process-warning/-/process-warning-5.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/process-warning_5.1.1/LICENSE",
+      "sha256": "8d3c1dd501e056405ab56f4ad87b987070d55d1fe814616584ec2360045f9017"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

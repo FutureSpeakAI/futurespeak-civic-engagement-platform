@@ -1,0 +1,17 @@
+{
+  "package": "@aws-sdk/core@3.981.2",
+  "name": "@aws-sdk/core",
+  "version": "3.981.2",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/core",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Fcore/-/core-3.981.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_core_3.981.2/LICENSE",
+      "sha256": "edea91454b811f127fbdea3d86f378f6719bd372ed440abf82b232f6fca06c3d"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

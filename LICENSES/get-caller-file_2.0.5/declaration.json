@@ -1,0 +1,17 @@
+{
+  "package": "get-caller-file@2.0.5",
+  "name": "get-caller-file",
+  "version": "2.0.5",
+  "license": "ISC",
+  "author": "Stefan Penner",
+  "homepage": "https://github.com/stefanpenner/get-caller-file#readme",
+  "packageArchive": "https://registry.npmjs.org/get-caller-file/-/get-caller-file-2.0.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/get-caller-file_2.0.5/LICENSE.md",
+      "sha256": "902dbb4154679fb2b8d7c33878183f45b268d01eae5e5033dddaa8852d45f213"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

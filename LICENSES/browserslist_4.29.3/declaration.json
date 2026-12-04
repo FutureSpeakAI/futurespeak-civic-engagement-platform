@@ -1,0 +1,17 @@
+{
+  "package": "browserslist@4.29.3",
+  "name": "browserslist",
+  "version": "4.29.3",
+  "license": "MIT",
+  "author": "Andrey Sitnik",
+  "homepage": "https://github.com/browserslist/browserslist#readme",
+  "packageArchive": "https://registry.npmjs.org/browserslist/-/browserslist-4.29.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/browserslist_4.29.3/LICENSE",
+      "sha256": "21c2679a63d7699c0e644409e2f17d0adbc7a965003feb06b3ff4b833d21f722"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

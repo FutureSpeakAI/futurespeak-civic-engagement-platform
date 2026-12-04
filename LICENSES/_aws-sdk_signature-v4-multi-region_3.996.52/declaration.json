@@ -1,0 +1,17 @@
+{
+  "package": "@aws-sdk/signature-v4-multi-region@3.996.52",
+  "name": "@aws-sdk/signature-v4-multi-region",
+  "version": "3.996.52",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/signature-v4-multi-region",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Fsignature-v4-multi-region/-/signature-v4-multi-region-3.996.52.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_signature-v4-multi-region_3.996.52/LICENSE",
+      "sha256": "07364a5f7d0177a59a05a0002187431f8f899320983c0dc049d72df015e8064c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

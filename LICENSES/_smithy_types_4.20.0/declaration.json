@@ -1,0 +1,17 @@
+{
+  "package": "@smithy/types@4.20.0",
+  "name": "@smithy/types",
+  "version": "4.20.0",
+  "license": "Apache-2.0",
+  "author": "AWS Smithy Team",
+  "homepage": "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/types",
+  "packageArchive": "https://registry.npmjs.org/%40smithy%2Ftypes/-/types-4.20.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_smithy_types_4.20.0/LICENSE",
+      "sha256": "07364a5f7d0177a59a05a0002187431f8f899320983c0dc049d72df015e8064c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

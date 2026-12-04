@@ -1,0 +1,17 @@
+{
+  "package": "js-yaml@4.3.2",
+  "name": "js-yaml",
+  "version": "4.3.2",
+  "license": "MIT",
+  "author": "Vladimir Zapparov",
+  "homepage": "https://github.com/nodeca/js-yaml#readme",
+  "packageArchive": "https://registry.npmjs.org/js-yaml/-/js-yaml-4.3.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/js-yaml_4.3.2/LICENSE",
+      "sha256": "a07bc24468b9654ce76a547d47a2db282d07733b715db4c73a98bd63961f9550"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

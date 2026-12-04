@@ -1,0 +1,16 @@
+{
+  "package": "on-finished@2.4.1",
+  "name": "on-finished",
+  "version": "2.4.1",
+  "license": "MIT",
+  "homepage": "https://github.com/jshttp/on-finished#readme",
+  "packageArchive": "https://registry.npmjs.org/on-finished/-/on-finished-2.4.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/on-finished_2.4.1/LICENSE",
+      "sha256": "8089bcc08845ec143e5761f4a101a65b8c792a0dedbfeeb90a15560c0b77f768"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

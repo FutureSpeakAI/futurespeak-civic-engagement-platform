@@ -1,0 +1,16 @@
+{
+  "package": "accepts@2.0.0",
+  "name": "accepts",
+  "version": "2.0.0",
+  "license": "MIT",
+  "homepage": "https://github.com/jshttp/accepts#readme",
+  "packageArchive": "https://registry.npmjs.org/accepts/-/accepts-2.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/accepts_2.0.0/LICENSE",
+      "sha256": "71f83c4c0621102a56d9853812777b85751bce7e9726f686f5b056c1f8a4b0e6"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

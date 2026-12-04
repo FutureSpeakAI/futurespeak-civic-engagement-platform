@@ -1,0 +1,17 @@
+{
+  "package": "dateformat@4.6.3",
+  "name": "dateformat",
+  "version": "4.6.3",
+  "license": "MIT",
+  "author": "Steven Levithan",
+  "homepage": "https://github.com/felixge/node-dateformat",
+  "packageArchive": "https://registry.npmjs.org/dateformat/-/dateformat-4.6.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/dateformat_4.6.3/LICENSE",
+      "sha256": "e38ad5868b1e32ab44c63da6e58b8b58604d8d1dd90c40d171f2feaa756b088b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

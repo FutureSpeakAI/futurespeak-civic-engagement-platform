@@ -1,0 +1,17 @@
+{
+  "package": "anynum@1.0.1",
+  "name": "anynum",
+  "version": "1.0.1",
+  "license": "MIT",
+  "author": "Amit Gupta",
+  "homepage": "https://github.com/NaturalIntelligence/anynum#readme",
+  "packageArchive": "https://registry.npmjs.org/anynum/-/anynum-1.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/anynum_1.0.1/LICENSE",
+      "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

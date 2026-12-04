@@ -1,0 +1,17 @@
+{
+  "package": "string-argv@0.3.2",
+  "name": "string-argv",
+  "version": "0.3.2",
+  "license": "MIT",
+  "author": "Anthony McCormick",
+  "homepage": "https://github.com/mccormicka/string-argv",
+  "packageArchive": "https://registry.npmjs.org/string-argv/-/string-argv-0.3.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/string-argv_0.3.2/LICENSE",
+      "sha256": "2aca619a9845c352d678fb94a7f1dc2a7f9824db7cced3a320d215107847dc72"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

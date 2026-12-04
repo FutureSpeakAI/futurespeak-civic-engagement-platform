@@ -1,0 +1,17 @@
+{
+  "package": "js-tokens@4.0.0",
+  "name": "js-tokens",
+  "version": "4.0.0",
+  "license": "MIT",
+  "author": "Simon Lydell",
+  "homepage": "https://github.com/lydell/js-tokens#readme",
+  "packageArchive": "https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/js-tokens_4.0.0/LICENSE",
+      "sha256": "2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "extend@3.0.2",
+  "name": "extend",
+  "version": "3.0.2",
+  "license": "MIT",
+  "author": "Stefan Thomas",
+  "homepage": "https://github.com/justmoon/node-extend#readme",
+  "packageArchive": "https://registry.npmjs.org/extend/-/extend-3.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/extend_3.0.2/LICENSE",
+      "sha256": "97af7428f93afbab9bf79cd09254da1357161794f4255eb1b4599f04dd2d2e7c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

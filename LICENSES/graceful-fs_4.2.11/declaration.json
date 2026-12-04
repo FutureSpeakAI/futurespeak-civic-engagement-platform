@@ -1,0 +1,16 @@
+{
+  "package": "graceful-fs@4.2.11",
+  "name": "graceful-fs",
+  "version": "4.2.11",
+  "license": "ISC",
+  "homepage": "https://github.com/isaacs/node-graceful-fs#readme",
+  "packageArchive": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/graceful-fs_4.2.11/LICENSE",
+      "sha256": "f65c5d9f22a317b2a10803bd1868461ce6499c2ed7217bc80c0cc772a748789c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

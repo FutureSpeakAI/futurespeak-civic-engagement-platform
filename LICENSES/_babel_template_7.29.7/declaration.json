@@ -1,0 +1,17 @@
+{
+  "package": "@babel/template@7.29.7",
+  "name": "@babel/template",
+  "version": "7.29.7",
+  "license": "MIT",
+  "author": "The Babel Team",
+  "homepage": "https://babel.dev/docs/en/next/babel-template",
+  "packageArchive": "https://registry.npmjs.org/%40babel%2Ftemplate/-/template-7.29.7.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_babel_template_7.29.7/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,24 @@
+{
+  "package": "pgpass@1.0.5",
+  "name": "pgpass",
+  "version": "1.0.5",
+  "license": "MIT",
+  "author": "Hannes Hörl",
+  "homepage": "https://github.com/hoegaarden/pgpass#readme",
+  "packageArchive": "https://registry.npmjs.org/pgpass/-/pgpass-1.0.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pgpass_1.0.5/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/pgpass_1.0.5/ORIGINAL-PACKAGE-README.md",
+      "sha256": "62549909404b5a0dcb2b4b74c9a930baf8095dbcfa1543c4ffc79378acd22b57",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

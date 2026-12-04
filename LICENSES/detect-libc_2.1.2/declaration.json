@@ -1,0 +1,17 @@
+{
+  "package": "detect-libc@2.1.2",
+  "name": "detect-libc",
+  "version": "2.1.2",
+  "license": "Apache-2.0",
+  "author": "Lovell Fuller",
+  "homepage": "https://github.com/lovell/detect-libc#readme",
+  "packageArchive": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/detect-libc_2.1.2/LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,24 @@
+{
+  "package": "stubs@3.0.0",
+  "name": "stubs",
+  "version": "3.0.0",
+  "license": "MIT",
+  "author": "Stephen Sawchuk",
+  "homepage": "https://github.com/stephenplusplus/stubs",
+  "packageArchive": "https://registry.npmjs.org/stubs/-/stubs-3.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/stubs_3.0.0/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/stubs_3.0.0/ORIGINAL-PACKAGE-README.md",
+      "sha256": "3bf22b70c2f211ca71420f8465c9173f07beca9e4472111c5a8e6d46a1070de9",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "is-promise@4.0.0",
+  "name": "is-promise",
+  "version": "4.0.0",
+  "license": "MIT",
+  "author": "ForbesLindesay",
+  "homepage": "https://github.com/then/is-promise#readme",
+  "packageArchive": "https://registry.npmjs.org/is-promise/-/is-promise-4.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/is-promise_4.0.0/LICENSE",
+      "sha256": "44191656d296391e0ec97e32f5385f0d02b6f2992694082d22ea04ba0f66f9e4"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

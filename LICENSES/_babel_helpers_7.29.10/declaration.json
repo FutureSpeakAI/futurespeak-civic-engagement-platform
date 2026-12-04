@@ -1,0 +1,17 @@
+{
+  "package": "@babel/helpers@7.29.10",
+  "name": "@babel/helpers",
+  "version": "7.29.10",
+  "license": "MIT",
+  "author": "The Babel Team",
+  "homepage": "https://babel.dev/docs/en/next/babel-helpers",
+  "packageArchive": "https://registry.npmjs.org/%40babel%2Fhelpers/-/helpers-7.29.10.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_babel_helpers_7.29.10/LICENSE",
+      "sha256": "4be9d87b56a306293223b490c0d0b245e9e94f39884147bf051a6c7b825aeb30"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

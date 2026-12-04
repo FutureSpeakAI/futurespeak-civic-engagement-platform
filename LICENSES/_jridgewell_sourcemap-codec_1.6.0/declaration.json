@@ -1,0 +1,17 @@
+{
+  "package": "@jridgewell/sourcemap-codec@1.6.0",
+  "name": "@jridgewell/sourcemap-codec",
+  "version": "1.6.0",
+  "license": "MIT",
+  "author": "Justin Ridgewell",
+  "homepage": "https://github.com/jridgewell/sourcemaps/tree/main/packages/sourcemap-codec",
+  "packageArchive": "https://registry.npmjs.org/%40jridgewell%2Fsourcemap-codec/-/sourcemap-codec-1.6.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_jridgewell_sourcemap-codec_1.6.0/LICENSE",
+      "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

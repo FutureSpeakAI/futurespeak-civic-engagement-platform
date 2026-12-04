@@ -1,0 +1,17 @@
+{
+  "package": "react-resizable-panels@2.1.9",
+  "name": "react-resizable-panels",
+  "version": "2.1.9",
+  "license": "MIT",
+  "author": "Brian Vaughn",
+  "homepage": "https://github.com/bvaughn/react-resizable-panels#readme",
+  "packageArchive": "https://registry.npmjs.org/react-resizable-panels/-/react-resizable-panels-2.1.9.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react-resizable-panels_2.1.9/LICENSE",
+      "sha256": "8b21167f99f3c016b39473b2984ceb03b54bf796dd9a7c74fcb80cfd513fe8a8"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

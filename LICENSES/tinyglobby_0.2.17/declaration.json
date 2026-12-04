@@ -1,0 +1,17 @@
+{
+  "package": "tinyglobby@0.2.17",
+  "name": "tinyglobby",
+  "version": "0.2.17",
+  "license": "MIT",
+  "author": "Superchupu",
+  "homepage": "https://superchupu.dev/tinyglobby",
+  "packageArchive": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/tinyglobby_0.2.17/LICENSE",
+      "sha256": "22c68811e174cbbfb3813d4135918df4f540959c14d872e601d9abe83d3cde8f"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

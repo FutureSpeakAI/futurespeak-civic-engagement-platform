@@ -1,0 +1,17 @@
+{
+  "package": "shebang-command@2.0.0",
+  "name": "shebang-command",
+  "version": "2.0.0",
+  "license": "MIT",
+  "author": "Kevin Mårtensson",
+  "homepage": "https://github.com/kevva/shebang-command#readme",
+  "packageArchive": "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/shebang-command_2.0.0/license",
+      "sha256": "69dee148a2cc470554dfa7142e830662062394d0fe67cddd379aba90dc60d6b3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

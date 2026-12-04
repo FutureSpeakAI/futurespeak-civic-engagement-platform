@@ -1,0 +1,17 @@
+{
+  "package": "split2@4.2.0",
+  "name": "split2",
+  "version": "4.2.0",
+  "license": "ISC",
+  "author": "Matteo Collina",
+  "homepage": "https://github.com/mcollina/split2#readme",
+  "packageArchive": "https://registry.npmjs.org/split2/-/split2-4.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/split2_4.2.0/LICENSE",
+      "sha256": "c372ef2fa1dfcb124ed807609751e75e3a009f108c5724916b489288fcb88a0c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

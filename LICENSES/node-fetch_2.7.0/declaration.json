@@ -1,0 +1,17 @@
+{
+  "package": "node-fetch@2.7.0",
+  "name": "node-fetch",
+  "version": "2.7.0",
+  "license": "MIT",
+  "author": "David Frank",
+  "homepage": "https://github.com/node-fetch/node-fetch",
+  "packageArchive": "https://registry.npmjs.org/node-fetch/-/node-fetch-2.7.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/node-fetch_2.7.0/LICENSE.md",
+      "sha256": "84eaa985e1ef71b8c630e8aba73404c219ff425c6fdb45c62e998b58d4fbdc8e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

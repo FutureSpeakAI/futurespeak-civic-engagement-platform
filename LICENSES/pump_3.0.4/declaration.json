@@ -1,0 +1,17 @@
+{
+  "package": "pump@3.0.4",
+  "name": "pump",
+  "version": "3.0.4",
+  "license": "MIT",
+  "author": "Mathias Buus Madsen",
+  "homepage": "https://github.com/mafintosh/pump#readme",
+  "packageArchive": "https://registry.npmjs.org/pump/-/pump-3.0.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pump_3.0.4/LICENSE",
+      "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

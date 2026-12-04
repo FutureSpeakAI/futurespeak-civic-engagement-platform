@@ -1,0 +1,17 @@
+{
+  "package": "debug@2.6.9",
+  "name": "debug",
+  "version": "2.6.9",
+  "license": "MIT",
+  "author": "Josh Junon",
+  "homepage": "https://github.com/debug-js/debug#readme",
+  "packageArchive": "https://registry.npmjs.org/debug/-/debug-2.6.9.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/debug_2.6.9/LICENSE",
+      "sha256": "98c970de440dcfc77471610aec2377c9d9b0db2b3be6d1add524a586e1d7f422"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

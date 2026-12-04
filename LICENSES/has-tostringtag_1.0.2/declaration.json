@@ -1,0 +1,17 @@
+{
+  "package": "has-tostringtag@1.0.2",
+  "name": "has-tostringtag",
+  "version": "1.0.2",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/inspect-js/has-tostringtag#readme",
+  "packageArchive": "https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/has-tostringtag_1.0.2/LICENSE",
+      "sha256": "e2560e002e13281578c75c850061d9255c33d16d732939e8c2db64c2506642fa"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

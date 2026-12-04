@@ -1,0 +1,16 @@
+{
+  "package": "string_decoder@1.4.0",
+  "name": "string_decoder",
+  "version": "1.4.0",
+  "license": "MIT",
+  "homepage": "https://github.com/nodejs/string_decoder",
+  "packageArchive": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.4.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/string_decoder_1.4.0/LICENSE",
+      "sha256": "11f2aafb37d06b3ee5bdaf06e9811141d0da05263c316f3d627f45c20d43261b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

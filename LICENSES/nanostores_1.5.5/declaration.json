@@ -1,0 +1,17 @@
+{
+  "package": "nanostores@1.5.5",
+  "name": "nanostores",
+  "version": "1.5.5",
+  "license": "MIT",
+  "author": "Andrey Sitnik",
+  "homepage": "https://github.com/nanostores/nanostores#readme",
+  "packageArchive": "https://registry.npmjs.org/nanostores/-/nanostores-1.5.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/nanostores_1.5.5/LICENSE",
+      "sha256": "181bc2685f0cea9d1beb28352420e3a7fb382b38895d2b430ed1b3bc39572af6"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

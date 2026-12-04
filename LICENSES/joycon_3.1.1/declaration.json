@@ -1,0 +1,17 @@
+{
+  "package": "joycon@3.1.1",
+  "name": "joycon",
+  "version": "3.1.1",
+  "license": "MIT",
+  "author": "egoist",
+  "homepage": "https://github.com/egoist/joycon#readme",
+  "packageArchive": "https://registry.npmjs.org/joycon/-/joycon-3.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/joycon_3.1.1/LICENSE",
+      "sha256": "35e14b59e62634be50f65371ca4041bde968562151be4d6039e42a3a6872a8bd"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

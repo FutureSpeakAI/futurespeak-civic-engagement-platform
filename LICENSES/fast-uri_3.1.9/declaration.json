@@ -1,0 +1,17 @@
+{
+  "package": "fast-uri@3.1.9",
+  "name": "fast-uri",
+  "version": "3.1.9",
+  "license": "BSD-3-Clause",
+  "author": "Vincent Le Goff",
+  "homepage": "https://github.com/fastify/fast-uri",
+  "packageArchive": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/fast-uri_3.1.9/LICENSE",
+      "sha256": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

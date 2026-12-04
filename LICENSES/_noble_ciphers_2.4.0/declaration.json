@@ -1,0 +1,17 @@
+{
+  "package": "@noble/ciphers@2.4.0",
+  "name": "@noble/ciphers",
+  "version": "2.4.0",
+  "license": "MIT",
+  "author": "Paul Miller",
+  "homepage": "https://paulmillr.com/noble/",
+  "packageArchive": "https://registry.npmjs.org/%40noble%2Fciphers/-/ciphers-2.4.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_noble_ciphers_2.4.0/LICENSE",
+      "sha256": "f36671a5487c9c5050efacb58011c37c24c55a889803cb036cf9d9a6347c1e2d"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

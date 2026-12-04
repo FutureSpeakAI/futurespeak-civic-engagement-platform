@@ -1,0 +1,21 @@
+{
+  "package": "@rollup/rollup-linux-x64-gnu@4.64.5",
+  "name": "@rollup/rollup-linux-x64-gnu",
+  "version": "4.64.5",
+  "license": "MIT",
+  "author": "Lukas Taegert-Atkinson",
+  "homepage": "https://rollupjs.org/",
+  "packageArchive": "https://registry.npmjs.org/%40rollup%2Frollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.64.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_rollup_rollup-linux-x64-gnu_4.64.5/LICENSE.md",
+      "sha256": "fa1bd040c5bdeefe65b3821cebf474f2733ce65df13089bd151dda1778e62fe8",
+      "source": "https://raw.githubusercontent.com/rollup/rollup/05a293809848a3d772e7ff2ba44adcbd23bd84b8/LICENSE.md",
+      "sourceCommit": "05a293809848a3d772e7ff2ba44adcbd23bd84b8",
+      "resolution": "registry-git-head",
+      "registryVersion": "4.64.5"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

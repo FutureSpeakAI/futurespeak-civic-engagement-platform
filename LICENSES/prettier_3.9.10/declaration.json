@@ -1,0 +1,21 @@
+{
+  "package": "prettier@3.9.10",
+  "name": "prettier",
+  "version": "3.9.10",
+  "license": "MIT",
+  "author": "James Long",
+  "homepage": "https://prettier.io",
+  "packageArchive": "https://registry.npmjs.org/prettier/-/prettier-3.9.10.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/prettier_3.9.10/LICENSE",
+      "sha256": "b0f2417199889f1c0d28ec4e0244eacf1a15de5819d61f641dd7d8f45153ac9c"
+    },
+    {
+      "file": "LICENSES/prettier_3.9.10/THIRD-PARTY-NOTICES.md",
+      "sha256": "3f58498bc5cc36173c44f33a33e2f7b30a2771274edf84bd75b8dc2d7a741dfd"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

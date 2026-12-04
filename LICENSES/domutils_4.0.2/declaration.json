@@ -1,0 +1,17 @@
+{
+  "package": "domutils@4.0.2",
+  "name": "domutils",
+  "version": "4.0.2",
+  "license": "BSD-2-Clause",
+  "author": "Felix Boehm",
+  "homepage": "https://github.com/fb55/domutils#readme",
+  "packageArchive": "https://registry.npmjs.org/domutils/-/domutils-4.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/domutils_4.0.2/LICENSE",
+      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "serve-static@2.2.1",
+  "name": "serve-static",
+  "version": "2.2.1",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/expressjs/serve-static#readme",
+  "packageArchive": "https://registry.npmjs.org/serve-static/-/serve-static-2.2.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/serve-static_2.2.1/LICENSE",
+      "sha256": "63b9a188d7d43e64b0558b7115255045b9fe20a5fc3ff483421cb899e7f52bcb"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

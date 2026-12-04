@@ -1,0 +1,17 @@
+{
+  "package": "@aws-sdk/credential-provider-sso@3.973.30",
+  "name": "@aws-sdk/credential-provider-sso",
+  "version": "3.973.30",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-sso",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Fcredential-provider-sso/-/credential-provider-sso-3.973.30.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_credential-provider-sso_3.973.30/LICENSE",
+      "sha256": "2ef1e48ea743d9c82313e6887858f7c1feaddd636f5a3f43926aab0143e67ebd"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

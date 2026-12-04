@@ -1,0 +1,17 @@
+{
+  "package": "jwa@2.0.1",
+  "name": "jwa",
+  "version": "2.0.1",
+  "license": "MIT",
+  "author": "Brian J. Brennan",
+  "homepage": "https://github.com/brianloveswords/node-jwa#readme",
+  "packageArchive": "https://registry.npmjs.org/jwa/-/jwa-2.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/jwa_2.0.1/LICENSE",
+      "sha256": "3320319f8a5f42bc4254e65471eca7a5ea4dc8c883c4c24b4868e36b14890bcf"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

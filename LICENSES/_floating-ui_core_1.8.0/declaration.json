@@ -1,0 +1,17 @@
+{
+  "package": "@floating-ui/core@1.8.0",
+  "name": "@floating-ui/core",
+  "version": "1.8.0",
+  "license": "MIT",
+  "author": "atomiks",
+  "homepage": "https://floating-ui.com",
+  "packageArchive": "https://registry.npmjs.org/%40floating-ui%2Fcore/-/core-1.8.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_floating-ui_core_1.8.0/LICENSE",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

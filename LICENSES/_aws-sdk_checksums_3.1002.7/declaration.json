@@ -1,0 +1,17 @@
+{
+  "package": "@aws-sdk/checksums@3.1002.7",
+  "name": "@aws-sdk/checksums",
+  "version": "3.1002.7",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/checksums",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Fchecksums/-/checksums-3.1002.7.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_checksums_3.1002.7/LICENSE",
+      "sha256": "07364a5f7d0177a59a05a0002187431f8f899320983c0dc049d72df015e8064c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

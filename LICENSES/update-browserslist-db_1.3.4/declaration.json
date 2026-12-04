@@ -1,0 +1,17 @@
+{
+  "package": "update-browserslist-db@1.3.4",
+  "name": "update-browserslist-db",
+  "version": "1.3.4",
+  "license": "MIT",
+  "author": "Andrey Sitnik",
+  "homepage": "https://github.com/browserslist/update-db#readme",
+  "packageArchive": "https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.3.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/update-browserslist-db_1.3.4/LICENSE",
+      "sha256": "9877e90da14aa8c931a1f9d07cc2a20ce119106e5dab1ebb41af865266d0cd2a"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

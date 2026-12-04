@@ -1,0 +1,17 @@
+{
+  "package": "@scalar/openapi-validator@0.1.29",
+  "name": "@scalar/openapi-validator",
+  "version": "0.1.29",
+  "license": "MIT",
+  "author": "Scalar",
+  "homepage": "https://github.com/scalar/scalar",
+  "packageArchive": "https://registry.npmjs.org/%40scalar%2Fopenapi-validator/-/openapi-validator-0.1.29.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_scalar_openapi-validator_0.1.29/LICENSE",
+      "sha256": "380cd0a6ad700e1f821f2a509f0dd9ff835041cee2d43daf5dedc1adb2bcc620"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,16 @@
+{
+  "package": "compressible@2.0.18",
+  "name": "compressible",
+  "version": "2.0.18",
+  "license": "MIT",
+  "homepage": "https://github.com/jshttp/compressible#readme",
+  "packageArchive": "https://registry.npmjs.org/compressible/-/compressible-2.0.18.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/compressible_2.0.18/LICENSE",
+      "sha256": "b6be1b6c4e8c0441448a70fc6517c8d1ad62ad6a614b1fd049f74aa86c8b9820"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "pino-std-serializers@7.1.0",
+  "name": "pino-std-serializers",
+  "version": "7.1.0",
+  "license": "MIT",
+  "author": "James Sumners",
+  "homepage": "https://github.com/pinojs/pino-std-serializers#readme",
+  "packageArchive": "https://registry.npmjs.org/pino-std-serializers/-/pino-std-serializers-7.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pino-std-serializers_7.1.0/LICENSE",
+      "sha256": "6206673d24786f09656f7a480b7c50af289e9690963aaa135af5b626de5250df"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

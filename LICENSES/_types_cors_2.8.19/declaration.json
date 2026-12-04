@@ -1,0 +1,16 @@
+{
+  "package": "@types/cors@2.8.19",
+  "name": "@types/cors",
+  "version": "2.8.19",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/cors",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fcors/-/cors-2.8.19.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_cors_2.8.19/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

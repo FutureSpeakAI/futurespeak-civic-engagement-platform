@@ -1,0 +1,17 @@
+{
+  "package": "kysely@0.29.9",
+  "name": "kysely",
+  "version": "0.29.9",
+  "license": "MIT",
+  "author": "Sami Koskimäki",
+  "homepage": "https://kysely.dev",
+  "packageArchive": "https://registry.npmjs.org/kysely/-/kysely-0.29.9.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/kysely_0.29.9/LICENSE",
+      "sha256": "f70408a03a6ae16b093ae84757bd813f861124e851efc7a17c3cb29ff247ff54"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

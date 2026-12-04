@@ -1,0 +1,17 @@
+{
+  "package": "es-define-property@1.0.1",
+  "name": "es-define-property",
+  "version": "1.0.1",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/ljharb/es-define-property#readme",
+  "packageArchive": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/es-define-property_1.0.1/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

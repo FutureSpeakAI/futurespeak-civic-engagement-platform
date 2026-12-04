@@ -1,0 +1,17 @@
+{
+  "package": "@hookform/resolvers@3.10.0",
+  "name": "@hookform/resolvers",
+  "version": "3.10.0",
+  "license": "MIT",
+  "author": "bluebill1049",
+  "homepage": "https://react-hook-form.com",
+  "packageArchive": "https://registry.npmjs.org/%40hookform%2Fresolvers/-/resolvers-3.10.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_hookform_resolvers_3.10.0/LICENSE",
+      "sha256": "e8eeb472f0a5889c2c51625b86a3f9b8630680adb9f49a125352e2e426392780"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

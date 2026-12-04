@@ -1,0 +1,20 @@
+{
+  "package": "@orval/fetch@8.51.0",
+  "name": "@orval/fetch",
+  "version": "8.51.0",
+  "license": "MIT",
+  "homepage": "https://orval.dev/docs/guides/fetch",
+  "packageArchive": "https://registry.npmjs.org/%40orval%2Ffetch/-/fetch-8.51.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_orval_fetch_8.51.0/LICENSE",
+      "sha256": "a8e153aafa1d73e70356ffaed4b1699a324c022b4ac4be9c3bdc385c96d52a20",
+      "source": "https://raw.githubusercontent.com/orval-labs/orval/v8.51.0/LICENSE",
+      "sourceTag": "v8.51.0",
+      "resolution": "version-matched-upstream-tag",
+      "registryVersion": "8.51.0"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

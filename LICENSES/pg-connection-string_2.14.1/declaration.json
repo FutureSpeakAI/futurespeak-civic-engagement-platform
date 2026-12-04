@@ -1,0 +1,17 @@
+{
+  "package": "pg-connection-string@2.14.1",
+  "name": "pg-connection-string",
+  "version": "2.14.1",
+  "license": "MIT",
+  "author": "Blaine Bublitz",
+  "homepage": "https://github.com/brianc/node-postgres/tree/master/packages/pg-connection-string",
+  "packageArchive": "https://registry.npmjs.org/pg-connection-string/-/pg-connection-string-2.14.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pg-connection-string_2.14.1/LICENSE",
+      "sha256": "2244b5486c4427001b6756a87b9a297d427c111dcc3ba64a097492a8979c23d0"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

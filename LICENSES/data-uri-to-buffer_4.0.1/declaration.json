@@ -1,0 +1,24 @@
+{
+  "package": "data-uri-to-buffer@4.0.1",
+  "name": "data-uri-to-buffer",
+  "version": "4.0.1",
+  "license": "MIT",
+  "author": "Nathan Rajlich",
+  "homepage": "https://github.com/TooTallNate/node-data-uri-to-buffer",
+  "packageArchive": "https://registry.npmjs.org/data-uri-to-buffer/-/data-uri-to-buffer-4.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/data-uri-to-buffer_4.0.1/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/data-uri-to-buffer_4.0.1/ORIGINAL-PACKAGE-README.md",
+      "sha256": "a7cc4332acfa1f9b6530e01aac77fefe74f2efa32579215fddaa473013f9a25c",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

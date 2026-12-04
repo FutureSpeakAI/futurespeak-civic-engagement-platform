@@ -1,0 +1,17 @@
+{
+  "package": "@noble/hashes@2.4.0",
+  "name": "@noble/hashes",
+  "version": "2.4.0",
+  "license": "MIT",
+  "author": "Paul Miller",
+  "homepage": "https://paulmillr.com/noble/",
+  "packageArchive": "https://registry.npmjs.org/%40noble%2Fhashes/-/hashes-2.4.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_noble_hashes_2.4.0/LICENSE",
+      "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

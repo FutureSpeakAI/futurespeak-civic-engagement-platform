@@ -1,0 +1,17 @@
+{
+  "package": "human-signals@8.0.1",
+  "name": "human-signals",
+  "version": "8.0.1",
+  "license": "Apache-2.0",
+  "author": "ehmicky",
+  "homepage": "https://www.github.com/ehmicky/human-signals",
+  "packageArchive": "https://registry.npmjs.org/human-signals/-/human-signals-8.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/human-signals_8.0.1/LICENSE",
+      "sha256": "f4ff0f211345d2496a6e9dc56d6f13f4ee52c0223ab718bfe7ebc77945af3942"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

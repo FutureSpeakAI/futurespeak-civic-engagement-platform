@@ -1,0 +1,17 @@
+{
+  "package": "fetch-blob@3.2.0",
+  "name": "fetch-blob",
+  "version": "3.2.0",
+  "license": "MIT",
+  "author": "Jimmy Wärting",
+  "homepage": "https://github.com/node-fetch/fetch-blob#readme",
+  "packageArchive": "https://registry.npmjs.org/fetch-blob/-/fetch-blob-3.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/fetch-blob_3.2.0/LICENSE",
+      "sha256": "a5edccac92c3aa845694dcfaa72a0c098c1ae40d5ca6a37e4e59d778cf8e29bd"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

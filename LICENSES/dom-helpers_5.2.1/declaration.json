@@ -1,0 +1,17 @@
+{
+  "package": "dom-helpers@5.2.1",
+  "name": "dom-helpers",
+  "version": "5.2.1",
+  "license": "MIT",
+  "author": "Jason Quense",
+  "homepage": "https://github.com/react-bootstrap/dom-helpers#readme",
+  "packageArchive": "https://registry.npmjs.org/dom-helpers/-/dom-helpers-5.2.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/dom-helpers_5.2.1/LICENSE",
+      "sha256": "1b0a9ba95a67bc484e028b13c61b83fc5aa1ca7957d1e2d43c2b0f70d9e9dd45"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

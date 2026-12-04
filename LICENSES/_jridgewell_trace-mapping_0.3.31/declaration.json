@@ -1,0 +1,17 @@
+{
+  "package": "@jridgewell/trace-mapping@0.3.31",
+  "name": "@jridgewell/trace-mapping",
+  "version": "0.3.31",
+  "license": "MIT",
+  "author": "Justin Ridgewell",
+  "homepage": "https://github.com/jridgewell/sourcemaps/tree/main/packages/trace-mapping",
+  "packageArchive": "https://registry.npmjs.org/%40jridgewell%2Ftrace-mapping/-/trace-mapping-0.3.31.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_jridgewell_trace-mapping_0.3.31/LICENSE",
+      "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

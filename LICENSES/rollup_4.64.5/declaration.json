@@ -1,0 +1,17 @@
+{
+  "package": "rollup@4.64.5",
+  "name": "rollup",
+  "version": "4.64.5",
+  "license": "MIT",
+  "author": "Rich Harris",
+  "homepage": "https://rollupjs.org/",
+  "packageArchive": "https://registry.npmjs.org/rollup/-/rollup-4.64.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/rollup_4.64.5/LICENSE.md",
+      "sha256": "fa1bd040c5bdeefe65b3821cebf474f2733ce65df13089bd151dda1778e62fe8"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

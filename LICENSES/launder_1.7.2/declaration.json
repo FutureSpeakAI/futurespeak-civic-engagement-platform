@@ -1,0 +1,17 @@
+{
+  "package": "launder@1.7.2",
+  "name": "launder",
+  "version": "1.7.2",
+  "license": "MIT",
+  "author": "Apostrophe Technologies, Inc.",
+  "homepage": "https://github.com/apostrophecms/apostrophe/tree/main/packages/launder#readme",
+  "packageArchive": "https://registry.npmjs.org/launder/-/launder-1.7.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/launder_1.7.2/LICENSE.md",
+      "sha256": "04023acc083d1f83f526f7f7f73c33f4e863df9fb80b300b758324a9e9244a93"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

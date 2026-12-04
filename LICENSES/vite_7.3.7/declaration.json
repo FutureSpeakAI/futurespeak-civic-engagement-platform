@@ -1,0 +1,17 @@
+{
+  "package": "vite@7.3.7",
+  "name": "vite",
+  "version": "7.3.7",
+  "license": "MIT",
+  "author": "Evan You",
+  "homepage": "https://vite.dev",
+  "packageArchive": "https://registry.npmjs.org/vite/-/vite-7.3.7.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/vite_7.3.7/LICENSE.md",
+      "sha256": "a77a1c089806b39ad339535bdf3677f636c91d96693e8ad7b11fe733f650ea64"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

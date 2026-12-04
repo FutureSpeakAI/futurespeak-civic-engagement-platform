@@ -1,0 +1,16 @@
+{
+  "package": "lightningcss@1.32.0",
+  "name": "lightningcss",
+  "version": "1.32.0",
+  "license": "MPL-2.0",
+  "homepage": "https://github.com/parcel-bundler/lightningcss#readme",
+  "packageArchive": "https://registry.npmjs.org/lightningcss/-/lightningcss-1.32.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/lightningcss_1.32.0/LICENSE",
+      "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

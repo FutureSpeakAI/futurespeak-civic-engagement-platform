@@ -1,0 +1,17 @@
+{
+  "package": "eventemitter3@4.0.7",
+  "name": "eventemitter3",
+  "version": "4.0.7",
+  "license": "MIT",
+  "author": "Arnout Kazemier",
+  "homepage": "https://github.com/primus/eventemitter3#readme",
+  "packageArchive": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-4.0.7.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/eventemitter3_4.0.7/LICENSE",
+      "sha256": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

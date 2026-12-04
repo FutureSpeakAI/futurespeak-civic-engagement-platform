@@ -1,0 +1,16 @@
+{
+  "package": "@radix-ui/react-portal@1.1.18",
+  "name": "@radix-ui/react-portal",
+  "version": "1.1.18",
+  "license": "MIT",
+  "homepage": "https://radix-ui.com/primitives",
+  "packageArchive": "https://registry.npmjs.org/%40radix-ui%2Freact-portal/-/react-portal-1.1.18.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_radix-ui_react-portal_1.1.18/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,24 @@
+{
+  "package": "@aws-sdk/credential-provider-http@3.972.88",
+  "name": "@aws-sdk/credential-provider-http",
+  "version": "3.972.88",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-http",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Fcredential-provider-http/-/credential-provider-http-3.972.88.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_credential-provider-http_3.972.88/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c274f80372d90c012937370f0e1f15087d22e308ef98b27cea5dc0d2d088366c",
+      "source": "https://spdx.org/licenses/Apache-2.0.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/_aws-sdk_credential-provider-http_3.972.88/ORIGINAL-PACKAGE-README.md",
+      "sha256": "27ef1d7518b40bb68d188dc925e6499fa5fc403e89b3c44eb8b61554980163e3",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

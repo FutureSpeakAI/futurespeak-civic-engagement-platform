@@ -1,0 +1,17 @@
+{
+  "package": "react-style-singleton@2.2.3",
+  "name": "react-style-singleton",
+  "version": "2.2.3",
+  "license": "MIT",
+  "author": "Anton Korzunov",
+  "homepage": "https://github.com/theKashey/react-style-singleton#readme",
+  "packageArchive": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react-style-singleton_2.2.3/LICENSE",
+      "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "is-stream@4.0.1",
+  "name": "is-stream",
+  "version": "4.0.1",
+  "license": "MIT",
+  "author": "Sindre Sorhus",
+  "homepage": "https://github.com/sindresorhus/is-stream#readme",
+  "packageArchive": "https://registry.npmjs.org/is-stream/-/is-stream-4.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/is-stream_4.0.1/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

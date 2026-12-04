@@ -1,0 +1,17 @@
+{
+  "package": "@smithy/credential-provider-imds@4.5.2",
+  "name": "@smithy/credential-provider-imds",
+  "version": "4.5.2",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/credential-provider-imds",
+  "packageArchive": "https://registry.npmjs.org/%40smithy%2Fcredential-provider-imds/-/credential-provider-imds-4.5.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_smithy_credential-provider-imds_4.5.2/LICENSE",
+      "sha256": "d82ceb8cbd004a2d4834085c557d55459f528e30268d95159ee1e4030a693a6e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

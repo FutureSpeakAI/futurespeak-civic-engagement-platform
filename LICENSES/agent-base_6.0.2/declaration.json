@@ -1,0 +1,24 @@
+{
+  "package": "agent-base@6.0.2",
+  "name": "agent-base",
+  "version": "6.0.2",
+  "license": "MIT",
+  "author": "Nathan Rajlich",
+  "homepage": "https://github.com/TooTallNate/proxy-agents#readme",
+  "packageArchive": "https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/agent-base_6.0.2/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/agent-base_6.0.2/ORIGINAL-PACKAGE-README.md",
+      "sha256": "f1425c3b72330fe4fb2aa5a2fb152e939bdf534692a32b5f0b38f74147b98556",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

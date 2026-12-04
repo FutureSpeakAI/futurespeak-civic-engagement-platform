@@ -1,0 +1,24 @@
+{
+  "package": "@drizzle-team/brocli@0.10.2",
+  "name": "@drizzle-team/brocli",
+  "version": "0.10.2",
+  "license": "Apache-2.0",
+  "author": "Drizzle Team",
+  "homepage": "https://github.com/drizzle-team/brocli",
+  "packageArchive": "https://registry.npmjs.org/%40drizzle-team%2Fbrocli/-/brocli-0.10.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_drizzle-team_brocli_0.10.2/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c274f80372d90c012937370f0e1f15087d22e308ef98b27cea5dc0d2d088366c",
+      "source": "https://spdx.org/licenses/Apache-2.0.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/_drizzle-team_brocli_0.10.2/ORIGINAL-PACKAGE-README.md",
+      "sha256": "7fb6f2091fbe825cf216de9e2965fdb35ea5f8948ba8dd3aebc54351599c39fe",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

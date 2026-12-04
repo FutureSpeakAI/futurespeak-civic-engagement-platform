@@ -1,0 +1,17 @@
+{
+  "package": "convert-source-map@2.0.0",
+  "name": "convert-source-map",
+  "version": "2.0.0",
+  "license": "MIT",
+  "author": "Thorsten Lorenz",
+  "homepage": "https://github.com/thlorenz/convert-source-map",
+  "packageArchive": "https://registry.npmjs.org/convert-source-map/-/convert-source-map-2.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/convert-source-map_2.0.0/LICENSE",
+      "sha256": "1fa6ee8bb95a81ae3d73a5bd074a3ac380ffec13697051063ca1a601921b91db"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "@standard-schema/spec@1.1.0",
+  "name": "@standard-schema/spec",
+  "version": "1.1.0",
+  "license": "MIT",
+  "author": "Colin McDonnell",
+  "homepage": "https://standardschema.dev",
+  "packageArchive": "https://registry.npmjs.org/%40standard-schema%2Fspec/-/spec-1.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_standard-schema_spec_1.1.0/LICENSE",
+      "sha256": "653b779005a3a4d64a7288c940f7b9a0e8f0b1e0375f6aa6af9473caf131e564"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,16 @@
+{
+  "package": "better-call@1.4.6",
+  "name": "better-call",
+  "version": "1.4.6",
+  "license": "MIT",
+  "homepage": "https://github.com/better-auth/better-call#readme",
+  "packageArchive": "https://registry.npmjs.org/better-call/-/better-call-1.4.6.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/better-call_1.4.6/LICENSE",
+      "sha256": "ad800a5024c64adeb3eafa2b2b01893027a68631ff367a993020d1ec36e11266"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

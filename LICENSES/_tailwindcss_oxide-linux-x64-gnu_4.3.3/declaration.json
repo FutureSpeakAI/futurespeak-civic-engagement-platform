@@ -1,0 +1,16 @@
+{
+  "package": "@tailwindcss/oxide-linux-x64-gnu@4.3.3",
+  "name": "@tailwindcss/oxide-linux-x64-gnu",
+  "version": "4.3.3",
+  "license": "MIT",
+  "homepage": "https://github.com/tailwindlabs/tailwindcss#readme",
+  "packageArchive": "https://registry.npmjs.org/%40tailwindcss%2Foxide-linux-x64-gnu/-/oxide-linux-x64-gnu-4.3.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_tailwindcss_oxide-linux-x64-gnu_4.3.3/LICENSE",
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

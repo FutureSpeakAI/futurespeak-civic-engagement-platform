@@ -1,0 +1,17 @@
+{
+  "package": "picomatch@4.0.7",
+  "name": "picomatch",
+  "version": "4.0.7",
+  "license": "MIT",
+  "author": "Jon Schlinkert",
+  "homepage": "https://github.com/micromatch/picomatch",
+  "packageArchive": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/picomatch_4.0.7/LICENSE",
+      "sha256": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "depd@2.0.0",
+  "name": "depd",
+  "version": "2.0.0",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/dougwilson/nodejs-depd#readme",
+  "packageArchive": "https://registry.npmjs.org/depd/-/depd-2.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/depd_2.0.0/LICENSE",
+      "sha256": "bd134b41da59e452fb5a1d366b660886f741c87c2bf9428e93764c419fbc40f5"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

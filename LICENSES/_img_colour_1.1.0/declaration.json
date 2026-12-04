@@ -1,0 +1,16 @@
+{
+  "package": "@img/colour@1.1.0",
+  "name": "@img/colour",
+  "version": "1.1.0",
+  "license": "MIT",
+  "homepage": "https://github.com/lovell/colour#readme",
+  "packageArchive": "https://registry.npmjs.org/%40img%2Fcolour/-/colour-1.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_img_colour_1.1.0/LICENSE.md",
+      "sha256": "e2eaa4603c14cb26f301e88648c12a853fa3f0f5da6d4b0972958c666e7f2ab8"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

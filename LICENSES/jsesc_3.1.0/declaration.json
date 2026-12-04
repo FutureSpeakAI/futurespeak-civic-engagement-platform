@@ -1,0 +1,17 @@
+{
+  "package": "jsesc@3.1.0",
+  "name": "jsesc",
+  "version": "3.1.0",
+  "license": "MIT",
+  "author": "Mathias Bynens",
+  "homepage": "https://mths.be/jsesc",
+  "packageArchive": "https://registry.npmjs.org/jsesc/-/jsesc-3.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/jsesc_3.1.0/LICENSE-MIT.txt",
+      "sha256": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

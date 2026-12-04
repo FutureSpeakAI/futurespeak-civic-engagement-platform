@@ -1,0 +1,17 @@
+{
+  "package": "ecdsa-sig-formatter@1.0.11",
+  "name": "ecdsa-sig-formatter",
+  "version": "1.0.11",
+  "license": "Apache-2.0",
+  "author": "D2L Corporation",
+  "homepage": "https://github.com/Brightspace/node-ecdsa-sig-formatter#readme",
+  "packageArchive": "https://registry.npmjs.org/ecdsa-sig-formatter/-/ecdsa-sig-formatter-1.0.11.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/ecdsa-sig-formatter_1.0.11/LICENSE",
+      "sha256": "50a6b24f8defc31a078aa9799a91d776f83948071574854f12473362aee74d0d"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

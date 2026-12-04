@@ -1,0 +1,17 @@
+{
+  "package": "recharts@2.15.4",
+  "name": "recharts",
+  "version": "2.15.4",
+  "license": "MIT",
+  "author": "recharts group",
+  "homepage": "https://github.com/recharts/recharts",
+  "packageArchive": "https://registry.npmjs.org/recharts/-/recharts-2.15.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/recharts_2.15.4/LICENSE",
+      "sha256": "2d3aa48a8d1d3b93093680e8e68d3a64cfb590c3ade377ffcaefc69dac7c2ce5"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

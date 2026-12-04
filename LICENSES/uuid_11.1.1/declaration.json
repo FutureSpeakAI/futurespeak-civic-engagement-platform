@@ -1,0 +1,16 @@
+{
+  "package": "uuid@11.1.1",
+  "name": "uuid",
+  "version": "11.1.1",
+  "license": "MIT",
+  "homepage": "https://github.com/uuidjs/uuid#readme",
+  "packageArchive": "https://registry.npmjs.org/uuid/-/uuid-11.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/uuid_11.1.1/LICENSE.md",
+      "sha256": "beaa6b04fb82e41dd2ad679e19e27953afb5999b1abbb455b6564e78ebfeb332"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

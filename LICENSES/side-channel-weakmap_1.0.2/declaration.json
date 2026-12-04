@@ -1,0 +1,17 @@
+{
+  "package": "side-channel-weakmap@1.0.2",
+  "name": "side-channel-weakmap",
+  "version": "1.0.2",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/ljharb/side-channel-weakmap#readme",
+  "packageArchive": "https://registry.npmjs.org/side-channel-weakmap/-/side-channel-weakmap-1.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/side-channel-weakmap_1.0.2/LICENSE",
+      "sha256": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

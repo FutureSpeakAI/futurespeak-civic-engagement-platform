@@ -1,0 +1,17 @@
+{
+  "package": "shebang-regex@3.0.0",
+  "name": "shebang-regex",
+  "version": "3.0.0",
+  "license": "MIT",
+  "author": "Sindre Sorhus",
+  "homepage": "https://github.com/sindresorhus/shebang-regex#readme",
+  "packageArchive": "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/shebang-regex_3.0.0/license",
+      "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

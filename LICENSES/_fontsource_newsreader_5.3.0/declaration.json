@@ -1,0 +1,17 @@
+{
+  "package": "@fontsource/newsreader@5.3.0",
+  "name": "@fontsource/newsreader",
+  "version": "5.3.0",
+  "license": "OFL-1.1",
+  "author": "Google Inc.",
+  "homepage": "https://fontsource.org/fonts/newsreader",
+  "packageArchive": "https://registry.npmjs.org/%40fontsource%2Fnewsreader/-/newsreader-5.3.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_fontsource_newsreader_5.3.0/LICENSE",
+      "sha256": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

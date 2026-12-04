@@ -1,0 +1,17 @@
+{
+  "package": "@oxc-project/types@0.159.0",
+  "name": "@oxc-project/types",
+  "version": "0.159.0",
+  "license": "MIT",
+  "author": "Boshen and oxc contributors",
+  "homepage": "https://oxc.rs",
+  "packageArchive": "https://registry.npmjs.org/%40oxc-project%2Ftypes/-/types-0.159.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_oxc-project_types_0.159.0/LICENSE",
+      "sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

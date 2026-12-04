@@ -1,0 +1,24 @@
+{
+  "package": "wouter@3.13.0",
+  "name": "wouter",
+  "version": "3.13.0",
+  "license": "Unlicense",
+  "author": "Alexey Taktarov",
+  "homepage": "https://github.com/molefrog/wouter#readme",
+  "packageArchive": "https://registry.npmjs.org/wouter/-/wouter-3.13.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/wouter_3.13.0/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "0bdebfeda07d45dada625ae1317c6f833186e798b171d0db640bcf32e92a8240",
+      "source": "https://spdx.org/licenses/Unlicense.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/wouter_3.13.0/ORIGINAL-PACKAGE-README.md",
+      "sha256": "f59227e5a17c12cd8c4fccaa40483f3adf8c727643fffe5f33be279c44ed8faa",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

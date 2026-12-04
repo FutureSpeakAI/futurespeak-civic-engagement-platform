@@ -1,0 +1,16 @@
+{
+  "package": "react-transition-group@4.4.5",
+  "name": "react-transition-group",
+  "version": "4.4.5",
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/reactjs/react-transition-group#readme",
+  "packageArchive": "https://registry.npmjs.org/react-transition-group/-/react-transition-group-4.4.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react-transition-group_4.4.5/LICENSE",
+      "sha256": "b9adc17ad75a847d8743be2843935f0842a0ea4f45e7b0c7e17ed0be98614b9b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

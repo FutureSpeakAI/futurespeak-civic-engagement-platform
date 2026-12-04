@@ -1,0 +1,17 @@
+{
+  "package": "tw-animate-css@1.4.0",
+  "name": "tw-animate-css",
+  "version": "1.4.0",
+  "license": "MIT",
+  "author": "Luca Bosin",
+  "homepage": "https://github.com/Wombosvideo/tw-animate-css#readme",
+  "packageArchive": "https://registry.npmjs.org/tw-animate-css/-/tw-animate-css-1.4.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/tw-animate-css_1.4.0/LICENSE",
+      "sha256": "039184dfa0a822397b3f45a435b5b1e538721587fbade96b9fa80f86cb354109"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

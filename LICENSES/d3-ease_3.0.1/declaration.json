@@ -1,0 +1,17 @@
+{
+  "package": "d3-ease@3.0.1",
+  "name": "d3-ease",
+  "version": "3.0.1",
+  "license": "BSD-3-Clause",
+  "author": "Mike Bostock",
+  "homepage": "https://d3js.org/d3-ease/",
+  "packageArchive": "https://registry.npmjs.org/d3-ease/-/d3-ease-3.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/d3-ease_3.0.1/LICENSE",
+      "sha256": "b989d9085148d21ff64a75e14462aefa06b2589a55553b07b1460c70081c7d08"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

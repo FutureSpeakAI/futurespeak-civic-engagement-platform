@@ -1,0 +1,24 @@
+{
+  "package": "@aws-sdk/nested-clients@3.998.5",
+  "name": "@aws-sdk/nested-clients",
+  "version": "3.998.5",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/nested-clients",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Fnested-clients/-/nested-clients-3.998.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_nested-clients_3.998.5/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c274f80372d90c012937370f0e1f15087d22e308ef98b27cea5dc0d2d088366c",
+      "source": "https://spdx.org/licenses/Apache-2.0.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/_aws-sdk_nested-clients_3.998.5/ORIGINAL-PACKAGE-README.md",
+      "sha256": "92cdad5ce2f6c085d7b65ee8c701340a75799ae6045f1b526b49a28caad27c30",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

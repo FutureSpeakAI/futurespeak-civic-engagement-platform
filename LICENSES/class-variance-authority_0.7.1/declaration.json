@@ -1,0 +1,17 @@
+{
+  "package": "class-variance-authority@0.7.1",
+  "name": "class-variance-authority",
+  "version": "0.7.1",
+  "license": "Apache-2.0",
+  "author": "Joe Bell",
+  "homepage": "https://github.com/joe-bell/cva#readme",
+  "packageArchive": "https://registry.npmjs.org/class-variance-authority/-/class-variance-authority-0.7.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/class-variance-authority_0.7.1/LICENSE",
+      "sha256": "0ccbf956cffc8dcf515809433cb5242ee67c94513d46e48c261d68d0880de406"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

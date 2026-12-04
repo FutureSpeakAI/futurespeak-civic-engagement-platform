@@ -1,0 +1,17 @@
+{
+  "package": "atomic-sleep@1.0.0",
+  "name": "atomic-sleep",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "David Mark Clements",
+  "homepage": "https://github.com/davidmarkclements/atomic-sleep#readme",
+  "packageArchive": "https://registry.npmjs.org/atomic-sleep/-/atomic-sleep-1.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/atomic-sleep_1.0.0/LICENSE",
+      "sha256": "8d58741278b289a7f4b6dde2d6273fca7711b9849452c477933d1cccd03db1e7"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

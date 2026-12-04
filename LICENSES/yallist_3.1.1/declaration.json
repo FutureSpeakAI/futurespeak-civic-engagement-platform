@@ -1,0 +1,17 @@
+{
+  "package": "yallist@3.1.1",
+  "name": "yallist",
+  "version": "3.1.1",
+  "license": "ISC",
+  "author": "Isaac Z. Schlueter",
+  "homepage": "https://github.com/isaacs/yallist#readme",
+  "packageArchive": "https://registry.npmjs.org/yallist/-/yallist-3.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/yallist_3.1.1/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

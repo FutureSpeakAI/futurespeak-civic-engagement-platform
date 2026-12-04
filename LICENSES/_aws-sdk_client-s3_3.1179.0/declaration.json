@@ -1,0 +1,17 @@
+{
+  "package": "@aws-sdk/client-s3@3.1179.0",
+  "name": "@aws-sdk/client-s3",
+  "version": "3.1179.0",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/clients/client-s3",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Fclient-s3/-/client-s3-3.1179.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_client-s3_3.1179.0/LICENSE",
+      "sha256": "e345c2ee7df4446e739de7b91535f0c10ddcd909b9753889e943ee637b05db8c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

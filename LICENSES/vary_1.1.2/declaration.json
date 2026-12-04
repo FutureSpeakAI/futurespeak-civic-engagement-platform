@@ -1,0 +1,17 @@
+{
+  "package": "vary@1.1.2",
+  "name": "vary",
+  "version": "1.1.2",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/jshttp/vary#readme",
+  "packageArchive": "https://registry.npmjs.org/vary/-/vary-1.1.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/vary_1.1.2/LICENSE",
+      "sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

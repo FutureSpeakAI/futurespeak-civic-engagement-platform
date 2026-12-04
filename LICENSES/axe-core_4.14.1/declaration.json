@@ -1,0 +1,20 @@
+{
+  "package": "axe-core@4.14.1",
+  "name": "axe-core",
+  "version": "4.14.1",
+  "license": "MPL-2.0",
+  "homepage": "https://www.deque.com/axe/",
+  "packageArchive": "https://registry.npmjs.org/axe-core/-/axe-core-4.14.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/axe-core_4.14.1/LICENSE",
+      "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e"
+    },
+    {
+      "file": "LICENSES/axe-core_4.14.1/LICENSE-3RD-PARTY.txt",
+      "sha256": "4f8563870d0fca38bbc3e00b6f670cb7fa9f380ba9f26a7f7d1184a6b18b1653"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

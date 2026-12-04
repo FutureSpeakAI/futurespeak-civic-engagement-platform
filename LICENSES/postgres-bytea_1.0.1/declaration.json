@@ -1,0 +1,17 @@
+{
+  "package": "postgres-bytea@1.0.1",
+  "name": "postgres-bytea",
+  "version": "1.0.1",
+  "license": "MIT",
+  "author": "Ben Drucker",
+  "homepage": "https://github.com/bendrucker/postgres-bytea#readme",
+  "packageArchive": "https://registry.npmjs.org/postgres-bytea/-/postgres-bytea-1.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/postgres-bytea_1.0.1/license",
+      "sha256": "f057f36739d53d228a746de4440c1e0c644ecde06d6beab45337d39c9d12a393"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

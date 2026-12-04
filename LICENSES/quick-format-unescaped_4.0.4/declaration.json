@@ -1,0 +1,17 @@
+{
+  "package": "quick-format-unescaped@4.0.4",
+  "name": "quick-format-unescaped",
+  "version": "4.0.4",
+  "license": "MIT",
+  "author": "David Mark Clements",
+  "homepage": "https://github.com/davidmarkclements/quick-format#readme",
+  "packageArchive": "https://registry.npmjs.org/quick-format-unescaped/-/quick-format-unescaped-4.0.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/quick-format-unescaped_4.0.4/LICENSE",
+      "sha256": "5ac141bfc70bec8f40838502436bfcb85e3f4c24377e41b9ddef07bdd6aa51bc"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

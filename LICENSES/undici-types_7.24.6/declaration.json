@@ -1,0 +1,16 @@
+{
+  "package": "undici-types@7.24.6",
+  "name": "undici-types",
+  "version": "7.24.6",
+  "license": "MIT",
+  "homepage": "https://undici.nodejs.org",
+  "packageArchive": "https://registry.npmjs.org/undici-types/-/undici-types-7.24.6.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/undici-types_7.24.6/LICENSE",
+      "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

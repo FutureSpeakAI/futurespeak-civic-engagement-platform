@@ -1,0 +1,16 @@
+{
+  "package": "pg-protocol@1.16.1",
+  "name": "pg-protocol",
+  "version": "1.16.1",
+  "license": "MIT",
+  "homepage": "https://github.com/brianc/node-postgres#readme",
+  "packageArchive": "https://registry.npmjs.org/pg-protocol/-/pg-protocol-1.16.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pg-protocol_1.16.1/LICENSE",
+      "sha256": "192b8f5c96900f04a1271dec39688655d7416c1c6ea84a508e18b50d2b6751f3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

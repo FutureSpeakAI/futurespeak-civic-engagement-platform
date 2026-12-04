@@ -1,0 +1,21 @@
+{
+  "package": "@nodable/entities@3.1.0",
+  "name": "@nodable/entities",
+  "version": "3.1.0",
+  "license": "MIT",
+  "author": "Amit Gupta",
+  "homepage": "https://github.com/nodable/val-parsers#readme",
+  "packageArchive": "https://registry.npmjs.org/%40nodable%2Fentities/-/entities-3.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_nodable_entities_3.1.0/LICENSE",
+      "sha256": "750cb3fb6362804957ef52caaf9b5c824015be44d494637330d7cd8834d31d40",
+      "source": "https://raw.githubusercontent.com/nodable/val-parsers/ac48e7ea591da372be023a481875c747535812b3/LICENSE",
+      "sourceCommit": "ac48e7ea591da372be023a481875c747535812b3",
+      "resolution": "registry-git-head",
+      "registryVersion": "3.1.0"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

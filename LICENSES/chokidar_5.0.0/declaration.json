@@ -1,0 +1,17 @@
+{
+  "package": "chokidar@5.0.0",
+  "name": "chokidar",
+  "version": "5.0.0",
+  "license": "MIT",
+  "author": "Paul Miller",
+  "homepage": "https://github.com/paulmillr/chokidar",
+  "packageArchive": "https://registry.npmjs.org/chokidar/-/chokidar-5.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/chokidar_5.0.0/LICENSE",
+      "sha256": "bdfd5e0edb6089e6586c8f15e6a86fab83ffbeeda3b3b7b33734ccb8c5906965"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "vaul@1.1.2",
+  "name": "vaul",
+  "version": "1.1.2",
+  "license": "MIT",
+  "author": "Emil Kowalski",
+  "homepage": "https://vaul.emilkowal.ski/",
+  "packageArchive": "https://registry.npmjs.org/vaul/-/vaul-1.1.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/vaul_1.1.2/LICENSE.md",
+      "sha256": "b09b9ccf866cc09b502d9cf4679e2461beb1469709ea0c6a30009766e10b3acf"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

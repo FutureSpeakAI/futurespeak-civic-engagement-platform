@@ -1,0 +1,17 @@
+{
+  "package": "compare-versions@6.1.1",
+  "name": "compare-versions",
+  "version": "6.1.1",
+  "license": "MIT",
+  "author": "Ole Michelsen",
+  "homepage": "https://github.com/omichelsen/compare-versions#readme",
+  "packageArchive": "https://registry.npmjs.org/compare-versions/-/compare-versions-6.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/compare-versions_6.1.1/LICENSE",
+      "sha256": "4c247e0dce60c6a29332afa80ba7d81243e7045b0e4b6e6e59e21fb5a1a7b5ab"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "pg-pool@3.14.0",
+  "name": "pg-pool",
+  "version": "3.14.0",
+  "license": "MIT",
+  "author": "Brian M. Carlson",
+  "homepage": "https://github.com/brianc/node-postgres/tree/master/packages/pg-pool#readme",
+  "packageArchive": "https://registry.npmjs.org/pg-pool/-/pg-pool-3.14.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pg-pool_3.14.0/LICENSE",
+      "sha256": "4f15ee7fc2a72082859d7e0d12dfa4bcdd70b1c744ad3850d07780730ac08557"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

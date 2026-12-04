@@ -1,0 +1,17 @@
+{
+  "package": "set-cookie-parser@3.2.3",
+  "name": "set-cookie-parser",
+  "version": "3.2.3",
+  "license": "MIT",
+  "author": "Nathan Friedly",
+  "homepage": "https://github.com/nfriedly/set-cookie-parser",
+  "packageArchive": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-3.2.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/set-cookie-parser_3.2.3/LICENSE",
+      "sha256": "c5c6c5183a789d122f267c405f685037efb87e27fcde28ab1dd7378a2d2f5962"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

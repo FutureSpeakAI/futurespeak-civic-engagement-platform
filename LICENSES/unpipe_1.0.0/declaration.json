@@ -1,0 +1,17 @@
+{
+  "package": "unpipe@1.0.0",
+  "name": "unpipe",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/stream-utils/unpipe#readme",
+  "packageArchive": "https://registry.npmjs.org/unpipe/-/unpipe-1.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/unpipe_1.0.0/LICENSE",
+      "sha256": "1a526fbe8d8577f5a4b1c2821842b55b7c0e18862531c62ae4ce69c9b19b74b6"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

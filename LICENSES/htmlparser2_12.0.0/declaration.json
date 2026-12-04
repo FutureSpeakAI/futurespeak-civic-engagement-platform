@@ -1,0 +1,17 @@
+{
+  "package": "htmlparser2@12.0.0",
+  "name": "htmlparser2",
+  "version": "12.0.0",
+  "license": "MIT",
+  "author": "Felix Boehm",
+  "homepage": "https://github.com/fb55/htmlparser2#readme",
+  "packageArchive": "https://registry.npmjs.org/htmlparser2/-/htmlparser2-12.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/htmlparser2_12.0.0/LICENSE",
+      "sha256": "204cfa747341660e4da64cd23e8c876c6b20279d247f48564993d3fc4a2eab47"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

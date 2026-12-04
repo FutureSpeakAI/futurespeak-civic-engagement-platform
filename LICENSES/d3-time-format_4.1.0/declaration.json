@@ -1,0 +1,17 @@
+{
+  "package": "d3-time-format@4.1.0",
+  "name": "d3-time-format",
+  "version": "4.1.0",
+  "license": "ISC",
+  "author": "Mike Bostock",
+  "homepage": "https://d3js.org/d3-time-format/",
+  "packageArchive": "https://registry.npmjs.org/d3-time-format/-/d3-time-format-4.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/d3-time-format_4.1.0/LICENSE",
+      "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

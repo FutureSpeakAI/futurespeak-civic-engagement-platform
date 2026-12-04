@@ -1,0 +1,17 @@
+{
+  "package": "event-target-shim@5.0.1",
+  "name": "event-target-shim",
+  "version": "5.0.1",
+  "license": "MIT",
+  "author": "Toru Nagashima",
+  "homepage": "https://github.com/mysticatea/event-target-shim",
+  "packageArchive": "https://registry.npmjs.org/event-target-shim/-/event-target-shim-5.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/event-target-shim_5.0.1/LICENSE",
+      "sha256": "97d87142793695cd73243de7258694abe85b3b6060fca7f247b0a2afa8219678"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

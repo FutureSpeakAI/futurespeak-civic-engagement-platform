@@ -1,0 +1,17 @@
+{
+  "package": "source-map-js@1.2.2",
+  "name": "source-map-js",
+  "version": "1.2.2",
+  "license": "BSD-3-Clause",
+  "author": "Valentin 7rulnik Semirulnik",
+  "homepage": "https://github.com/7rulnik/source-map-js",
+  "packageArchive": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/source-map-js_1.2.2/LICENSE",
+      "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

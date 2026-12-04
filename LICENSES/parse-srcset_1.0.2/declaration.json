@@ -1,0 +1,17 @@
+{
+  "package": "parse-srcset@1.0.2",
+  "name": "parse-srcset",
+  "version": "1.0.2",
+  "license": "MIT",
+  "author": "Alex Bell",
+  "homepage": "https://github.com/albell/parse-srcset#readme",
+  "packageArchive": "https://registry.npmjs.org/parse-srcset/-/parse-srcset-1.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/parse-srcset_1.0.2/LICENSE",
+      "sha256": "240b6a23478dc1b044a457f1e9260c725d50b66b2502f7c3240f54f79c13ab58"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

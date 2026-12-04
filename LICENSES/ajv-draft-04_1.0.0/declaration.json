@@ -1,0 +1,17 @@
+{
+  "package": "ajv-draft-04@1.0.0",
+  "name": "ajv-draft-04",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Evgeny Poberezkin",
+  "homepage": "https://github.com/ajv-validator/ajv-draft-04#readme",
+  "packageArchive": "https://registry.npmjs.org/ajv-draft-04/-/ajv-draft-04-1.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/ajv-draft-04_1.0.0/LICENSE",
+      "sha256": "6e737548e1fc84ae35ef356774ab1f764674f9e0f35b80e77dc2e158d5104fa3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

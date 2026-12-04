@@ -1,0 +1,17 @@
+{
+  "package": "real-require@0.2.0",
+  "name": "real-require",
+  "version": "0.2.0",
+  "license": "MIT",
+  "author": "Paolo Insogna",
+  "homepage": "https://github.com/pinojs/real-require",
+  "packageArchive": "https://registry.npmjs.org/real-require/-/real-require-0.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/real-require_0.2.0/LICENSE.md",
+      "sha256": "cbf263504e800cf09f99962cce8497b76eef79c3526bca434b90c3ef4c17220d"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "tailwind-merge@3.7.0",
+  "name": "tailwind-merge",
+  "version": "3.7.0",
+  "license": "MIT",
+  "author": "Dany Castillo",
+  "homepage": "https://github.com/dcastil/tailwind-merge",
+  "packageArchive": "https://registry.npmjs.org/tailwind-merge/-/tailwind-merge-3.7.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/tailwind-merge_3.7.0/LICENSE.md",
+      "sha256": "d4c70c7ce38cea8778f0aed3fc0bef0a9dbd27f13bd8b6773cbd6d37941971e5"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "tsx@4.23.15",
+  "name": "tsx",
+  "version": "4.23.15",
+  "license": "MIT",
+  "author": "Hiroki Osame",
+  "homepage": "https://tsx.hirok.io",
+  "packageArchive": "https://registry.npmjs.org/tsx/-/tsx-4.23.15.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/tsx_4.23.15/LICENSE",
+      "sha256": "8dded67841a9261a622c739fb61c81785e93765de852828ceeb9403d20a74581"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

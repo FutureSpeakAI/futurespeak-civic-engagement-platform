@@ -1,0 +1,16 @@
+{
+  "package": "pathe@2.0.3",
+  "name": "pathe",
+  "version": "2.0.3",
+  "license": "MIT",
+  "homepage": "https://github.com/unjs/pathe#readme",
+  "packageArchive": "https://registry.npmjs.org/pathe/-/pathe-2.0.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pathe_2.0.3/LICENSE",
+      "sha256": "52e92576851154bad7737e90cc72818936f43665cb0e3f7428ed8edc8cc5709b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

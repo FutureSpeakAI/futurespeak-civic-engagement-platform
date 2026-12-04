@@ -1,0 +1,17 @@
+{
+  "package": "@babel/parser@7.29.9",
+  "name": "@babel/parser",
+  "version": "7.29.9",
+  "license": "MIT",
+  "author": "The Babel Team",
+  "homepage": "https://babel.dev/docs/en/next/babel-parser",
+  "packageArchive": "https://registry.npmjs.org/%40babel%2Fparser/-/parser-7.29.9.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_babel_parser_7.29.9/LICENSE",
+      "sha256": "2e97627cb278aa7556fb9e8817368302301a595b6c7582512b8d74c57b773652"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

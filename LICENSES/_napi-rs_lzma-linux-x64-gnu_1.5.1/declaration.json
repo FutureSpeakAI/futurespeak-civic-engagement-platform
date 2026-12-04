@@ -1,0 +1,23 @@
+{
+  "package": "@napi-rs/lzma-linux-x64-gnu@1.5.1",
+  "name": "@napi-rs/lzma-linux-x64-gnu",
+  "version": "1.5.1",
+  "license": "MIT",
+  "homepage": "https://github.com/Brooooooklyn/lzma#readme",
+  "packageArchive": "https://registry.npmjs.org/%40napi-rs%2Flzma-linux-x64-gnu/-/lzma-linux-x64-gnu-1.5.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_napi-rs_lzma-linux-x64-gnu_1.5.1/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/_napi-rs_lzma-linux-x64-gnu_1.5.1/ORIGINAL-PACKAGE-README.md",
+      "sha256": "7834d70d367925c2c04144eb00e93685a2e7ce78bd541f5a28424b30e3176b27",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

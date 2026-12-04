@@ -1,0 +1,17 @@
+{
+  "package": "end-of-stream@1.4.5",
+  "name": "end-of-stream",
+  "version": "1.4.5",
+  "license": "MIT",
+  "author": "Mathias Buus",
+  "homepage": "https://github.com/mafintosh/end-of-stream",
+  "packageArchive": "https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/end-of-stream_1.4.5/LICENSE",
+      "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

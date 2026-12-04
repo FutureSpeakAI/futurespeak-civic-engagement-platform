@@ -1,0 +1,16 @@
+{
+  "package": "@types/range-parser@1.2.7",
+  "name": "@types/range-parser",
+  "version": "1.2.7",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/range-parser",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Frange-parser/-/range-parser-1.2.7.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_range-parser_1.2.7/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,16 @@
+{
+  "package": "compression@1.8.2",
+  "name": "compression",
+  "version": "1.8.2",
+  "license": "MIT",
+  "homepage": "https://github.com/expressjs/compression#readme",
+  "packageArchive": "https://registry.npmjs.org/compression/-/compression-1.8.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/compression_1.8.2/LICENSE",
+      "sha256": "23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

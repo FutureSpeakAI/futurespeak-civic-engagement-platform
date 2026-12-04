@@ -1,0 +1,17 @@
+{
+  "package": "caniuse-lite@1.0.30001815",
+  "name": "caniuse-lite",
+  "version": "1.0.30001815",
+  "license": "CC-BY-4.0",
+  "author": "Ben Briggs",
+  "homepage": "https://github.com/browserslist/caniuse-lite#readme",
+  "packageArchive": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001815.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/caniuse-lite_1.0.30001815/LICENSE",
+      "sha256": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

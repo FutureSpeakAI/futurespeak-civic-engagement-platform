@@ -1,0 +1,17 @@
+{
+  "package": "@aws-sdk/credential-provider-web-identity@3.972.92",
+  "name": "@aws-sdk/credential-provider-web-identity",
+  "version": "3.972.92",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-web-identity",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Fcredential-provider-web-identity/-/credential-provider-web-identity-3.972.92.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_credential-provider-web-identity_3.972.92/LICENSE",
+      "sha256": "2ef1e48ea743d9c82313e6887858f7c1feaddd636f5a3f43926aab0143e67ebd"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

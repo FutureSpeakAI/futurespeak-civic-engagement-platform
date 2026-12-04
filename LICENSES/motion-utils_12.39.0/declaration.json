@@ -1,0 +1,17 @@
+{
+  "package": "motion-utils@12.39.0",
+  "name": "motion-utils",
+  "version": "12.39.0",
+  "license": "MIT",
+  "author": "Matt Perry",
+  "homepage": "https://github.com/motiondivision/motion#readme",
+  "packageArchive": "https://registry.npmjs.org/motion-utils/-/motion-utils-12.39.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/motion-utils_12.39.0/LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

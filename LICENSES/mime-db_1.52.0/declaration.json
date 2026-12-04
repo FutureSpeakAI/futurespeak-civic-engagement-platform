@@ -1,0 +1,16 @@
+{
+  "package": "mime-db@1.52.0",
+  "name": "mime-db",
+  "version": "1.52.0",
+  "license": "MIT",
+  "homepage": "https://github.com/jshttp/mime-db#readme",
+  "packageArchive": "https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/mime-db_1.52.0/LICENSE",
+      "sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

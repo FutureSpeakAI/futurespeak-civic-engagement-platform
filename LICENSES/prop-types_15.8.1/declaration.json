@@ -1,0 +1,16 @@
+{
+  "package": "prop-types@15.8.1",
+  "name": "prop-types",
+  "version": "15.8.1",
+  "license": "MIT",
+  "homepage": "https://facebook.github.io/react/",
+  "packageArchive": "https://registry.npmjs.org/prop-types/-/prop-types-15.8.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/prop-types_15.8.1/LICENSE",
+      "sha256": "f657f99d3fb9647db92628e96007aabb46e5f04f33e49999075aab8e250ca7ce"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

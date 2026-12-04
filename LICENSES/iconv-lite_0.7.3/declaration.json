@@ -1,0 +1,17 @@
+{
+  "package": "iconv-lite@0.7.3",
+  "name": "iconv-lite",
+  "version": "0.7.3",
+  "license": "MIT",
+  "author": "Alexander Shtuchkin",
+  "homepage": "https://github.com/pillarjs/iconv-lite",
+  "packageArchive": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/iconv-lite_0.7.3/LICENSE",
+      "sha256": "ac779f7314c74f232ef847ea86e714abe25cf6eeb5cc97b69451b74e2af6492d"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

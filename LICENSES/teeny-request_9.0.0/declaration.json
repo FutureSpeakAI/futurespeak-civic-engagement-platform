@@ -1,0 +1,17 @@
+{
+  "package": "teeny-request@9.0.0",
+  "name": "teeny-request",
+  "version": "9.0.0",
+  "license": "Apache-2.0",
+  "author": "fhinkel",
+  "homepage": "https://github.com/googleapis/teeny-request#readme",
+  "packageArchive": "https://registry.npmjs.org/teeny-request/-/teeny-request-9.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/teeny-request_9.0.0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

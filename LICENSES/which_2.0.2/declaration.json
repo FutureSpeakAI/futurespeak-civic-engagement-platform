@@ -1,0 +1,17 @@
+{
+  "package": "which@2.0.2",
+  "name": "which",
+  "version": "2.0.2",
+  "license": "ISC",
+  "author": "Isaac Z. Schlueter",
+  "homepage": "https://github.com/isaacs/node-which#readme",
+  "packageArchive": "https://registry.npmjs.org/which/-/which-2.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/which_2.0.2/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

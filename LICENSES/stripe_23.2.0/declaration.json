@@ -1,0 +1,17 @@
+{
+  "package": "stripe@23.2.0",
+  "name": "stripe",
+  "version": "23.2.0",
+  "license": "MIT",
+  "author": "Stripe",
+  "homepage": "https://github.com/stripe/stripe-node",
+  "packageArchive": "https://registry.npmjs.org/stripe/-/stripe-23.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/stripe_23.2.0/LICENSE",
+      "sha256": "b36d54d51ac6f20b867c24264b9433f54372c3370d4984cf1c9884c5c6de1f7a"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

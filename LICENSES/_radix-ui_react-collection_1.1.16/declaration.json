@@ -1,0 +1,16 @@
+{
+  "package": "@radix-ui/react-collection@1.1.16",
+  "name": "@radix-ui/react-collection",
+  "version": "1.1.16",
+  "license": "MIT",
+  "homepage": "https://radix-ui.com/primitives",
+  "packageArchive": "https://registry.npmjs.org/%40radix-ui%2Freact-collection/-/react-collection-1.1.16.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_radix-ui_react-collection_1.1.16/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

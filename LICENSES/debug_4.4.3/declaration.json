@@ -1,0 +1,17 @@
+{
+  "package": "debug@4.4.3",
+  "name": "debug",
+  "version": "4.4.3",
+  "license": "MIT",
+  "author": "Josh Junon",
+  "homepage": "https://github.com/debug-js/debug#readme",
+  "packageArchive": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/debug_4.4.3/LICENSE",
+      "sha256": "3a61c6c96caf5c1d9b623fb9b04c822b783dfcb78aa7e49c76a3f643e6ed7f95"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

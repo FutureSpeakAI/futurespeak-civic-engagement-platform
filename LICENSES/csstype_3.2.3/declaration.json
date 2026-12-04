@@ -1,0 +1,17 @@
+{
+  "package": "csstype@3.2.3",
+  "name": "csstype",
+  "version": "3.2.3",
+  "license": "MIT",
+  "author": "Fredrik Nicol",
+  "homepage": "https://github.com/frenic/csstype#readme",
+  "packageArchive": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/csstype_3.2.3/LICENSE",
+      "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

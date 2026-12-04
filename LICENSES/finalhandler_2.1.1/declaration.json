@@ -1,0 +1,17 @@
+{
+  "package": "finalhandler@2.1.1",
+  "name": "finalhandler",
+  "version": "2.1.1",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/pillarjs/finalhandler#readme",
+  "packageArchive": "https://registry.npmjs.org/finalhandler/-/finalhandler-2.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/finalhandler_2.1.1/LICENSE",
+      "sha256": "47dcccf62bf40469d23849b0b1dc8df9fc91bce219b880c638d4dc4596e6b5cf"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

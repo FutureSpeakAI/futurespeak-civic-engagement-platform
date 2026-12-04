@@ -1,0 +1,16 @@
+{
+  "package": "@radix-ui/react-toggle-group@1.1.20",
+  "name": "@radix-ui/react-toggle-group",
+  "version": "1.1.20",
+  "license": "MIT",
+  "homepage": "https://radix-ui.com/primitives",
+  "packageArchive": "https://registry.npmjs.org/%40radix-ui%2Freact-toggle-group/-/react-toggle-group-1.1.20.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_radix-ui_react-toggle-group_1.1.20/LICENSE",
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

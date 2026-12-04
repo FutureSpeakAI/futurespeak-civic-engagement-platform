@@ -1,0 +1,17 @@
+{
+  "package": "signal-exit@4.1.0",
+  "name": "signal-exit",
+  "version": "4.1.0",
+  "license": "ISC",
+  "author": "Ben Coe",
+  "homepage": "https://github.com/tapjs/signal-exit#readme",
+  "packageArchive": "https://registry.npmjs.org/signal-exit/-/signal-exit-4.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/signal-exit_4.1.0/LICENSE.txt",
+      "sha256": "b173e19b9a78df305577ace0e52ef45a4bcc915ea28b47b256dc3b68dcb1f7e7"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

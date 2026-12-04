@@ -1,0 +1,17 @@
+{
+  "package": "http-errors@2.0.1",
+  "name": "http-errors",
+  "version": "2.0.1",
+  "license": "MIT",
+  "author": "Jonathan Ong",
+  "homepage": "https://github.com/jshttp/http-errors#readme",
+  "packageArchive": "https://registry.npmjs.org/http-errors/-/http-errors-2.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/http-errors_2.0.1/LICENSE",
+      "sha256": "dcb94ff9b1e037a847bc20589dc81a1066d041fd4c16deb18b0fa968c66cf395"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

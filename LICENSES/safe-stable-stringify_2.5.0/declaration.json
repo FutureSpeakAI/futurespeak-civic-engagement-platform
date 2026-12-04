@@ -1,0 +1,17 @@
+{
+  "package": "safe-stable-stringify@2.5.0",
+  "name": "safe-stable-stringify",
+  "version": "2.5.0",
+  "license": "MIT",
+  "author": "Ruben Bridgewater",
+  "homepage": "https://github.com/BridgeAR/safe-stable-stringify#readme",
+  "packageArchive": "https://registry.npmjs.org/safe-stable-stringify/-/safe-stable-stringify-2.5.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/safe-stable-stringify_2.5.0/LICENSE",
+      "sha256": "3a6d6de49d284a36c5d271ef0e62eca1838cc460dd7630e3f2c347c8f5b2232a"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,21 @@
+{
+  "package": "embla-carousel-reactive-utils@8.6.0",
+  "name": "embla-carousel-reactive-utils",
+  "version": "8.6.0",
+  "license": "MIT",
+  "author": "David Jerleke",
+  "homepage": "https://www.embla-carousel.com",
+  "packageArchive": "https://registry.npmjs.org/embla-carousel-reactive-utils/-/embla-carousel-reactive-utils-8.6.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/embla-carousel-reactive-utils_8.6.0/LICENSE",
+      "sha256": "992490064b90ec94c302fe5f29dcc14cb44145857064e46f9ffe6c8f511c1093",
+      "source": "https://raw.githubusercontent.com/davidjerleke/embla-carousel/0fe65834136f1aa35e4c1a4a477e5ccb4bb5ee54/LICENSE",
+      "sourceCommit": "0fe65834136f1aa35e4c1a4a477e5ccb4bb5ee54",
+      "resolution": "registry-git-head",
+      "registryVersion": "8.6.0"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

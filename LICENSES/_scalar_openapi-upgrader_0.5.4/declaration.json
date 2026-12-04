@@ -1,0 +1,17 @@
+{
+  "package": "@scalar/openapi-upgrader@0.5.4",
+  "name": "@scalar/openapi-upgrader",
+  "version": "0.5.4",
+  "license": "MIT",
+  "author": "Scalar",
+  "homepage": "https://github.com/scalar/scalar",
+  "packageArchive": "https://registry.npmjs.org/%40scalar%2Fopenapi-upgrader/-/openapi-upgrader-0.5.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_scalar_openapi-upgrader_0.5.4/LICENSE",
+      "sha256": "380cd0a6ad700e1f821f2a509f0dd9ff835041cee2d43daf5dedc1adb2bcc620"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

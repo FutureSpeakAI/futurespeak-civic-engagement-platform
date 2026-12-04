@@ -1,0 +1,17 @@
+{
+  "package": "@smithy/core@3.41.1",
+  "name": "@smithy/core",
+  "version": "3.41.1",
+  "license": "Apache-2.0",
+  "author": "AWS Smithy Team",
+  "homepage": "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/core",
+  "packageArchive": "https://registry.npmjs.org/%40smithy%2Fcore/-/core-3.41.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_smithy_core_3.41.1/LICENSE",
+      "sha256": "07364a5f7d0177a59a05a0002187431f8f899320983c0dc049d72df015e8064c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

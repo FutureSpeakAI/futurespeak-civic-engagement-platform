@@ -1,0 +1,17 @@
+{
+  "package": "d3-scale@4.0.2",
+  "name": "d3-scale",
+  "version": "4.0.2",
+  "license": "ISC",
+  "author": "Mike Bostock",
+  "homepage": "https://d3js.org/d3-scale/",
+  "packageArchive": "https://registry.npmjs.org/d3-scale/-/d3-scale-4.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/d3-scale_4.0.2/LICENSE",
+      "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

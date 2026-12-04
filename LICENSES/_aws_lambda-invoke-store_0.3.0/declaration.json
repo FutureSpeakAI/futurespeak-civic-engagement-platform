@@ -1,0 +1,17 @@
+{
+  "package": "@aws/lambda-invoke-store@0.3.0",
+  "name": "@aws/lambda-invoke-store",
+  "version": "0.3.0",
+  "license": "Apache-2.0",
+  "author": "Amazon Web Services",
+  "homepage": "https://github.com/awslabs/aws-lambda-invoke-store",
+  "packageArchive": "https://registry.npmjs.org/%40aws%2Flambda-invoke-store/-/lambda-invoke-store-0.3.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws_lambda-invoke-store_0.3.0/LICENSE",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

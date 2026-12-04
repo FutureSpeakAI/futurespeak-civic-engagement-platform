@@ -1,0 +1,19 @@
+{
+  "package": "tr46@0.0.3",
+  "name": "tr46",
+  "version": "0.0.3",
+  "license": "MIT",
+  "author": "Sebastian Mayr",
+  "homepage": "https://github.com/Sebmaster/tr46.js#readme",
+  "packageArchive": "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/tr46_0.0.3/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

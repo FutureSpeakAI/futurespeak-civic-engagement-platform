@@ -1,0 +1,17 @@
+{
+  "package": "@img/sharp-linux-x64@0.35.6",
+  "name": "@img/sharp-linux-x64",
+  "version": "0.35.6",
+  "license": "Apache-2.0",
+  "author": "Lovell Fuller",
+  "homepage": "https://sharp.pixelplumbing.com",
+  "packageArchive": "https://registry.npmjs.org/%40img%2Fsharp-linux-x64/-/sharp-linux-x64-0.35.6.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_img_sharp-linux-x64_0.35.6/LICENSE",
+      "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

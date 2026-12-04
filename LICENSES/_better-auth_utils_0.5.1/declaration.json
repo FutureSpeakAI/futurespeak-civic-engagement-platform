@@ -1,0 +1,17 @@
+{
+  "package": "@better-auth/utils@0.5.1",
+  "name": "@better-auth/utils",
+  "version": "0.5.1",
+  "license": "MIT",
+  "author": "Bereket Engida",
+  "homepage": "https://github.com/better-auth/utils#readme",
+  "packageArchive": "https://registry.npmjs.org/%40better-auth%2Futils/-/utils-0.5.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_better-auth_utils_0.5.1/LICENSE",
+      "sha256": "b5052b5db9a8720634e5243aaf019269ddd93c2e43f46a09f72b99e0004c8680"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

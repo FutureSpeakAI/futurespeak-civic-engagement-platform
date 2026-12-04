@@ -1,0 +1,16 @@
+{
+  "package": "rou3@0.9.2",
+  "name": "rou3",
+  "version": "0.9.2",
+  "license": "MIT",
+  "homepage": "https://github.com/h3js/rou3#readme",
+  "packageArchive": "https://registry.npmjs.org/rou3/-/rou3-0.9.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/rou3_0.9.2/LICENSE",
+      "sha256": "46231df5a7733c3f52f11b71f3df61813007745b62b09031acfb45fb42d75082"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "react-day-picker@9.14.0",
+  "name": "react-day-picker",
+  "version": "9.14.0",
+  "license": "MIT",
+  "author": "Giampaolo Bellavite",
+  "homepage": "https://daypicker.dev",
+  "packageArchive": "https://registry.npmjs.org/react-day-picker/-/react-day-picker-9.14.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react-day-picker_9.14.0/LICENSE",
+      "sha256": "45d115f88e2b50de2113bafbc5e877f8e85dc9236d5d304a855ed4756f7e4439"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

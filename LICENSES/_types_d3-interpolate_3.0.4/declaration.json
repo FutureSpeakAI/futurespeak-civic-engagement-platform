@@ -1,0 +1,16 @@
+{
+  "package": "@types/d3-interpolate@3.0.4",
+  "name": "@types/d3-interpolate",
+  "version": "3.0.4",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/d3-interpolate",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fd3-interpolate/-/d3-interpolate-3.0.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_d3-interpolate_3.0.4/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

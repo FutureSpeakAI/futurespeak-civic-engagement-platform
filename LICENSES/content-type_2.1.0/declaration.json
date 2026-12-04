@@ -1,0 +1,17 @@
+{
+  "package": "content-type@2.1.0",
+  "name": "content-type",
+  "version": "2.1.0",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/jshttp/content-type#readme",
+  "packageArchive": "https://registry.npmjs.org/content-type/-/content-type-2.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/content-type_2.1.0/LICENSE",
+      "sha256": "257aed98914108e91a337912727b6a802eef218248507f74b76faffaff517a38"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

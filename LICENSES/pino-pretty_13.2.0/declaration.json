@@ -1,0 +1,17 @@
+{
+  "package": "pino-pretty@13.2.0",
+  "name": "pino-pretty",
+  "version": "13.2.0",
+  "license": "MIT",
+  "author": "James Sumners",
+  "homepage": "https://github.com/pinojs/pino-pretty#readme",
+  "packageArchive": "https://registry.npmjs.org/pino-pretty/-/pino-pretty-13.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pino-pretty_13.2.0/LICENSE",
+      "sha256": "4a979e76cd5e6515e37baa8f71cb703cdfc92f13b83e84285cbe8ff87b277232"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

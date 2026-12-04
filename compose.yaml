@@ -1,0 +1,65 @@
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: futurespeak
+      POSTGRES_USER: futurespeak
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a unique database password}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U futurespeak"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    build: .
+    env_file: .env
+    working_dir: /app/artifacts/api-server
+    command: ["node","--import","tsx","src/platform/migrate.ts"]
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    build: .
+    env_file: .env
+    environment:
+      MEDIA_DIR: /media
+      BACKUP_DIR: /backups
+      PRIVATE_CONFIG_DIR: /private
+      WORKER_IN_WEB: "false"
+      SOURCE_ARCHIVE: ${SOURCE_ARCHIVE:-/app/corresponding-source.tar.gz}
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - media:/media
+      - backups:/backups
+      - private:/private
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000/api/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      retries: 3
+  worker:
+    build: .
+    env_file: .env
+    environment:
+      MEDIA_DIR: /media
+      PRIVATE_CONFIG_DIR: /private
+    working_dir: /app/artifacts/api-server
+    command: ["node","--import","tsx","src/platform/worker.ts"]
+    volumes:
+      - media:/media
+      - private:/private
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+volumes:
+  database:
+  media:
+  backups:
+  private:

@@ -1,0 +1,17 @@
+{
+  "package": "d3-array@3.2.4",
+  "name": "d3-array",
+  "version": "3.2.4",
+  "license": "ISC",
+  "author": "Mike Bostock",
+  "homepage": "https://d3js.org/d3-array/",
+  "packageArchive": "https://registry.npmjs.org/d3-array/-/d3-array-3.2.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/d3-array_3.2.4/LICENSE",
+      "sha256": "3e6849627f74ff73c257a3ae1efb574015d94fc1035c05ec3c15805165efcbc4"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

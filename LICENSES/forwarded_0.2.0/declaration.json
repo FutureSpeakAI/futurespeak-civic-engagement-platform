@@ -1,0 +1,16 @@
+{
+  "package": "forwarded@0.2.0",
+  "name": "forwarded",
+  "version": "0.2.0",
+  "license": "MIT",
+  "homepage": "https://github.com/jshttp/forwarded#readme",
+  "packageArchive": "https://registry.npmjs.org/forwarded/-/forwarded-0.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/forwarded_0.2.0/LICENSE",
+      "sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

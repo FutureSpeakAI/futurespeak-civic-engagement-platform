@@ -1,0 +1,16 @@
+{
+  "package": "path-to-regexp@8.4.2",
+  "name": "path-to-regexp",
+  "version": "8.4.2",
+  "license": "MIT",
+  "homepage": "https://github.com/pillarjs/path-to-regexp#readme",
+  "packageArchive": "https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-8.4.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/path-to-regexp_8.4.2/LICENSE",
+      "sha256": "4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

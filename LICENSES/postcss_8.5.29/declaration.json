@@ -1,0 +1,17 @@
+{
+  "package": "postcss@8.5.29",
+  "name": "postcss",
+  "version": "8.5.29",
+  "license": "MIT",
+  "author": "Andrey Sitnik",
+  "homepage": "https://postcss.org/",
+  "packageArchive": "https://registry.npmjs.org/postcss/-/postcss-8.5.29.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/postcss_8.5.29/LICENSE",
+      "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

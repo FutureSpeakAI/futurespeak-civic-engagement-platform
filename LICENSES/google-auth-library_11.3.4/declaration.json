@@ -1,0 +1,17 @@
+{
+  "package": "google-auth-library@11.3.4",
+  "name": "google-auth-library",
+  "version": "11.3.4",
+  "license": "Apache-2.0",
+  "author": "Google Inc.",
+  "homepage": "https://github.com/googleapis/google-cloud-node/tree/main/core/packages/google-auth-library-nodejs",
+  "packageArchive": "https://registry.npmjs.org/google-auth-library/-/google-auth-library-11.3.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/google-auth-library_11.3.4/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

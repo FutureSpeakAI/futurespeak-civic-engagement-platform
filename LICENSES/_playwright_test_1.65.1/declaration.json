@@ -1,0 +1,21 @@
+{
+  "package": "@playwright/test@1.65.1",
+  "name": "@playwright/test",
+  "version": "1.65.1",
+  "license": "Apache-2.0",
+  "author": "Microsoft Corporation",
+  "homepage": "https://playwright.dev",
+  "packageArchive": "https://registry.npmjs.org/%40playwright%2Ftest/-/test-1.65.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_playwright_test_1.65.1/LICENSE",
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    },
+    {
+      "file": "LICENSES/_playwright_test_1.65.1/NOTICE",
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,16 @@
+{
+  "package": "@commander-js/extra-typings@15.0.0",
+  "name": "@commander-js/extra-typings",
+  "version": "15.0.0",
+  "license": "MIT",
+  "homepage": "https://github.com/commander-js/extra-typings#readme",
+  "packageArchive": "https://registry.npmjs.org/%40commander-js%2Fextra-typings/-/extra-typings-15.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_commander-js_extra-typings_15.0.0/LICENSE",
+      "sha256": "b5d2415e5e1bee0a27b4f4bda0f57f66bd8d413576bf120f2a0acbc7fdd7c191"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

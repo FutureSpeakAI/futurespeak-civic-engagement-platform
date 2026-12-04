@@ -1,0 +1,17 @@
+{
+  "package": "ipaddr.js@1.9.1",
+  "name": "ipaddr.js",
+  "version": "1.9.1",
+  "license": "MIT",
+  "author": "whitequark",
+  "homepage": "https://github.com/whitequark/ipaddr.js#readme",
+  "packageArchive": "https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.9.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/ipaddr.js_1.9.1/LICENSE",
+      "sha256": "62568a2d1337b77171ecca9db10579163446de1ba6151678e81f06cdc199971b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

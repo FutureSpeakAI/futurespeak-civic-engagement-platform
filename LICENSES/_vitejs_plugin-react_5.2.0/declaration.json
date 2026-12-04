@@ -1,0 +1,17 @@
+{
+  "package": "@vitejs/plugin-react@5.2.0",
+  "name": "@vitejs/plugin-react",
+  "version": "5.2.0",
+  "license": "MIT",
+  "author": "Evan You",
+  "homepage": "https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme",
+  "packageArchive": "https://registry.npmjs.org/%40vitejs%2Fplugin-react/-/plugin-react-5.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_vitejs_plugin-react_5.2.0/LICENSE",
+      "sha256": "29b68325fe026047d13e187b44c33b2acacf7dc647dec4583702e59f235e13b5"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

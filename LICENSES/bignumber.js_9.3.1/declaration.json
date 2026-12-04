@@ -1,0 +1,17 @@
+{
+  "package": "bignumber.js@9.3.1",
+  "name": "bignumber.js",
+  "version": "9.3.1",
+  "license": "MIT",
+  "author": "Michael Mclaughlin",
+  "homepage": "https://github.com/MikeMcl/bignumber.js#readme",
+  "packageArchive": "https://registry.npmjs.org/bignumber.js/-/bignumber.js-9.3.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/bignumber.js_9.3.1/LICENCE.md",
+      "sha256": "def75ba75d6426f1c3f02addf8e175fbe6e0d8a82e541cbdffc16d2bd8fd7d6a"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

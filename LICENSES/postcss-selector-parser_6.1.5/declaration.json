@@ -1,0 +1,16 @@
+{
+  "package": "postcss-selector-parser@6.1.5",
+  "name": "postcss-selector-parser",
+  "version": "6.1.5",
+  "license": "MIT",
+  "homepage": "https://github.com/postcss/postcss-selector-parser",
+  "packageArchive": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-6.1.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/postcss-selector-parser_6.1.5/LICENSE-MIT",
+      "sha256": "2998094b38f7ace25f141fb36f334d8338f65a1812978d618b1161f4d77ae10e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

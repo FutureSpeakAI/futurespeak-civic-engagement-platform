@@ -1,0 +1,17 @@
+{
+  "package": "@date-fns/tz@1.5.0",
+  "name": "@date-fns/tz",
+  "version": "1.5.0",
+  "license": "MIT",
+  "author": "Sasha Koss",
+  "homepage": "https://github.com/date-fns/date-fns#readme",
+  "packageArchive": "https://registry.npmjs.org/%40date-fns%2Ftz/-/tz-1.5.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_date-fns_tz_1.5.0/LICENSE.md",
+      "sha256": "cc7267726f809c066c35c81a17d7525bccf588ecc826b15ca65a15d34106c804"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

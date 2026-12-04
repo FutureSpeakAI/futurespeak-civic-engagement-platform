@@ -1,0 +1,17 @@
+{
+  "package": "cmdk@1.1.1",
+  "name": "cmdk",
+  "version": "1.1.1",
+  "license": "MIT",
+  "author": "Paco",
+  "homepage": "https://github.com/pacocoursey/cmdk#readme",
+  "packageArchive": "https://registry.npmjs.org/cmdk/-/cmdk-1.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/cmdk_1.1.1/LICENSE.md",
+      "sha256": "b5acfd21b3b61508365224c40ec1b03ec71091248baaf989d4be916551e7d532"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

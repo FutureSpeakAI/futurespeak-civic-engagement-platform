@@ -1,0 +1,17 @@
+{
+  "package": "get-tsconfig@4.14.3",
+  "name": "get-tsconfig",
+  "version": "4.14.3",
+  "license": "MIT",
+  "author": "Hiroki Osame",
+  "homepage": "https://github.com/privatenumber/get-tsconfig#readme",
+  "packageArchive": "https://registry.npmjs.org/get-tsconfig/-/get-tsconfig-4.14.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/get-tsconfig_4.14.3/LICENSE",
+      "sha256": "10c904a49af44409b073532e45a53fd4df19bdf26eaf9afc7917258c2b354382"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

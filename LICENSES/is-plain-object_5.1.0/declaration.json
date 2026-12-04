@@ -1,0 +1,17 @@
+{
+  "package": "is-plain-object@5.1.0",
+  "name": "is-plain-object",
+  "version": "5.1.0",
+  "license": "MIT",
+  "author": "Jon Schlinkert",
+  "homepage": "https://github.com/jonschlinkert/is-plain-object",
+  "packageArchive": "https://registry.npmjs.org/is-plain-object/-/is-plain-object-5.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/is-plain-object_5.1.0/LICENSE",
+      "sha256": "4cd903859549d4b20b571041f96dfae1136ed079c476126268f9d7cc1b611150"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

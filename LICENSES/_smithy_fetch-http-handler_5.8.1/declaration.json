@@ -1,0 +1,17 @@
+{
+  "package": "@smithy/fetch-http-handler@5.8.1",
+  "name": "@smithy/fetch-http-handler",
+  "version": "5.8.1",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/fetch-http-handler",
+  "packageArchive": "https://registry.npmjs.org/%40smithy%2Ffetch-http-handler/-/fetch-http-handler-5.8.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_smithy_fetch-http-handler_5.8.1/LICENSE",
+      "sha256": "d82ceb8cbd004a2d4834085c557d55459f528e30268d95159ee1e4030a693a6e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

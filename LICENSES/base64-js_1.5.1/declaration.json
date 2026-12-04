@@ -1,0 +1,17 @@
+{
+  "package": "base64-js@1.5.1",
+  "name": "base64-js",
+  "version": "1.5.1",
+  "license": "MIT",
+  "author": "T. Jameson Little",
+  "homepage": "https://github.com/beatgammit/base64-js",
+  "packageArchive": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/base64-js_1.5.1/LICENSE",
+      "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

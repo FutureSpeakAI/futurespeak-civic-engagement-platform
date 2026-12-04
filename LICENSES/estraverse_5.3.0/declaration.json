@@ -1,0 +1,16 @@
+{
+  "package": "estraverse@5.3.0",
+  "name": "estraverse",
+  "version": "5.3.0",
+  "license": "BSD-2-Clause",
+  "homepage": "https://github.com/estools/estraverse",
+  "packageArchive": "https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/estraverse_5.3.0/LICENSE.BSD",
+      "sha256": "0e74697a68cebdcd61502c30fe80ab7f9e341d995dcd452023654d57133534b1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

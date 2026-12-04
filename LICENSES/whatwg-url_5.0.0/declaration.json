@@ -1,0 +1,17 @@
+{
+  "package": "whatwg-url@5.0.0",
+  "name": "whatwg-url",
+  "version": "5.0.0",
+  "license": "MIT",
+  "author": "Sebastian Mayr",
+  "homepage": "https://github.com/jsdom/whatwg-url#readme",
+  "packageArchive": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/whatwg-url_5.0.0/LICENSE.txt",
+      "sha256": "6b7a1792144374d84dc5ed3655b8bbe2754d06f4f1f64a9fb8b9de2d6f448b85"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

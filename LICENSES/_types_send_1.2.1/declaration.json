@@ -1,0 +1,16 @@
+{
+  "package": "@types/send@1.2.1",
+  "name": "@types/send",
+  "version": "1.2.1",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/send",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fsend/-/send-1.2.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_send_1.2.1/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

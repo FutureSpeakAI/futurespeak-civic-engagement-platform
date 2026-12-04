@@ -1,0 +1,25 @@
+{
+  "package": "lucide-react@0.545.0",
+  "name": "lucide-react",
+  "version": "0.545.0",
+  "license": "ISC",
+  "author": "Eric Fennis",
+  "homepage": "https://lucide.dev",
+  "packageArchive": "https://registry.npmjs.org/lucide-react/-/lucide-react-0.545.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/lucide-react_0.545.0/LICENSE",
+      "sha256": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e"
+    },
+    {
+      "file": "LICENSES/lucide-react_0.545.0/dist/esm/icons/copyright.js",
+      "sha256": "0cb9d1760423de13d81fe8ed0af6723fc6637285d50811fe69b8fdd999ec9deb"
+    },
+    {
+      "file": "LICENSES/lucide-react_0.545.0/dist/esm/icons/copyright.js.map",
+      "sha256": "4bcdc996eb4435dbc7aeef5c4dec94961c32f2db9c2cb01fd3a8f8bbb7db27b7"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

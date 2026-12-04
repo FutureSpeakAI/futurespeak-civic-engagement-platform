@@ -1,0 +1,17 @@
+{
+  "package": "@floating-ui/react-dom@2.1.9",
+  "name": "@floating-ui/react-dom",
+  "version": "2.1.9",
+  "license": "MIT",
+  "author": "atomiks",
+  "homepage": "https://floating-ui.com/docs/react-dom",
+  "packageArchive": "https://registry.npmjs.org/%40floating-ui%2Freact-dom/-/react-dom-2.1.9.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_floating-ui_react-dom_2.1.9/LICENSE",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

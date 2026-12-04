@@ -1,0 +1,17 @@
+{
+  "package": "@babel/runtime@7.29.10",
+  "name": "@babel/runtime",
+  "version": "7.29.10",
+  "license": "MIT",
+  "author": "The Babel Team",
+  "homepage": "https://babel.dev/docs/en/next/babel-runtime",
+  "packageArchive": "https://registry.npmjs.org/%40babel%2Fruntime/-/runtime-7.29.10.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_babel_runtime_7.29.10/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

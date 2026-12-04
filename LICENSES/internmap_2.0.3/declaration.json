@@ -1,0 +1,17 @@
+{
+  "package": "internmap@2.0.3",
+  "name": "internmap",
+  "version": "2.0.3",
+  "license": "ISC",
+  "author": "Mike Bostock",
+  "homepage": "https://github.com/mbostock/internmap/",
+  "packageArchive": "https://registry.npmjs.org/internmap/-/internmap-2.0.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/internmap_2.0.3/LICENSE",
+      "sha256": "9ea8903938dab5f12c4572d60725069bec2d1b0dc3bcc210b09bae946a5ebb1f"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

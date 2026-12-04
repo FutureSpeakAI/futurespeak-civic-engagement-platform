@@ -1,0 +1,17 @@
+{
+  "package": "resolve-pkg-maps@1.0.0",
+  "name": "resolve-pkg-maps",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Hiroki Osame",
+  "homepage": "https://github.com/privatenumber/resolve-pkg-maps#readme",
+  "packageArchive": "https://registry.npmjs.org/resolve-pkg-maps/-/resolve-pkg-maps-1.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/resolve-pkg-maps_1.0.0/LICENSE",
+      "sha256": "10c904a49af44409b073532e45a53fd4df19bdf26eaf9afc7917258c2b354382"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

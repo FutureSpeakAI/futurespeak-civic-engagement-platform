@@ -1,0 +1,17 @@
+{
+  "package": "cross-spawn@7.1.2",
+  "name": "cross-spawn",
+  "version": "7.1.2",
+  "license": "MIT",
+  "author": "André Cruz",
+  "homepage": "https://github.com/moxystudio/node-cross-spawn",
+  "packageArchive": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/cross-spawn_7.1.2/LICENSE",
+      "sha256": "aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

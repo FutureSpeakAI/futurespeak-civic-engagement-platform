@@ -1,0 +1,17 @@
+{
+  "package": "decimal.js-light@2.5.1",
+  "name": "decimal.js-light",
+  "version": "2.5.1",
+  "license": "MIT",
+  "author": "Michael Mclaughlin",
+  "homepage": "https://github.com/MikeMcl/decimal.js-light#readme",
+  "packageArchive": "https://registry.npmjs.org/decimal.js-light/-/decimal.js-light-2.5.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/decimal.js-light_2.5.1/LICENCE.md",
+      "sha256": "fc0397fbd5c128bec7edef4e8d3f45e15db5fd043cdd0a2edfc4f14d47fbc3e4"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

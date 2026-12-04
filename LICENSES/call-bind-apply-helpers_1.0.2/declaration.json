@@ -1,0 +1,17 @@
+{
+  "package": "call-bind-apply-helpers@1.0.2",
+  "name": "call-bind-apply-helpers",
+  "version": "1.0.2",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/ljharb/call-bind-apply-helpers#readme",
+  "packageArchive": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/call-bind-apply-helpers_1.0.2/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

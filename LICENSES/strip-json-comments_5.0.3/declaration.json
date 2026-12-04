@@ -1,0 +1,17 @@
+{
+  "package": "strip-json-comments@5.0.3",
+  "name": "strip-json-comments",
+  "version": "5.0.3",
+  "license": "MIT",
+  "author": "Sindre Sorhus",
+  "homepage": "https://github.com/sindresorhus/strip-json-comments#readme",
+  "packageArchive": "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-5.0.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/strip-json-comments_5.0.3/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

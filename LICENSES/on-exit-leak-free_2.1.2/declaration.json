@@ -1,0 +1,17 @@
+{
+  "package": "on-exit-leak-free@2.1.2",
+  "name": "on-exit-leak-free",
+  "version": "2.1.2",
+  "license": "MIT",
+  "author": "Matteo Collina",
+  "homepage": "https://github.com/mcollina/on-exit-or-gc#readme",
+  "packageArchive": "https://registry.npmjs.org/on-exit-leak-free/-/on-exit-leak-free-2.1.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/on-exit-leak-free_2.1.2/LICENSE",
+      "sha256": "47404ffc18f1267832bc0623857871de5a3a93ebb19693f5e1b963af91fab54b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

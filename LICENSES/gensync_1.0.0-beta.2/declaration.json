@@ -1,0 +1,17 @@
+{
+  "package": "gensync@1.0.0-beta.2",
+  "name": "gensync",
+  "version": "1.0.0-beta.2",
+  "license": "MIT",
+  "author": "Logan Smyth",
+  "homepage": "https://github.com/loganfsmyth/gensync",
+  "packageArchive": "https://registry.npmjs.org/gensync/-/gensync-1.0.0-beta.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/gensync_1.0.0-beta.2/LICENSE",
+      "sha256": "e3a956681ee067f971ac413994171b3d90ca801ec6324e76c9c55366cfe31cb0"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

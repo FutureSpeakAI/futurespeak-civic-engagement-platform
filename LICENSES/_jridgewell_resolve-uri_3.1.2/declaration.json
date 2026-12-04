@@ -1,0 +1,17 @@
+{
+  "package": "@jridgewell/resolve-uri@3.1.2",
+  "name": "@jridgewell/resolve-uri",
+  "version": "3.1.2",
+  "license": "MIT",
+  "author": "Justin Ridgewell",
+  "homepage": "https://github.com/jridgewell/resolve-uri#readme",
+  "packageArchive": "https://registry.npmjs.org/%40jridgewell%2Fresolve-uri/-/resolve-uri-3.1.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_jridgewell_resolve-uri_3.1.2/LICENSE",
+      "sha256": "b8778b155bfde5a28b023a558753c0fa058a52bb9de35c343c250be1bbcdedab"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

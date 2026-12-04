@@ -1,0 +1,17 @@
+{
+  "package": "json-bigint@1.0.0",
+  "name": "json-bigint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Andrey Sidorov",
+  "homepage": "https://github.com/sidorares/json-bigint#readme",
+  "packageArchive": "https://registry.npmjs.org/json-bigint/-/json-bigint-1.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/json-bigint_1.0.0/LICENSE",
+      "sha256": "def82c085d05e795fe6a9cb5b70c48e022212355afc0e91d4de047cade28df06"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

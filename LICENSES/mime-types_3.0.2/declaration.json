@@ -1,0 +1,16 @@
+{
+  "package": "mime-types@3.0.2",
+  "name": "mime-types",
+  "version": "3.0.2",
+  "license": "MIT",
+  "homepage": "https://github.com/jshttp/mime-types#readme",
+  "packageArchive": "https://registry.npmjs.org/mime-types/-/mime-types-3.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/mime-types_3.0.2/LICENSE",
+      "sha256": "71f83c4c0621102a56d9853812777b85751bce7e9726f686f5b056c1f8a4b0e6"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

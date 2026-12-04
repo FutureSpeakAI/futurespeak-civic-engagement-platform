@@ -1,0 +1,17 @@
+{
+  "package": "web-streams-polyfill@3.3.3",
+  "name": "web-streams-polyfill",
+  "version": "3.3.3",
+  "license": "MIT",
+  "author": "Mattias Buelens",
+  "homepage": "https://github.com/MattiasBuelens/web-streams-polyfill#readme",
+  "packageArchive": "https://registry.npmjs.org/web-streams-polyfill/-/web-streams-polyfill-3.3.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/web-streams-polyfill_3.3.3/LICENSE",
+      "sha256": "81008a3fb78f69f3c4a72a9e005c8582342ab62864371b3ab8e1b6af9041e080"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

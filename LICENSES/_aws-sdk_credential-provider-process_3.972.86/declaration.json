@@ -1,0 +1,17 @@
+{
+  "package": "@aws-sdk/credential-provider-process@3.972.86",
+  "name": "@aws-sdk/credential-provider-process",
+  "version": "3.972.86",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-process",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Fcredential-provider-process/-/credential-provider-process-3.972.86.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_credential-provider-process_3.972.86/LICENSE",
+      "sha256": "2ef1e48ea743d9c82313e6887858f7c1feaddd636f5a3f43926aab0143e67ebd"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

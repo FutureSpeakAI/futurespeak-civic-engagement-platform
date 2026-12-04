@@ -1,0 +1,17 @@
+{
+  "package": "google-logging-utils@2.2.0",
+  "name": "google-logging-utils",
+  "version": "2.2.0",
+  "license": "Apache-2.0",
+  "author": "Google API Authors",
+  "homepage": "https://github.com/googleapis/google-cloud-node/tree/main/core/packages/logging-utils",
+  "packageArchive": "https://registry.npmjs.org/google-logging-utils/-/google-logging-utils-2.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/google-logging-utils_2.2.0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

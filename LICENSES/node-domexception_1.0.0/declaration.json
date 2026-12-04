@@ -1,0 +1,17 @@
+{
+  "package": "node-domexception@1.0.0",
+  "name": "node-domexception",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Jimmy Wärting",
+  "homepage": "https://github.com/jimmywarting/node-domexception#readme",
+  "packageArchive": "https://registry.npmjs.org/node-domexception/-/node-domexception-1.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/node-domexception_1.0.0/LICENSE",
+      "sha256": "8ec1386f7f078b0c7cd25341cd80f332df902371cda9f40c10ec2b4007b420b7"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

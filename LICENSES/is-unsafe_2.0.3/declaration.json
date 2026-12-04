@@ -1,0 +1,17 @@
+{
+  "package": "is-unsafe@2.0.3",
+  "name": "is-unsafe",
+  "version": "2.0.3",
+  "license": "MIT",
+  "author": "Amit Gupta",
+  "homepage": "https://github.com/NaturalIntelligence/is-unsafe#readme",
+  "packageArchive": "https://registry.npmjs.org/is-unsafe/-/is-unsafe-2.0.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/is-unsafe_2.0.3/LICENSE",
+      "sha256": "8e75fc0e776c62ccadb8178ece8d3daa9ba7601fb0a49b2dfb0ea9a7a5c0aa07"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

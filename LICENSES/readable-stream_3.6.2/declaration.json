@@ -1,0 +1,16 @@
+{
+  "package": "readable-stream@3.6.2",
+  "name": "readable-stream",
+  "version": "3.6.2",
+  "license": "MIT",
+  "homepage": "https://github.com/nodejs/readable-stream#readme",
+  "packageArchive": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/readable-stream_3.6.2/LICENSE",
+      "sha256": "ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

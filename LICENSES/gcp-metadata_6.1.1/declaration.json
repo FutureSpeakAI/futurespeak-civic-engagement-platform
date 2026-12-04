@@ -1,0 +1,17 @@
+{
+  "package": "gcp-metadata@6.1.1",
+  "name": "gcp-metadata",
+  "version": "6.1.1",
+  "license": "Apache-2.0",
+  "author": "Google LLC",
+  "homepage": "https://github.com/googleapis/google-cloud-node/tree/main/core/packages/gcp-metadata",
+  "packageArchive": "https://registry.npmjs.org/gcp-metadata/-/gcp-metadata-6.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/gcp-metadata_6.1.1/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

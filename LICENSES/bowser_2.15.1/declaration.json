@@ -1,0 +1,17 @@
+{
+  "package": "bowser@2.15.1",
+  "name": "bowser",
+  "version": "2.15.1",
+  "license": "MIT",
+  "author": "Dustin Diaz",
+  "homepage": "https://github.com/bowser-js/bowser",
+  "packageArchive": "https://registry.npmjs.org/bowser/-/bowser-2.15.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/bowser_2.15.1/LICENSE",
+      "sha256": "dfde54fedc270c2a305d9a9f993d93f706d34624455a2fd2d2a05ca34d8ae8c3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

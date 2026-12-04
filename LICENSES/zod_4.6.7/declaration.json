@@ -1,0 +1,17 @@
+{
+  "package": "zod@4.6.7",
+  "name": "zod",
+  "version": "4.6.7",
+  "license": "MIT",
+  "author": "Colin McDonnell",
+  "homepage": "https://zod.dev",
+  "packageArchive": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/zod_4.6.7/LICENSE",
+      "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

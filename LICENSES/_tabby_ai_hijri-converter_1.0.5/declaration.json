@@ -1,0 +1,15 @@
+{
+  "package": "@tabby_ai/hijri-converter@1.0.5",
+  "name": "@tabby_ai/hijri-converter",
+  "version": "1.0.5",
+  "license": "MIT",
+  "packageArchive": "https://registry.npmjs.org/%40tabby_ai%2Fhijri-converter/-/hijri-converter-1.0.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_tabby_ai_hijri-converter_1.0.5/LICENSE",
+      "sha256": "6ea4455143423b792278b5d1e25608beb88cf33b7cfb8eaa7fb691fc9527bd5f"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

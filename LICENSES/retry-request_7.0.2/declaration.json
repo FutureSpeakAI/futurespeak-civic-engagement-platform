@@ -1,0 +1,17 @@
+{
+  "package": "retry-request@7.0.2",
+  "name": "retry-request",
+  "version": "7.0.2",
+  "license": "MIT",
+  "author": "Stephen Sawchuk",
+  "homepage": "https://github.com/stephenplusplus/retry-request#readme",
+  "packageArchive": "https://registry.npmjs.org/retry-request/-/retry-request-7.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/retry-request_7.0.2/license",
+      "sha256": "31c689075aef7341dfc6169c071dfd06822c2254ed296f95c3ff97afa4ad6d22"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "es-object-atoms@1.1.2",
+  "name": "es-object-atoms",
+  "version": "1.1.2",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/ljharb/es-object-atoms#readme",
+  "packageArchive": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/es-object-atoms_1.1.2/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

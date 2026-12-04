@@ -1,0 +1,17 @@
+{
+  "package": "content-disposition@2.0.1",
+  "name": "content-disposition",
+  "version": "2.0.1",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/jshttp/content-disposition#readme",
+  "packageArchive": "https://registry.npmjs.org/content-disposition/-/content-disposition-2.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/content-disposition_2.0.1/LICENSE",
+      "sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

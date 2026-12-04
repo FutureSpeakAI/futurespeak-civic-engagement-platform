@@ -1,0 +1,17 @@
+{
+  "package": "@scalar/openapi-parser@0.29.31",
+  "name": "@scalar/openapi-parser",
+  "version": "0.29.31",
+  "license": "MIT",
+  "author": "Scalar",
+  "homepage": "https://github.com/scalar/scalar",
+  "packageArchive": "https://registry.npmjs.org/%40scalar%2Fopenapi-parser/-/openapi-parser-0.29.31.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_scalar_openapi-parser_0.29.31/LICENSE",
+      "sha256": "380cd0a6ad700e1f821f2a509f0dd9ff835041cee2d43daf5dedc1adb2bcc620"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

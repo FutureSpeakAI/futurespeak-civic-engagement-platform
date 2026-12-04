@@ -1,0 +1,17 @@
+{
+  "package": "math-intrinsics@1.1.0",
+  "name": "math-intrinsics",
+  "version": "1.1.0",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/es-shims/math-intrinsics#readme",
+  "packageArchive": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/math-intrinsics_1.1.0/LICENSE",
+      "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

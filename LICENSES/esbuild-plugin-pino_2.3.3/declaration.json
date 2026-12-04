@@ -1,0 +1,17 @@
+{
+  "package": "esbuild-plugin-pino@2.3.3",
+  "name": "esbuild-plugin-pino",
+  "version": "2.3.3",
+  "license": "MIT",
+  "author": "David Peng",
+  "homepage": "https://github.com/davipon/esbuild-plugin-pino#readme",
+  "packageArchive": "https://registry.npmjs.org/esbuild-plugin-pino/-/esbuild-plugin-pino-2.3.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/esbuild-plugin-pino_2.3.3/LICENSE",
+      "sha256": "6d7cfbf33d82d39efa6f090310e9cc5b74a21137ce0eb057b6574a7c7ca2b6dc"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

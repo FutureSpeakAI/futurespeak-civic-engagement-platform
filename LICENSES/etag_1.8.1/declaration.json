@@ -1,0 +1,16 @@
+{
+  "package": "etag@1.8.1",
+  "name": "etag",
+  "version": "1.8.1",
+  "license": "MIT",
+  "homepage": "https://github.com/jshttp/etag#readme",
+  "packageArchive": "https://registry.npmjs.org/etag/-/etag-1.8.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/etag_1.8.1/LICENSE",
+      "sha256": "a7996721249a136fbcfc1c201bcb5f414f38a701d4a24f28abe65e16cfcce813"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

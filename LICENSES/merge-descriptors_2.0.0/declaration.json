@@ -1,0 +1,16 @@
+{
+  "package": "merge-descriptors@2.0.0",
+  "name": "merge-descriptors",
+  "version": "2.0.0",
+  "license": "MIT",
+  "homepage": "https://github.com/sindresorhus/merge-descriptors#readme",
+  "packageArchive": "https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-2.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/merge-descriptors_2.0.0/license",
+      "sha256": "70b126abc64d7ea06e1243349073935caa16fa47a41a571773ccf0b350b1d574"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

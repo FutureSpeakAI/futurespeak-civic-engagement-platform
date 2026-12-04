@@ -1,0 +1,17 @@
+{
+  "package": "json-schema-traverse@1.0.0",
+  "name": "json-schema-traverse",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Evgeny Poberezkin",
+  "homepage": "https://github.com/epoberezkin/json-schema-traverse#readme",
+  "packageArchive": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/json-schema-traverse_1.0.0/LICENSE",
+      "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

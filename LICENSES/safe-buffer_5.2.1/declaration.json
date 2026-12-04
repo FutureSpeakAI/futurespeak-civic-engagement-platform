@@ -1,0 +1,17 @@
+{
+  "package": "safe-buffer@5.2.1",
+  "name": "safe-buffer",
+  "version": "5.2.1",
+  "license": "MIT",
+  "author": "Feross Aboukhadijeh",
+  "homepage": "https://github.com/feross/safe-buffer",
+  "packageArchive": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/safe-buffer_5.2.1/LICENSE",
+      "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

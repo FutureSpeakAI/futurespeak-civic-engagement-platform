@@ -1,0 +1,17 @@
+{
+  "package": "parse-ms@4.0.0",
+  "name": "parse-ms",
+  "version": "4.0.0",
+  "license": "MIT",
+  "author": "Sindre Sorhus",
+  "homepage": "https://github.com/sindresorhus/parse-ms#readme",
+  "packageArchive": "https://registry.npmjs.org/parse-ms/-/parse-ms-4.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/parse-ms_4.0.0/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "ajv@8.20.0",
+  "name": "ajv",
+  "version": "8.20.0",
+  "license": "MIT",
+  "author": "Evgeny Poberezkin",
+  "homepage": "https://ajv.js.org",
+  "packageArchive": "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/ajv_8.20.0/LICENSE",
+      "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

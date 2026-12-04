@@ -1,0 +1,17 @@
+{
+  "package": "on-headers@1.1.0",
+  "name": "on-headers",
+  "version": "1.1.0",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/jshttp/on-headers#readme",
+  "packageArchive": "https://registry.npmjs.org/on-headers/-/on-headers-1.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/on-headers_1.1.0/LICENSE",
+      "sha256": "74d8054d56d522bdaa340d3d71130cb204997d523a5292c85ac1264dd77c8d06"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

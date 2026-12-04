@@ -1,0 +1,17 @@
+{
+  "package": "dom-serializer@3.1.1",
+  "name": "dom-serializer",
+  "version": "3.1.1",
+  "license": "MIT",
+  "author": "Felix Boehm",
+  "homepage": "https://github.com/cheeriojs/dom-serializer#readme",
+  "packageArchive": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/dom-serializer_3.1.1/LICENSE",
+      "sha256": "fd495b1bdd024995c6b3bd612584a4e37513250317bb5a6586f62c7756f9aff1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

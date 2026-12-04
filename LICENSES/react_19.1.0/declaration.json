@@ -1,0 +1,16 @@
+{
+  "package": "react@19.1.0",
+  "name": "react",
+  "version": "19.1.0",
+  "license": "MIT",
+  "homepage": "https://react.dev/",
+  "packageArchive": "https://registry.npmjs.org/react/-/react-19.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react_19.1.0/LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

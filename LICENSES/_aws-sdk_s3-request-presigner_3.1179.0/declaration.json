@@ -1,0 +1,17 @@
+{
+  "package": "@aws-sdk/s3-request-presigner@3.1179.0",
+  "name": "@aws-sdk/s3-request-presigner",
+  "version": "3.1179.0",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/s3-request-presigner",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Fs3-request-presigner/-/s3-request-presigner-3.1179.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_s3-request-presigner_3.1179.0/LICENSE",
+      "sha256": "07364a5f7d0177a59a05a0002187431f8f899320983c0dc049d72df015e8064c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

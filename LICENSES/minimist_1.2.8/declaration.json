@@ -1,0 +1,17 @@
+{
+  "package": "minimist@1.2.8",
+  "name": "minimist",
+  "version": "1.2.8",
+  "license": "MIT",
+  "author": "James Halliday",
+  "homepage": "https://github.com/minimistjs/minimist",
+  "packageArchive": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/minimist_1.2.8/LICENSE",
+      "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

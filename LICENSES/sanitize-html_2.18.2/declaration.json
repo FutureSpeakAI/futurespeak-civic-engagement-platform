@@ -1,0 +1,17 @@
+{
+  "package": "sanitize-html@2.18.2",
+  "name": "sanitize-html",
+  "version": "2.18.2",
+  "license": "MIT",
+  "author": "Apostrophe Technologies, Inc.",
+  "homepage": "https://github.com/apostrophecms/apostrophe/tree/main/packages/sanitize-html#readme",
+  "packageArchive": "https://registry.npmjs.org/sanitize-html/-/sanitize-html-2.18.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/sanitize-html_2.18.2/LICENSE",
+      "sha256": "24526b61784870909780321dac50fcd3a33ff0bdfd507549dd63163899237bd1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

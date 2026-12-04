@@ -1,0 +1,17 @@
+{
+  "package": "duplexify@4.1.3",
+  "name": "duplexify",
+  "version": "4.1.3",
+  "license": "MIT",
+  "author": "Mathias Buus",
+  "homepage": "https://github.com/mafintosh/duplexify",
+  "packageArchive": "https://registry.npmjs.org/duplexify/-/duplexify-4.1.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/duplexify_4.1.3/LICENSE",
+      "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

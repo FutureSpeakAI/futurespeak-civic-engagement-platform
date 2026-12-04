@@ -1,0 +1,17 @@
+{
+  "package": "nodemailer@10.6.1",
+  "name": "nodemailer",
+  "version": "10.6.1",
+  "license": "MIT-0",
+  "author": "Andris Reinman",
+  "homepage": "https://nodemailer.com/",
+  "packageArchive": "https://registry.npmjs.org/nodemailer/-/nodemailer-10.6.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/nodemailer_10.6.1/LICENSE",
+      "sha256": "4f814dcacd2da618d62829ea1f6238701cf421f18a6b36c91c5d8212245e2c78"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

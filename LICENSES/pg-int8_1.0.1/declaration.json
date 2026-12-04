@@ -1,0 +1,16 @@
+{
+  "package": "pg-int8@1.0.1",
+  "name": "pg-int8",
+  "version": "1.0.1",
+  "license": "ISC",
+  "homepage": "https://github.com/charmander/pg-int8#readme",
+  "packageArchive": "https://registry.npmjs.org/pg-int8/-/pg-int8-1.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pg-int8_1.0.1/LICENSE",
+      "sha256": "4e8e87ccdfc7e4b47fd89015f78468aa53b6bf43ab6e6e12d43e8f55294911de"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

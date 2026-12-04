@@ -1,0 +1,16 @@
+{
+  "package": "use-sync-external-store@1.7.0",
+  "name": "use-sync-external-store",
+  "version": "1.7.0",
+  "license": "MIT",
+  "homepage": "https://github.com/react/react#readme",
+  "packageArchive": "https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.7.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/use-sync-external-store_1.7.0/LICENSE",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

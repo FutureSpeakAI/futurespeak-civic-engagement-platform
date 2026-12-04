@@ -1,0 +1,17 @@
+{
+  "package": "get-proto@1.0.1",
+  "name": "get-proto",
+  "version": "1.0.1",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/ljharb/get-proto#readme",
+  "packageArchive": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/get-proto_1.0.1/LICENSE",
+      "sha256": "be46ce1e3b0479af9ce82d22b465a6d7d2ff084fca0aaf3d54172da2b5eb5781"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

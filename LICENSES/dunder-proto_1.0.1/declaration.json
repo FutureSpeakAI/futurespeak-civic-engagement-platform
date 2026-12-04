@@ -1,0 +1,17 @@
+{
+  "package": "dunder-proto@1.0.1",
+  "name": "dunder-proto",
+  "version": "1.0.1",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/es-shims/dunder-proto#readme",
+  "packageArchive": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/dunder-proto_1.0.1/LICENSE",
+      "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

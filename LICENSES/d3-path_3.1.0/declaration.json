@@ -1,0 +1,17 @@
+{
+  "package": "d3-path@3.1.0",
+  "name": "d3-path",
+  "version": "3.1.0",
+  "license": "ISC",
+  "author": "Mike Bostock",
+  "homepage": "https://d3js.org/d3-path/",
+  "packageArchive": "https://registry.npmjs.org/d3-path/-/d3-path-3.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/d3-path_3.1.0/LICENSE",
+      "sha256": "a09b0d6d76e768fca2085fad05743ee81ddd11946bcda160a3cf5e1081a479aa"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

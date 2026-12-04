@@ -1,0 +1,17 @@
+{
+  "package": "@google-cloud/promisify@6.2.1",
+  "name": "@google-cloud/promisify",
+  "version": "6.2.1",
+  "license": "Apache-2.0",
+  "author": "Google Inc.",
+  "homepage": "https://github.com/googleapis/google-cloud-node/tree/main/core/promisify",
+  "packageArchive": "https://registry.npmjs.org/%40google-cloud%2Fpromisify/-/promisify-6.2.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_google-cloud_promisify_6.2.1/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

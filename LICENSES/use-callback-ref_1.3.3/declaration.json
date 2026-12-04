@@ -1,0 +1,17 @@
+{
+  "package": "use-callback-ref@1.3.3",
+  "name": "use-callback-ref",
+  "version": "1.3.3",
+  "license": "MIT",
+  "author": "theKashey",
+  "homepage": "https://github.com/theKashey/use-callback-ref#readme",
+  "packageArchive": "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/use-callback-ref_1.3.3/LICENSE",
+      "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

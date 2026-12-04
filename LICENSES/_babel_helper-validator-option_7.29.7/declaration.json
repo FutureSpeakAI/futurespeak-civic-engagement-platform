@@ -1,0 +1,17 @@
+{
+  "package": "@babel/helper-validator-option@7.29.7",
+  "name": "@babel/helper-validator-option",
+  "version": "7.29.7",
+  "license": "MIT",
+  "author": "The Babel Team",
+  "homepage": "https://github.com/babel/babel#readme",
+  "packageArchive": "https://registry.npmjs.org/%40babel%2Fhelper-validator-option/-/helper-validator-option-7.29.7.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_babel_helper-validator-option_7.29.7/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

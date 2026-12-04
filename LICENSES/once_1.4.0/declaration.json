@@ -1,0 +1,17 @@
+{
+  "package": "once@1.4.0",
+  "name": "once",
+  "version": "1.4.0",
+  "license": "ISC",
+  "author": "Isaac Z. Schlueter",
+  "homepage": "https://github.com/isaacs/once#readme",
+  "packageArchive": "https://registry.npmjs.org/once/-/once-1.4.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/once_1.4.0/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

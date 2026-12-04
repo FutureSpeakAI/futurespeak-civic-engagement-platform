@@ -1,0 +1,17 @@
+{
+  "package": "@floating-ui/utils@0.2.12",
+  "name": "@floating-ui/utils",
+  "version": "0.2.12",
+  "license": "MIT",
+  "author": "atomiks",
+  "homepage": "https://floating-ui.com",
+  "packageArchive": "https://registry.npmjs.org/%40floating-ui%2Futils/-/utils-0.2.12.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_floating-ui_utils_0.2.12/LICENSE",
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

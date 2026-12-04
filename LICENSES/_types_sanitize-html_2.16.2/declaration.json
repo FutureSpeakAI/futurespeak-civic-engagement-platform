@@ -1,0 +1,16 @@
+{
+  "package": "@types/sanitize-html@2.16.2",
+  "name": "@types/sanitize-html",
+  "version": "2.16.2",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/sanitize-html",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fsanitize-html/-/sanitize-html-2.16.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_sanitize-html_2.16.2/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

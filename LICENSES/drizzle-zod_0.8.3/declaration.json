@@ -1,0 +1,24 @@
+{
+  "package": "drizzle-zod@0.8.3",
+  "name": "drizzle-zod",
+  "version": "0.8.3",
+  "license": "Apache-2.0",
+  "author": "Drizzle Team",
+  "homepage": "https://github.com/drizzle-team/drizzle-orm#readme",
+  "packageArchive": "https://registry.npmjs.org/drizzle-zod/-/drizzle-zod-0.8.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/drizzle-zod_0.8.3/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c274f80372d90c012937370f0e1f15087d22e308ef98b27cea5dc0d2d088366c",
+      "source": "https://spdx.org/licenses/Apache-2.0.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/drizzle-zod_0.8.3/ORIGINAL-PACKAGE-README.md",
+      "sha256": "58d281653adf0a129da02f1fca12a59c2a5d89edf5cd3c689b470220f67d3ca1",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "destroy@1.2.0",
+  "name": "destroy",
+  "version": "1.2.0",
+  "license": "MIT",
+  "author": "Jonathan Ong",
+  "homepage": "https://github.com/stream-utils/destroy#readme",
+  "packageArchive": "https://registry.npmjs.org/destroy/-/destroy-1.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/destroy_1.2.0/LICENSE",
+      "sha256": "ffe370c8785b0b688d954977ce8dc52e19e5f17962cc5f80009c85eba4925d56"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

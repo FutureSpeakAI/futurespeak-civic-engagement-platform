@@ -1,0 +1,17 @@
+{
+  "package": "mime@3.0.0",
+  "name": "mime",
+  "version": "3.0.0",
+  "license": "MIT",
+  "author": "Robert Kieffer",
+  "homepage": "https://github.com/broofa/mime#readme",
+  "packageArchive": "https://registry.npmjs.org/mime/-/mime-3.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/mime_3.0.0/LICENSE",
+      "sha256": "8f2658c03422c408b2b2ce4d151decc3b1a6fd3d86e5ca9433777bccdcdf75a2"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

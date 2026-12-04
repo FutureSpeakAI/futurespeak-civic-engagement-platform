@@ -1,0 +1,16 @@
+{
+  "package": "@types/connect@3.4.38",
+  "name": "@types/connect",
+  "version": "3.4.38",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/connect",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fconnect/-/connect-3.4.38.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_connect_3.4.38/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

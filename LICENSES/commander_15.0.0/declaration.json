@@ -1,0 +1,17 @@
+{
+  "package": "commander@15.0.0",
+  "name": "commander",
+  "version": "15.0.0",
+  "license": "MIT",
+  "author": "TJ Holowaychuk",
+  "homepage": "https://github.com/tj/commander.js#readme",
+  "packageArchive": "https://registry.npmjs.org/commander/-/commander-15.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/commander_15.0.0/LICENSE",
+      "sha256": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "util-deprecate@1.0.2",
+  "name": "util-deprecate",
+  "version": "1.0.2",
+  "license": "MIT",
+  "author": "Nathan Rajlich",
+  "homepage": "https://github.com/TooTallNate/util-deprecate",
+  "packageArchive": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/util-deprecate_1.0.2/LICENSE",
+      "sha256": "0154425673db15cdfa80ecba2c9b1f1a867f7197a006764712849bfc3a93cbb7"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

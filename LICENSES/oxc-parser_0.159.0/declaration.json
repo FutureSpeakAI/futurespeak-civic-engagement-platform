@@ -1,0 +1,17 @@
+{
+  "package": "oxc-parser@0.159.0",
+  "name": "oxc-parser",
+  "version": "0.159.0",
+  "license": "MIT",
+  "author": "Boshen and oxc contributors",
+  "homepage": "https://oxc.rs/docs/guide/usage/parser",
+  "packageArchive": "https://registry.npmjs.org/oxc-parser/-/oxc-parser-0.159.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/oxc-parser_0.159.0/LICENSE",
+      "sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "router@2.2.0",
+  "name": "router",
+  "version": "2.2.0",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/pillarjs/router#readme",
+  "packageArchive": "https://registry.npmjs.org/router/-/router-2.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/router_2.2.0/LICENSE",
+      "sha256": "d0bca4e517157b7a6120c085f5fe43a35b90c095e3bbeb9e67f220c608506a16"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

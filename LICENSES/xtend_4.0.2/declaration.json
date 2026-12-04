@@ -1,0 +1,17 @@
+{
+  "package": "xtend@4.0.2",
+  "name": "xtend",
+  "version": "4.0.2",
+  "license": "MIT",
+  "author": "Raynos",
+  "homepage": "https://github.com/Raynos/xtend",
+  "packageArchive": "https://registry.npmjs.org/xtend/-/xtend-4.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/xtend_4.0.2/LICENSE",
+      "sha256": "82e67379203d5794e7c44549847d8d64ae6904591381682360470898bd306821"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

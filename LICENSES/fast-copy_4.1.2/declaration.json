@@ -1,0 +1,17 @@
+{
+  "package": "fast-copy@4.1.2",
+  "name": "fast-copy",
+  "version": "4.1.2",
+  "license": "MIT",
+  "author": "Tony Quetano",
+  "homepage": "https://github.com/planttheidea/fast-copy#readme",
+  "packageArchive": "https://registry.npmjs.org/fast-copy/-/fast-copy-4.1.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/fast-copy_4.1.2/LICENSE",
+      "sha256": "c0af1c3e74a891b408dc4365897482cc8c284365808e3837c56ea3c337ed7a2c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,24 @@
+{
+  "package": "http-proxy-agent@5.0.0",
+  "name": "http-proxy-agent",
+  "version": "5.0.0",
+  "license": "MIT",
+  "author": "Nathan Rajlich",
+  "homepage": "https://github.com/TooTallNate/node-http-proxy-agent#readme",
+  "packageArchive": "https://registry.npmjs.org/http-proxy-agent/-/http-proxy-agent-5.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/http-proxy-agent_5.0.0/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/http-proxy-agent_5.0.0/ORIGINAL-PACKAGE-README.md",
+      "sha256": "ca0b65367e78e9c255a1c9883eb7ec30aae491d76e1c6815b865563106d21dff",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

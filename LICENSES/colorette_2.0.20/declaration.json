@@ -1,0 +1,17 @@
+{
+  "package": "colorette@2.0.20",
+  "name": "colorette",
+  "version": "2.0.20",
+  "license": "MIT",
+  "author": "Jorge Bucaran",
+  "homepage": "https://github.com/jorgebucaran/colorette#readme",
+  "packageArchive": "https://registry.npmjs.org/colorette/-/colorette-2.0.20.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/colorette_2.0.20/LICENSE.md",
+      "sha256": "f101c761d255d0dddc77dd8a9327733b03d381798ec54a1bb718367207b48a8e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

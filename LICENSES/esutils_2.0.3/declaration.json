@@ -1,0 +1,16 @@
+{
+  "package": "esutils@2.0.3",
+  "name": "esutils",
+  "version": "2.0.3",
+  "license": "BSD-2-Clause",
+  "homepage": "https://github.com/estools/esutils",
+  "packageArchive": "https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/esutils_2.0.3/LICENSE.BSD",
+      "sha256": "0e74697a68cebdcd61502c30fe80ab7f9e341d995dcd452023654d57133534b1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,81 @@
+# Quickstart
+
+Use an isolated Linux machine or VM first. Do not point fixture tools at an
+existing installation. The source archive is software, not a copy of any
+organization's accounts, content or policies.
+
+## Prerequisites
+
+- Node.js 24 and pnpm 10.26.1.
+- PostgreSQL 16 or newer, including `initdb`, `postgres`, `pg_dump` and `pg_restore`
+  for the supported isolated verification/recovery tools.
+- Persistent writable media/private-config/backup directories.
+- A supported browser for browser checks; install Playwright's Chromium through
+  the documented developer setup if no compatible executable is installed.
+- For public service: a controlled domain, HTTPS reverse proxy, monitored contacts
+  and an operator-reviewed security/privacy/retention plan.
+
+## Install with Node
+
+1. Unpack the release into a dedicated checkout and create a dedicated database.
+2. Copy `.env.example` to a protected environment file outside source control.
+   Replace placeholders. A service manager does not necessarily expand shell or
+   Compose expressions; use a complete, privately resolved database URI.
+3. Supply a unique authentication secret and different one-time owner secret,
+   actual `APP_URL`, `PORT=3000`, and persistent media/config/backup paths.
+4. Install and build:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run typecheck:libs
+pnpm --filter @workspace/futurespeak build
+pnpm --filter @workspace/api-server build
+pnpm --filter @workspace/api-server migrate
+node scripts/generate-notices.mjs
+node scripts/package-source.mjs
+```
+
+5. Load the protected configuration through your service manager, then run:
+
+```sh
+NODE_ENV=production pnpm --filter @workspace/api-server start
+pnpm --filter @workspace/api-server worker
+```
+
+These are **two separately supervised services**, not two sequential commands
+in one blocking shell. Preserve their logs privately. See [installation](INSTALLATION.md)
+for a long-running service configuration.
+
+6. Visit `/account/register`. Sign in, open `/account/security`, enroll and verify
+   an authenticator, and save backup codes privately. Open `/setup` and provide the
+   one-time setup value. Remove that setup value from the service environment
+   after successful activation and restart services.
+7. Ownership does not establish reviewed legal policies, provider configuration
+   or an open community. Complete [owner review](ADMIN-GUIDE.md) before any opening.
+
+No default accounts or automatic civic imports exist. Optional `seed` creates
+explicitly labeled generic examples; it does not bypass closure.
+
+## Container option
+
+**Experimental/unverified for this final release.** Image export was blocked by
+the build environment's storage quota. The verified release path is the
+non-container Node/PostgreSQL procedure above.
+
+Source includes `Dockerfile` and `compose.yaml`:
+
+```sh
+docker compose config --quiet
+docker compose up --build -d
+```
+
+Supply your own protected `.env` first. Containers persist database, media and
+private configuration through named volumes. Runtime validation status must be
+read from the release report; configuration presence is not execution evidence.
+
+## Deliberate limits
+
+External delivery/payments are disabled by default. Membership-evidence intake
+is locked even with native storage configured. Independent local/S3 evidence
+intake is **not implemented**. Automated checks are not legal, accessibility,
+security or uptime certification.

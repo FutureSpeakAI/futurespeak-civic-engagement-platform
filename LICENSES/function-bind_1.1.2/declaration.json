@@ -1,0 +1,17 @@
+{
+  "package": "function-bind@1.1.2",
+  "name": "function-bind",
+  "version": "1.1.2",
+  "license": "MIT",
+  "author": "Raynos",
+  "homepage": "https://github.com/Raynos/function-bind",
+  "packageArchive": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/function-bind_1.1.2/LICENSE",
+      "sha256": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

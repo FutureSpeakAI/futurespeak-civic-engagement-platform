@@ -1,0 +1,17 @@
+{
+  "package": "semver@7.8.6",
+  "name": "semver",
+  "version": "7.8.6",
+  "license": "ISC",
+  "author": "GitHub Inc.",
+  "homepage": "https://github.com/npm/node-semver#readme",
+  "packageArchive": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/semver_7.8.6/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

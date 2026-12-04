@@ -1,0 +1,17 @@
+{
+  "package": "stream-shift@1.0.3",
+  "name": "stream-shift",
+  "version": "1.0.3",
+  "license": "MIT",
+  "author": "Mathias Buus",
+  "homepage": "https://github.com/mafintosh/stream-shift",
+  "packageArchive": "https://registry.npmjs.org/stream-shift/-/stream-shift-1.0.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/stream-shift_1.0.3/LICENSE",
+      "sha256": "6a134e51aa31496c15a741592fc5d782b2dbf8d8b6b8524e15c8520ae0cd6374"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

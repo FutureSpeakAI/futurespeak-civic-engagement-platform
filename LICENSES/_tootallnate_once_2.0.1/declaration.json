@@ -1,0 +1,17 @@
+{
+  "package": "@tootallnate/once@2.0.1",
+  "name": "@tootallnate/once",
+  "version": "2.0.1",
+  "license": "MIT",
+  "author": "Nathan Rajlich",
+  "homepage": "https://github.com/TooTallNate/once#readme",
+  "packageArchive": "https://registry.npmjs.org/%40tootallnate%2Fonce/-/once-2.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_tootallnate_once_2.0.1/LICENSE",
+      "sha256": "737a723fe0ef2b0e337e330b9f42f6b9f50d13d9b1087c2b2c6fc2486b68f8c2"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

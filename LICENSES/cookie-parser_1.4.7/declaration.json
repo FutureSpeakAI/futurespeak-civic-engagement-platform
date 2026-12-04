@@ -1,0 +1,17 @@
+{
+  "package": "cookie-parser@1.4.7",
+  "name": "cookie-parser",
+  "version": "1.4.7",
+  "license": "MIT",
+  "author": "TJ Holowaychuk",
+  "homepage": "https://github.com/expressjs/cookie-parser#readme",
+  "packageArchive": "https://registry.npmjs.org/cookie-parser/-/cookie-parser-1.4.7.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/cookie-parser_1.4.7/LICENSE",
+      "sha256": "5ef9942b81ff899615cea44743ff3bb8d9048b4975ba6bbf3f8b719a901ba56a"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

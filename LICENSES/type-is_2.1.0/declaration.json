@@ -1,0 +1,16 @@
+{
+  "package": "type-is@2.1.0",
+  "name": "type-is",
+  "version": "2.1.0",
+  "license": "MIT",
+  "homepage": "https://github.com/jshttp/type-is#readme",
+  "packageArchive": "https://registry.npmjs.org/type-is/-/type-is-2.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/type-is_2.1.0/LICENSE",
+      "sha256": "23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

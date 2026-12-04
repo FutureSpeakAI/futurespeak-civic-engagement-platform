@@ -1,0 +1,17 @@
+{
+  "package": "pino@9.14.0",
+  "name": "pino",
+  "version": "9.14.0",
+  "license": "MIT",
+  "author": "Matteo Collina",
+  "homepage": "https://getpino.io",
+  "packageArchive": "https://registry.npmjs.org/pino/-/pino-9.14.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pino_9.14.0/LICENSE",
+      "sha256": "d4eb00c3ef2fa54cdf05d167b15e994bc67226a7998e090e22a0bc8b16223a6c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

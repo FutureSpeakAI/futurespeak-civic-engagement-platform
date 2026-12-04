@@ -1,0 +1,17 @@
+{
+  "package": "arrify@2.0.1",
+  "name": "arrify",
+  "version": "2.0.1",
+  "license": "MIT",
+  "author": "Sindre Sorhus",
+  "homepage": "https://github.com/sindresorhus/arrify#readme",
+  "packageArchive": "https://registry.npmjs.org/arrify/-/arrify-2.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/arrify_2.0.1/license",
+      "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

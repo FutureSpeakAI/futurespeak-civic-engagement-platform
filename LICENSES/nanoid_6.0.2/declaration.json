@@ -1,0 +1,17 @@
+{
+  "package": "nanoid@6.0.2",
+  "name": "nanoid",
+  "version": "6.0.2",
+  "license": "MIT",
+  "author": "Andrey Sitnik",
+  "homepage": "https://github.com/ai/nanoid#readme",
+  "packageArchive": "https://registry.npmjs.org/nanoid/-/nanoid-6.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/nanoid_6.0.2/LICENSE",
+      "sha256": "4383cb2c3608397ce7a4159502614ed66890f8999c2a9c056dd3b1024d6721f0"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

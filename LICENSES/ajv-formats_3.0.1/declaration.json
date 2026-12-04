@@ -1,0 +1,17 @@
+{
+  "package": "ajv-formats@3.0.1",
+  "name": "ajv-formats",
+  "version": "3.0.1",
+  "license": "MIT",
+  "author": "Evgeny Poberezkin",
+  "homepage": "https://github.com/ajv-validator/ajv-formats#readme",
+  "packageArchive": "https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/ajv-formats_3.0.1/LICENSE",
+      "sha256": "9df3bb69929a3b650ed73b3bfa1756725aaff0ac296461605753547004eafeaf"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

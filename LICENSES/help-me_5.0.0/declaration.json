@@ -1,0 +1,17 @@
+{
+  "package": "help-me@5.0.0",
+  "name": "help-me",
+  "version": "5.0.0",
+  "license": "MIT",
+  "author": "Matteo Collina",
+  "homepage": "https://github.com/mcollina/help-me",
+  "packageArchive": "https://registry.npmjs.org/help-me/-/help-me-5.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/help-me_5.0.0/LICENSE",
+      "sha256": "92ff7edfcfc974e452612d5d7f4977aa7be058ef62979210bcb5c899ae6db60d"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

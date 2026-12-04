@@ -1,0 +1,16 @@
+{
+  "package": "date-fns@4.4.0",
+  "name": "date-fns",
+  "version": "4.4.0",
+  "license": "MIT",
+  "homepage": "https://github.com/date-fns/date-fns#readme",
+  "packageArchive": "https://registry.npmjs.org/date-fns/-/date-fns-4.4.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/date-fns_4.4.0/LICENSE.md",
+      "sha256": "8d3951c38967b964b1fe259bfd200c2647cc04c858b55a4414e3122a60f1ef4b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

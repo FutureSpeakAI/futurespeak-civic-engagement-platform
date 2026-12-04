@@ -1,0 +1,16 @@
+{
+  "package": "qs@6.17.1",
+  "name": "qs",
+  "version": "6.17.1",
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/ljharb/qs",
+  "packageArchive": "https://registry.npmjs.org/qs/-/qs-6.17.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/qs_6.17.1/LICENSE.md",
+      "sha256": "e7dc37bf662d7f786efcb46c545615e70c1daf458a38385521c63cf6607cdfe1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

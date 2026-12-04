@@ -1,0 +1,17 @@
+{
+  "package": "d3-shape@3.2.0",
+  "name": "d3-shape",
+  "version": "3.2.0",
+  "license": "ISC",
+  "author": "Mike Bostock",
+  "homepage": "https://d3js.org/d3-shape/",
+  "packageArchive": "https://registry.npmjs.org/d3-shape/-/d3-shape-3.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/d3-shape_3.2.0/LICENSE",
+      "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

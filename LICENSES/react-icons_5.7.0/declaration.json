@@ -1,0 +1,17 @@
+{
+  "package": "react-icons@5.7.0",
+  "name": "react-icons",
+  "version": "5.7.0",
+  "license": "MIT",
+  "author": "Goran Gajic",
+  "homepage": "https://github.com/react-icons/react-icons#readme",
+  "packageArchive": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react-icons_5.7.0/LICENSE",
+      "sha256": "a0c1e5484fb4c79e2a683834253864e640e1ca57cb57b807bd5bddb72bbbf74f"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "sonic-boom@5.0.2",
+  "name": "sonic-boom",
+  "version": "5.0.2",
+  "license": "MIT",
+  "author": "Matteo Collina",
+  "homepage": "https://github.com/pinojs/sonic-boom#readme",
+  "packageArchive": "https://registry.npmjs.org/sonic-boom/-/sonic-boom-5.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/sonic-boom_5.0.2/LICENSE",
+      "sha256": "db5c3795cb080810fed0380bf4d6adef3f81579e8ae3a867d3c2abab2329db9d"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

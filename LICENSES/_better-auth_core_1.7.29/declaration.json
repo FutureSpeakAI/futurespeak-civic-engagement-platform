@@ -1,0 +1,16 @@
+{
+  "package": "@better-auth/core@1.7.29",
+  "name": "@better-auth/core",
+  "version": "1.7.29",
+  "license": "MIT",
+  "homepage": "https://www.better-auth.com",
+  "packageArchive": "https://registry.npmjs.org/%40better-auth%2Fcore/-/core-1.7.29.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_better-auth_core_1.7.29/LICENSE.md",
+      "sha256": "7a07f7d9085cb3157e4377d944988c9712933141b0f7201955ceccfac92abde4"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

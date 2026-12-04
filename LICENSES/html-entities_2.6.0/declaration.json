@@ -1,0 +1,17 @@
+{
+  "package": "html-entities@2.6.0",
+  "name": "html-entities",
+  "version": "2.6.0",
+  "license": "MIT",
+  "author": "Marat Dulin",
+  "homepage": "https://github.com/mdevils/html-entities#readme",
+  "packageArchive": "https://registry.npmjs.org/html-entities/-/html-entities-2.6.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/html-entities_2.6.0/LICENSE",
+      "sha256": "10b2831912dc4dc91b25429511e6c74f901eebf64b625328f8fd08dd9c3cf8fe"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

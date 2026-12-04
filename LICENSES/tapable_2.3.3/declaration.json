@@ -1,0 +1,17 @@
+{
+  "package": "tapable@2.3.3",
+  "name": "tapable",
+  "version": "2.3.3",
+  "license": "MIT",
+  "author": "Tobias Koppers @sokra",
+  "homepage": "https://github.com/webpack/tapable",
+  "packageArchive": "https://registry.npmjs.org/tapable/-/tapable-2.3.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/tapable_2.3.3/LICENSE",
+      "sha256": "824ef6c33ae5ecbbab65d37f2b37da2bfc81d76cf7676ec0f59d00a0a38bdb75"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "fresh@2.0.0",
+  "name": "fresh",
+  "version": "2.0.0",
+  "license": "MIT",
+  "author": "TJ Holowaychuk",
+  "homepage": "https://github.com/jshttp/fresh#readme",
+  "packageArchive": "https://registry.npmjs.org/fresh/-/fresh-2.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/fresh_2.0.0/LICENSE",
+      "sha256": "a0ec0dab16b3666f24950f86d257930ac2ad475557b4bfe245620e0817d8a45d"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

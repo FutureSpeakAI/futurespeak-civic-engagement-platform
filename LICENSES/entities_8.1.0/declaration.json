@@ -1,0 +1,17 @@
+{
+  "package": "entities@8.1.0",
+  "name": "entities",
+  "version": "8.1.0",
+  "license": "BSD-2-Clause",
+  "author": "Felix Boehm",
+  "homepage": "https://github.com/fb55/entities#readme",
+  "packageArchive": "https://registry.npmjs.org/entities/-/entities-8.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/entities_8.1.0/LICENSE",
+      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

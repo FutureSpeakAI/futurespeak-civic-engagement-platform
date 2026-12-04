@@ -1,0 +1,24 @@
+{
+  "package": "orval@8.51.0",
+  "name": "orval",
+  "version": "8.51.0",
+  "license": "MIT",
+  "author": "Victor Bury",
+  "homepage": "https://orval.dev",
+  "packageArchive": "https://registry.npmjs.org/orval/-/orval-8.51.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/orval_8.51.0/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/orval_8.51.0/ORIGINAL-PACKAGE-README.md",
+      "sha256": "8578e4e6ec39cf75d26876a3d08694979a0b723256579a28a22ae4329d8bb378",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

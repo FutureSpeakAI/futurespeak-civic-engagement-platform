@@ -1,0 +1,17 @@
+{
+  "package": "domhandler@6.0.1",
+  "name": "domhandler",
+  "version": "6.0.1",
+  "license": "BSD-2-Clause",
+  "author": "Felix Boehm",
+  "homepage": "https://github.com/fb55/domhandler#readme",
+  "packageArchive": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/domhandler_6.0.1/LICENSE",
+      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

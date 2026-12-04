@@ -1,0 +1,17 @@
+{
+  "package": "require-from-string@2.0.2",
+  "name": "require-from-string",
+  "version": "2.0.2",
+  "license": "MIT",
+  "author": "Vsevolod Strukchinsky",
+  "homepage": "https://github.com/floatdrop/require-from-string#readme",
+  "packageArchive": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/require-from-string_2.0.2/license",
+      "sha256": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

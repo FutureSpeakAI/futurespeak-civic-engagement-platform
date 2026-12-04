@@ -1,0 +1,17 @@
+{
+  "package": "cssesc@3.0.0",
+  "name": "cssesc",
+  "version": "3.0.0",
+  "license": "MIT",
+  "author": "Mathias Bynens",
+  "homepage": "https://mths.be/cssesc",
+  "packageArchive": "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/cssesc_3.0.0/LICENSE-MIT.txt",
+      "sha256": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

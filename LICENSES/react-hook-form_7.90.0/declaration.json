@@ -1,0 +1,17 @@
+{
+  "package": "react-hook-form@7.90.0",
+  "name": "react-hook-form",
+  "version": "7.90.0",
+  "license": "MIT",
+  "author": "Beier",
+  "homepage": "https://react-hook-form.com",
+  "packageArchive": "https://registry.npmjs.org/react-hook-form/-/react-hook-form-7.90.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react-hook-form_7.90.0/LICENSE",
+      "sha256": "e8eeb472f0a5889c2c51625b86a3f9b8630680adb9f49a125352e2e426392780"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

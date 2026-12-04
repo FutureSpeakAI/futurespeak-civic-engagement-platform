@@ -1,0 +1,17 @@
+{
+  "package": "pg@8.23.1",
+  "name": "pg",
+  "version": "8.23.1",
+  "license": "MIT",
+  "author": "Brian Carlson",
+  "homepage": "https://github.com/brianc/node-postgres",
+  "packageArchive": "https://registry.npmjs.org/pg/-/pg-8.23.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pg_8.23.1/LICENSE",
+      "sha256": "192b8f5c96900f04a1271dec39688655d7416c1c6ea84a508e18b50d2b6751f3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

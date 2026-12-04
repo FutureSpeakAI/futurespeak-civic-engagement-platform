@@ -1,0 +1,17 @@
+{
+  "package": "pino-abstract-transport@2.0.0",
+  "name": "pino-abstract-transport",
+  "version": "2.0.0",
+  "license": "MIT",
+  "author": "Matteo Collina",
+  "homepage": "https://github.com/pinojs/pino-abstract-transport#readme",
+  "packageArchive": "https://registry.npmjs.org/pino-abstract-transport/-/pino-abstract-transport-2.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/pino-abstract-transport_2.0.0/LICENSE",
+      "sha256": "31f005ecff86a12a1351f4c2cb1133267c0b152546b08cd6fa4bdeb1943e00cd"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

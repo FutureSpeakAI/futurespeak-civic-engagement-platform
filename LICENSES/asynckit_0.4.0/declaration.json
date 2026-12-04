@@ -1,0 +1,17 @@
+{
+  "package": "asynckit@0.4.0",
+  "name": "asynckit",
+  "version": "0.4.0",
+  "license": "MIT",
+  "author": "Alex Indigo",
+  "homepage": "https://github.com/alexindigo/asynckit#readme",
+  "packageArchive": "https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/asynckit_0.4.0/LICENSE",
+      "sha256": "1953150d5d4b10c7542cee6f6e0c613b2682545233f069d75cfff1936386ce10"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

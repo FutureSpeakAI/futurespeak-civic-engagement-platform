@@ -1,0 +1,17 @@
+{
+  "package": "side-channel-list@1.0.1",
+  "name": "side-channel-list",
+  "version": "1.0.1",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/ljharb/side-channel-list#readme",
+  "packageArchive": "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/side-channel-list_1.0.1/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

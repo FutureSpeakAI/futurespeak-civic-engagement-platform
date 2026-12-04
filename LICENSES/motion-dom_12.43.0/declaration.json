@@ -1,0 +1,17 @@
+{
+  "package": "motion-dom@12.43.0",
+  "name": "motion-dom",
+  "version": "12.43.0",
+  "license": "MIT",
+  "author": "Matt Perry",
+  "homepage": "https://github.com/motiondivision/motion#readme",
+  "packageArchive": "https://registry.npmjs.org/motion-dom/-/motion-dom-12.43.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/motion-dom_12.43.0/LICENSE.md",
+      "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

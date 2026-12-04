@@ -1,0 +1,20 @@
+{
+  "package": "@esbuild/linux-x64@0.28.2",
+  "name": "@esbuild/linux-x64",
+  "version": "0.28.2",
+  "license": "MIT",
+  "homepage": "https://github.com/evanw/esbuild#readme",
+  "packageArchive": "https://registry.npmjs.org/%40esbuild%2Flinux-x64/-/linux-x64-0.28.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_esbuild_linux-x64_0.28.2/LICENSE.md",
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+      "source": "https://raw.githubusercontent.com/evanw/esbuild/609683d892977362a0f99026cb74b96263d728a9/LICENSE.md",
+      "sourceCommit": "609683d892977362a0f99026cb74b96263d728a9",
+      "resolution": "registry-git-head",
+      "registryVersion": "0.28.2"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

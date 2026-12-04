@@ -1,0 +1,17 @@
+{
+  "package": "framer-motion@12.43.0",
+  "name": "framer-motion",
+  "version": "12.43.0",
+  "license": "MIT",
+  "author": "Matt Perry",
+  "homepage": "https://github.com/motiondivision/motion#readme",
+  "packageArchive": "https://registry.npmjs.org/framer-motion/-/framer-motion-12.43.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/framer-motion_12.43.0/LICENSE.md",
+      "sha256": "5ff46083b88563822b0560dd6221ab89d2f74bc97a52d4c97a75020fd62c6f32"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

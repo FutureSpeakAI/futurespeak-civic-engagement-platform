@@ -1,0 +1,17 @@
+{
+  "package": "setprototypeof@1.2.0",
+  "name": "setprototypeof",
+  "version": "1.2.0",
+  "license": "ISC",
+  "author": "Wes Todd",
+  "homepage": "https://github.com/wesleytodd/setprototypeof",
+  "packageArchive": "https://registry.npmjs.org/setprototypeof/-/setprototypeof-1.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/setprototypeof_1.2.0/LICENSE",
+      "sha256": "76d6d1ea0c268da37dd3c961b4fcfb23dee8417fff9e8786d4d44c585b781b69"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

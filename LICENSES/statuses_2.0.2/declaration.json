@@ -1,0 +1,16 @@
+{
+  "package": "statuses@2.0.2",
+  "name": "statuses",
+  "version": "2.0.2",
+  "license": "MIT",
+  "homepage": "https://github.com/jshttp/statuses#readme",
+  "packageArchive": "https://registry.npmjs.org/statuses/-/statuses-2.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/statuses_2.0.2/LICENSE",
+      "sha256": "512cfa4d5e7a7569c7ae4dd95241cb6ae2aaf648ef9ebd080c01bd24868d26e9"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

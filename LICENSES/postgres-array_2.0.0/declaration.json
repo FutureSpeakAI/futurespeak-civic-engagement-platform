@@ -1,0 +1,17 @@
+{
+  "package": "postgres-array@2.0.0",
+  "name": "postgres-array",
+  "version": "2.0.0",
+  "license": "MIT",
+  "author": "Ben Drucker",
+  "homepage": "https://github.com/bendrucker/postgres-array#readme",
+  "packageArchive": "https://registry.npmjs.org/postgres-array/-/postgres-array-2.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/postgres-array_2.0.0/license",
+      "sha256": "f057f36739d53d228a746de4440c1e0c644ecde06d6beab45337d39c9d12a393"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

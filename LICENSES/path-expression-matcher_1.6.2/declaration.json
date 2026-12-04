@@ -1,0 +1,17 @@
+{
+  "package": "path-expression-matcher@1.6.2",
+  "name": "path-expression-matcher",
+  "version": "1.6.2",
+  "license": "MIT",
+  "author": "Amit Gupta",
+  "homepage": "https://github.com/NaturalIntelligence/path-expression-matcher#readme",
+  "packageArchive": "https://registry.npmjs.org/path-expression-matcher/-/path-expression-matcher-1.6.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/path-expression-matcher_1.6.2/LICENSE",
+      "sha256": "75486ea0af9309140ca6e2c401d7e67bea8f4892344e5707f6394dc5e83dfc44"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

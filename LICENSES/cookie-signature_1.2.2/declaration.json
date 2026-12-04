@@ -1,0 +1,17 @@
+{
+  "package": "cookie-signature@1.2.2",
+  "name": "cookie-signature",
+  "version": "1.2.2",
+  "license": "MIT",
+  "author": "TJ Holowaychuk",
+  "homepage": "https://github.com/visionmedia/node-cookie-signature#readme",
+  "packageArchive": "https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.2.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/cookie-signature_1.2.2/LICENSE",
+      "sha256": "0dd4e47333485760cf8c265db5a5e24ae8d7401064c6f2e19793ee81a5bef42f"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

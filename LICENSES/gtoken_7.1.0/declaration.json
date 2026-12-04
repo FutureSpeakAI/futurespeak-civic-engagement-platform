@@ -1,0 +1,17 @@
+{
+  "package": "gtoken@7.1.0",
+  "name": "gtoken",
+  "version": "7.1.0",
+  "license": "MIT",
+  "author": "Google, LLC",
+  "homepage": "https://github.com/google/node-gtoken#readme",
+  "packageArchive": "https://registry.npmjs.org/gtoken/-/gtoken-7.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/gtoken_7.1.0/LICENSE",
+      "sha256": "ace51ee77a0c6ebf8885e3b1de75b410f77fbc76602b063fbfd74d96f8574296"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "@scalar/json-magic@0.16.1",
+  "name": "@scalar/json-magic",
+  "version": "0.16.1",
+  "license": "MIT",
+  "author": "Scalar",
+  "homepage": "https://github.com/scalar/scalar",
+  "packageArchive": "https://registry.npmjs.org/%40scalar%2Fjson-magic/-/json-magic-0.16.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_scalar_json-magic_0.16.1/LICENSE",
+      "sha256": "380cd0a6ad700e1f821f2a509f0dd9ff835041cee2d43daf5dedc1adb2bcc620"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "secure-json-parse@4.1.1",
+  "name": "secure-json-parse",
+  "version": "4.1.1",
+  "license": "BSD-3-Clause",
+  "author": "Eran Hammer",
+  "homepage": "https://github.com/fastify/secure-json-parse#readme",
+  "packageArchive": "https://registry.npmjs.org/secure-json-parse/-/secure-json-parse-4.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/secure-json-parse_4.1.1/LICENSE",
+      "sha256": "354dacd69de5070d69b2e4c5598bd1f51d980775422c3ee663160f9da88ebf63"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

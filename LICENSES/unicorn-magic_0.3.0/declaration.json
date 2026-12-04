@@ -1,0 +1,17 @@
+{
+  "package": "unicorn-magic@0.3.0",
+  "name": "unicorn-magic",
+  "version": "0.3.0",
+  "license": "MIT",
+  "author": "Sindre Sorhus",
+  "homepage": "https://github.com/sindresorhus/unicorn-magic#readme",
+  "packageArchive": "https://registry.npmjs.org/unicorn-magic/-/unicorn-magic-0.3.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/unicorn-magic_0.3.0/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

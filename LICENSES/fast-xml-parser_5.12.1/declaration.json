@@ -1,0 +1,17 @@
+{
+  "package": "fast-xml-parser@5.12.1",
+  "name": "fast-xml-parser",
+  "version": "5.12.1",
+  "license": "MIT",
+  "author": "Amit Gupta",
+  "homepage": "https://github.com/NaturalIntelligence/fast-xml-parser#readme",
+  "packageArchive": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/fast-xml-parser_5.12.1/LICENSE",
+      "sha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

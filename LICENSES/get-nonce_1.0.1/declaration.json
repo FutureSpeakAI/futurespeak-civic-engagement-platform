@@ -1,0 +1,17 @@
+{
+  "package": "get-nonce@1.0.1",
+  "name": "get-nonce",
+  "version": "1.0.1",
+  "license": "MIT",
+  "author": "Anton Korzunov",
+  "homepage": "https://github.com/theKashey/get-nonce",
+  "packageArchive": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/get-nonce_1.0.1/LICENSE",
+      "sha256": "acf3b087b348d2f2e731b9d4131af185aad694c1204ce14a46909483fd42da05"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

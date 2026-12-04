@@ -1,0 +1,29 @@
+{
+  "package": "@img/sharp-libvips-linux-x64@1.3.5",
+  "name": "@img/sharp-libvips-linux-x64",
+  "version": "1.3.5",
+  "license": "LGPL-3.0-or-later",
+  "author": "Lovell Fuller",
+  "homepage": "https://sharp.pixelplumbing.com",
+  "packageArchive": "https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_img_sharp-libvips-linux-x64_1.3.5/LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE",
+      "sourceCommit": "2f980c03e4bdb18da89c4761bfd9828d6b4dd158",
+      "resolution": "registry-git-head",
+      "registryVersion": "1.3.5"
+    },
+    {
+      "file": "LICENSES/_img_sharp-libvips-linux-x64_1.3.5/THIRD-PARTY-NOTICES.md",
+      "sha256": "6f0d5086e3bcbee12bcdacf5878b31d1104002aeecaeb241d3fff466108082fe",
+      "source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/THIRD-PARTY-NOTICES.md",
+      "sourceCommit": "2f980c03e4bdb18da89c4761bfd9828d6b4dd158",
+      "resolution": "registry-git-head",
+      "registryVersion": "1.3.5"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "loose-envify@1.4.0",
+  "name": "loose-envify",
+  "version": "1.4.0",
+  "license": "MIT",
+  "author": "Andres Suarez",
+  "homepage": "https://github.com/zertosh/loose-envify",
+  "packageArchive": "https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/loose-envify_1.4.0/LICENSE",
+      "sha256": "4eb7543b08d955a6d23fcc224601d43ff566e775be918805e26210d7f6eb4893"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

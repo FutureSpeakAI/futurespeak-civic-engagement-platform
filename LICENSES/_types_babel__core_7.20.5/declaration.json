@@ -1,0 +1,16 @@
+{
+  "package": "@types/babel__core@7.20.5",
+  "name": "@types/babel__core",
+  "version": "7.20.5",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/babel__core",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fbabel__core/-/babel__core-7.20.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_babel__core_7.20.5/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

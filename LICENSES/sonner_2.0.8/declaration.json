@@ -1,0 +1,17 @@
+{
+  "package": "sonner@2.0.8",
+  "name": "sonner",
+  "version": "2.0.8",
+  "license": "MIT",
+  "author": "Emil Kowalski",
+  "homepage": "https://sonner.emilkowal.ski/",
+  "packageArchive": "https://registry.npmjs.org/sonner/-/sonner-2.0.8.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/sonner_2.0.8/LICENSE.md",
+      "sha256": "da9201378c36ffd81f51ad0b305f3f0981e90bc558789210ad65d1161eec3b7d"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

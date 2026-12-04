@@ -1,0 +1,17 @@
+{
+  "package": "@babel/generator@7.29.8",
+  "name": "@babel/generator",
+  "version": "7.29.8",
+  "license": "MIT",
+  "author": "The Babel Team",
+  "homepage": "https://babel.dev/docs/en/next/babel-generator",
+  "packageArchive": "https://registry.npmjs.org/%40babel%2Fgenerator/-/generator-7.29.8.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_babel_generator_7.29.8/LICENSE",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

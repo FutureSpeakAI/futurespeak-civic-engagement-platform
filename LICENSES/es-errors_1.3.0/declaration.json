@@ -1,0 +1,17 @@
+{
+  "package": "es-errors@1.3.0",
+  "name": "es-errors",
+  "version": "1.3.0",
+  "license": "MIT",
+  "author": "Jordan Harband",
+  "homepage": "https://github.com/ljharb/es-errors#readme",
+  "packageArchive": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/es-errors_1.3.0/LICENSE",
+      "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

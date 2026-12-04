@@ -1,0 +1,17 @@
+{
+  "package": "dayjs@1.11.23",
+  "name": "dayjs",
+  "version": "1.11.23",
+  "license": "MIT",
+  "author": "iamkun",
+  "homepage": "https://day.js.org",
+  "packageArchive": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/dayjs_1.11.23/LICENSE",
+      "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

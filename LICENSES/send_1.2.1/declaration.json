@@ -1,0 +1,17 @@
+{
+  "package": "send@1.2.1",
+  "name": "send",
+  "version": "1.2.1",
+  "license": "MIT",
+  "author": "TJ Holowaychuk",
+  "homepage": "https://github.com/pillarjs/send#readme",
+  "packageArchive": "https://registry.npmjs.org/send/-/send-1.2.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/send_1.2.1/LICENSE",
+      "sha256": "25a328069fe771f8ed5b6f983ed4b0e6c84b3312ac0f69b28c3d52dc277962c9"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

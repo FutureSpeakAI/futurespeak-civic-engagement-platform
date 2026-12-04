@@ -1,0 +1,17 @@
+{
+  "package": "webidl-conversions@3.0.1",
+  "name": "webidl-conversions",
+  "version": "3.0.1",
+  "license": "BSD-2-Clause",
+  "author": "Domenic Denicola",
+  "homepage": "https://github.com/jsdom/webidl-conversions#readme",
+  "packageArchive": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/webidl-conversions_3.0.1/LICENSE.md",
+      "sha256": "a889cc4dbee2ae172c179856b25d75b0b7a5a136e1b97109b9b590b2ff1a879c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

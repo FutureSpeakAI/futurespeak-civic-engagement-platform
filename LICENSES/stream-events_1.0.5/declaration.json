@@ -1,0 +1,24 @@
+{
+  "package": "stream-events@1.0.5",
+  "name": "stream-events",
+  "version": "1.0.5",
+  "license": "MIT",
+  "author": "Stephen Sawchuk",
+  "homepage": "https://github.com/stephenplusplus/stream-events",
+  "packageArchive": "https://registry.npmjs.org/stream-events/-/stream-events-1.0.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/stream-events_1.0.5/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/stream-events_1.0.5/ORIGINAL-PACKAGE-README.md",
+      "sha256": "600cbaaa18ae812f5a929021c1bf4da86973298502445fba99425e28e53d7f26",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

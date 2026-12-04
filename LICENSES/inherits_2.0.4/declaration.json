@@ -1,0 +1,16 @@
+{
+  "package": "inherits@2.0.4",
+  "name": "inherits",
+  "version": "2.0.4",
+  "license": "ISC",
+  "homepage": "https://github.com/isaacs/inherits#readme",
+  "packageArchive": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/inherits_2.0.4/LICENSE",
+      "sha256": "5ffe28e7ade7d8f10d85d5337a73fd793dac5c462fb9a28fbf8c5046c7fbca3b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

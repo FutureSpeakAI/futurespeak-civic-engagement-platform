@@ -1,0 +1,17 @@
+{
+  "package": "media-typer@1.1.1",
+  "name": "media-typer",
+  "version": "1.1.1",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/jshttp/media-typer#readme",
+  "packageArchive": "https://registry.npmjs.org/media-typer/-/media-typer-1.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/media-typer_1.1.1/LICENSE",
+      "sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

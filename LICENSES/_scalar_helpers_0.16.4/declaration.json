@@ -1,0 +1,17 @@
+{
+  "package": "@scalar/helpers@0.16.4",
+  "name": "@scalar/helpers",
+  "version": "0.16.4",
+  "license": "MIT",
+  "author": "Scalar",
+  "homepage": "https://github.com/scalar/scalar",
+  "packageArchive": "https://registry.npmjs.org/%40scalar%2Fhelpers/-/helpers-0.16.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_scalar_helpers_0.16.4/LICENSE",
+      "sha256": "380cd0a6ad700e1f821f2a509f0dd9ff835041cee2d43daf5dedc1adb2bcc620"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "fast-equals@5.4.4",
+  "name": "fast-equals",
+  "version": "5.4.4",
+  "license": "MIT",
+  "author": "Tony Quetano",
+  "homepage": "https://github.com/planttheidea/fast-equals#readme",
+  "packageArchive": "https://registry.npmjs.org/fast-equals/-/fast-equals-5.4.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/fast-equals_5.4.4/LICENSE",
+      "sha256": "c0af1c3e74a891b408dc4365897482cc8c284365808e3837c56ea3c337ed7a2c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

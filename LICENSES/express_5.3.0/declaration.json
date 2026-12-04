@@ -1,0 +1,17 @@
+{
+  "package": "express@5.3.0",
+  "name": "express",
+  "version": "5.3.0",
+  "license": "MIT",
+  "author": "TJ Holowaychuk",
+  "homepage": "https://expressjs.com/",
+  "packageArchive": "https://registry.npmjs.org/express/-/express-5.3.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/express_5.3.0/LICENSE",
+      "sha256": "95a5762890e5c1c9808921cef095661fc482c5e1f0bba31446ac85595df6237c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

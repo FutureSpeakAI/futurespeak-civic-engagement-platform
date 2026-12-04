@@ -1,0 +1,17 @@
+{
+  "package": "@sec-ant/readable-stream@0.4.1",
+  "name": "@sec-ant/readable-stream",
+  "version": "0.4.1",
+  "license": "MIT",
+  "author": "Ze-Zheng Wu",
+  "homepage": "https://github.com/Sec-ant/readable-stream",
+  "packageArchive": "https://registry.npmjs.org/%40sec-ant%2Freadable-stream/-/readable-stream-0.4.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_sec-ant_readable-stream_0.4.1/LICENSE",
+      "sha256": "7e32638e170fa7342000a703a8ed950e05095b2f73fc689992a82776a3c3bd3c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

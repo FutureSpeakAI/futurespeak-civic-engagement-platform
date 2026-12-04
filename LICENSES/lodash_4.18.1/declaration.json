@@ -1,0 +1,17 @@
+{
+  "package": "lodash@4.18.1",
+  "name": "lodash",
+  "version": "4.18.1",
+  "license": "MIT",
+  "author": "John-David Dalton",
+  "homepage": "https://lodash.com/",
+  "packageArchive": "https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/lodash_4.18.1/LICENSE",
+      "sha256": "f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

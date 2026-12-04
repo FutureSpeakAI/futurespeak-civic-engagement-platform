@@ -1,0 +1,17 @@
+{
+  "package": "node-releases@2.0.58",
+  "name": "node-releases",
+  "version": "2.0.58",
+  "license": "MIT",
+  "author": "Sergey Rubanov",
+  "homepage": "https://github.com/chicoxyzzy/node-releases#readme",
+  "packageArchive": "https://registry.npmjs.org/node-releases/-/node-releases-2.0.58.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/node-releases_2.0.58/LICENSE",
+      "sha256": "3706296ed611888111ceccc1dff4712844dea4bde0b185c82d718c3b69895abe"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

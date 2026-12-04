@@ -1,0 +1,24 @@
+{
+  "package": "react-remove-scroll-bar@2.3.8",
+  "name": "react-remove-scroll-bar",
+  "version": "2.3.8",
+  "license": "MIT",
+  "author": "Anton Korzunov",
+  "homepage": "https://github.com/theKashey/react-remove-scroll-bar#readme",
+  "packageArchive": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.8.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react-remove-scroll-bar_2.3.8/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/react-remove-scroll-bar_2.3.8/ORIGINAL-PACKAGE-README.md",
+      "sha256": "486442209236ffa3893312e508694699a6b8834d30a2f9c083c1f3379983e4f9",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

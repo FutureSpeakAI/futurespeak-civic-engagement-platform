@@ -1,0 +1,16 @@
+{
+  "package": "encodeurl@2.0.0",
+  "name": "encodeurl",
+  "version": "2.0.0",
+  "license": "MIT",
+  "homepage": "https://github.com/pillarjs/encodeurl#readme",
+  "packageArchive": "https://registry.npmjs.org/encodeurl/-/encodeurl-2.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/encodeurl_2.0.0/LICENSE",
+      "sha256": "7585ea7bba616ccbbe43cb54ecb67956688c3c5641bb84f3099a652a73193afe"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

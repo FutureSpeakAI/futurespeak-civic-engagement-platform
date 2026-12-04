@@ -1,0 +1,17 @@
+{
+  "package": "https-proxy-agent@7.0.6",
+  "name": "https-proxy-agent",
+  "version": "7.0.6",
+  "license": "MIT",
+  "author": "Nathan Rajlich",
+  "homepage": "https://github.com/TooTallNate/proxy-agents#readme",
+  "packageArchive": "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/https-proxy-agent_7.0.6/LICENSE",
+      "sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

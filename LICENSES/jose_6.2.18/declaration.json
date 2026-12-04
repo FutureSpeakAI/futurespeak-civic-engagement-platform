@@ -1,0 +1,17 @@
+{
+  "package": "jose@6.2.18",
+  "name": "jose",
+  "version": "6.2.18",
+  "license": "MIT",
+  "author": "Filip Skokan",
+  "homepage": "https://github.com/panva/jose",
+  "packageArchive": "https://registry.npmjs.org/jose/-/jose-6.2.18.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/jose_6.2.18/LICENSE.md",
+      "sha256": "8078b0829d6c3e9ecde2f003e1966e4cad3efc6e7a640efbab0313cc166b1af1"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

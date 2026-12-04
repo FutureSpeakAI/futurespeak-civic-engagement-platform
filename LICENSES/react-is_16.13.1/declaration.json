@@ -1,0 +1,16 @@
+{
+  "package": "react-is@16.13.1",
+  "name": "react-is",
+  "version": "16.13.1",
+  "license": "MIT",
+  "homepage": "https://reactjs.org/",
+  "packageArchive": "https://registry.npmjs.org/react-is/-/react-is-16.13.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react-is_16.13.1/LICENSE",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

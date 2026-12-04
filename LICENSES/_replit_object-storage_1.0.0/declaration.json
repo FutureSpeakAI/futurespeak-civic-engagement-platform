@@ -1,0 +1,23 @@
+{
+  "package": "@replit/object-storage@1.0.0",
+  "name": "@replit/object-storage",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "harry@repl.it",
+  "packageArchive": "https://registry.npmjs.org/%40replit%2Fobject-storage/-/object-storage-1.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_replit_object-storage_1.0.0/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/_replit_object-storage_1.0.0/ORIGINAL-PACKAGE-README.md",
+      "sha256": "47cb3eee7b2fefbf967b5a0fb9606250dde5722aed4567b5020fccd678be3175",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "toidentifier@1.0.1",
+  "name": "toidentifier",
+  "version": "1.0.1",
+  "license": "MIT",
+  "author": "Douglas Christopher Wilson",
+  "homepage": "https://github.com/component/toidentifier#readme",
+  "packageArchive": "https://registry.npmjs.org/toidentifier/-/toidentifier-1.0.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/toidentifier_1.0.1/LICENSE",
+      "sha256": "a832d679750e49ab433626ab196350b89964b60eb0d3edd3341887c7d5f4c128"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

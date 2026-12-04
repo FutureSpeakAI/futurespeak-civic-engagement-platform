@@ -1,0 +1,16 @@
+{
+  "package": "@types/node@25.9.9",
+  "name": "@types/node",
+  "version": "25.9.9",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fnode/-/node-25.9.9.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_node_25.9.9/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

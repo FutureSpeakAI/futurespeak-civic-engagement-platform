@@ -1,0 +1,17 @@
+{
+  "package": "recharts-scale@0.4.5",
+  "name": "recharts-scale",
+  "version": "0.4.5",
+  "license": "MIT",
+  "author": "recharts group",
+  "homepage": "https://github.com/recharts/recharts-scale",
+  "packageArchive": "https://registry.npmjs.org/recharts-scale/-/recharts-scale-0.4.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/recharts-scale_0.4.5/LICENSE",
+      "sha256": "9b0d4666d301c53eb4be4e2fec89e5589a7e5da450026153c27e34c2b3115921"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

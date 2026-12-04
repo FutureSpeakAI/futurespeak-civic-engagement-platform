@@ -1,0 +1,29 @@
+{
+  "package": "@scalar/openapi-types@0.9.8",
+  "name": "@scalar/openapi-types",
+  "version": "0.9.8",
+  "license": "MIT",
+  "author": "Scalar",
+  "homepage": "https://github.com/scalar/scalar",
+  "packageArchive": "https://registry.npmjs.org/%40scalar%2Fopenapi-types/-/openapi-types-0.9.8.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_scalar_openapi-types_0.9.8/2.0/license.d.ts",
+      "sha256": "657c042a6735695db11df44df4ccb137e1d6b15bd545f14a59f15835c212c3e8"
+    },
+    {
+      "file": "LICENSES/_scalar_openapi-types_0.9.8/3.0/license.d.ts",
+      "sha256": "cf816f193cd0f2b62402a3d921ec228efd49c1020492c21466e408f0f0269fa3"
+    },
+    {
+      "file": "LICENSES/_scalar_openapi-types_0.9.8/3.1/license.d.ts",
+      "sha256": "a55330f32e63163c7c3d4b4adf2adf38ccee70c9d1159ea8fd65f20fe7e9f639"
+    },
+    {
+      "file": "LICENSES/_scalar_openapi-types_0.9.8/3.2/license.d.ts",
+      "sha256": "b9b3c78c57ca4f5467a76cf6e6a4a949c4ef8acb02f5b93dd95b85fb9cfcee26"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

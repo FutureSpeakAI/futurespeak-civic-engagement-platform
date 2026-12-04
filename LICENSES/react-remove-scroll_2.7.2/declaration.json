@@ -1,0 +1,17 @@
+{
+  "package": "react-remove-scroll@2.7.2",
+  "name": "react-remove-scroll",
+  "version": "2.7.2",
+  "license": "MIT",
+  "author": "Anton Korzunov",
+  "homepage": "https://github.com/theKashey/react-remove-scroll#readme",
+  "packageArchive": "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/react-remove-scroll_2.7.2/LICENSE",
+      "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

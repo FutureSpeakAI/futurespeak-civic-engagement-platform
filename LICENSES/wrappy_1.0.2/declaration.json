@@ -1,0 +1,17 @@
+{
+  "package": "wrappy@1.0.2",
+  "name": "wrappy",
+  "version": "1.0.2",
+  "license": "ISC",
+  "author": "Isaac Z. Schlueter",
+  "homepage": "https://github.com/npm/wrappy",
+  "packageArchive": "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/wrappy_1.0.2/LICENSE",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

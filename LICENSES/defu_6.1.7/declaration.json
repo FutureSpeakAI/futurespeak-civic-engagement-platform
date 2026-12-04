@@ -1,0 +1,16 @@
+{
+  "package": "defu@6.1.7",
+  "name": "defu",
+  "version": "6.1.7",
+  "license": "MIT",
+  "homepage": "https://github.com/unjs/defu#readme",
+  "packageArchive": "https://registry.npmjs.org/defu/-/defu-6.1.7.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/defu_6.1.7/LICENSE",
+      "sha256": "46231df5a7733c3f52f11b71f3df61813007745b62b09031acfb45fb42d75082"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

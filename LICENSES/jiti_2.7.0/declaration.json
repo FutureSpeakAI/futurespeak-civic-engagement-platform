@@ -1,0 +1,16 @@
+{
+  "package": "jiti@2.7.0",
+  "name": "jiti",
+  "version": "2.7.0",
+  "license": "MIT",
+  "homepage": "https://github.com/unjs/jiti#readme",
+  "packageArchive": "https://registry.npmjs.org/jiti/-/jiti-2.7.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/jiti_2.7.0/LICENSE",
+      "sha256": "46231df5a7733c3f52f11b71f3df61813007745b62b09031acfb45fb42d75082"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

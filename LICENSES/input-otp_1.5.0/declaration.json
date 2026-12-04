@@ -1,0 +1,17 @@
+{
+  "package": "input-otp@1.5.0",
+  "name": "input-otp",
+  "version": "1.5.0",
+  "license": "MIT",
+  "author": "Guilherme Rodz",
+  "homepage": "https://input-otp.rodz.dev/",
+  "packageArchive": "https://registry.npmjs.org/input-otp/-/input-otp-1.5.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/input-otp_1.5.0/LICENSE",
+      "sha256": "079031192fea535a245aa64a637d8433c406b82a14f91c3606b1d63e41c00152"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

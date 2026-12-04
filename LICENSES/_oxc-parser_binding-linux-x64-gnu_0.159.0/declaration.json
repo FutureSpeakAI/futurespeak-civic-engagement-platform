@@ -1,0 +1,24 @@
+{
+  "package": "@oxc-parser/binding-linux-x64-gnu@0.159.0",
+  "name": "@oxc-parser/binding-linux-x64-gnu",
+  "version": "0.159.0",
+  "license": "MIT",
+  "author": "Boshen and oxc contributors",
+  "homepage": "https://oxc.rs/docs/guide/usage/parser",
+  "packageArchive": "https://registry.npmjs.org/%40oxc-parser%2Fbinding-linux-x64-gnu/-/binding-linux-x64-gnu-0.159.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_oxc-parser_binding-linux-x64-gnu_0.159.0/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4",
+      "source": "https://spdx.org/licenses/MIT.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/_oxc-parser_binding-linux-x64-gnu_0.159.0/ORIGINAL-PACKAGE-README.md",
+      "sha256": "351f996c9e69ec678ebda5baad8dc5bb394c77aa02c020851df2db91afcad5a9",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

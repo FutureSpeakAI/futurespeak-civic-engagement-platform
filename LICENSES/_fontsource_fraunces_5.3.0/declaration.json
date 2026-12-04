@@ -1,0 +1,17 @@
+{
+  "package": "@fontsource/fraunces@5.3.0",
+  "name": "@fontsource/fraunces",
+  "version": "5.3.0",
+  "license": "OFL-1.1",
+  "author": "Google Inc.",
+  "homepage": "https://fontsource.org/fonts/fraunces",
+  "packageArchive": "https://registry.npmjs.org/%40fontsource%2Ffraunces/-/fraunces-5.3.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_fontsource_fraunces_5.3.0/LICENSE",
+      "sha256": "cd3384cafac6f2bddc3955273958a2e029f97027c8037ac539ef5744a77b579e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

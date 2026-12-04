@@ -1,0 +1,17 @@
+{
+  "package": "@aws-sdk/token-providers@3.1177.0",
+  "name": "@aws-sdk/token-providers",
+  "version": "3.1177.0",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/token-providers",
+  "packageArchive": "https://registry.npmjs.org/%40aws-sdk%2Ftoken-providers/-/token-providers-3.1177.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_aws-sdk_token-providers_3.1177.0/LICENSE",
+      "sha256": "d82ceb8cbd004a2d4834085c557d55459f528e30268d95159ee1e4030a693a6e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

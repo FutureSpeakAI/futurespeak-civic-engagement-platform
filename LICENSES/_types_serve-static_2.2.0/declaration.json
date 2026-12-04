@@ -1,0 +1,16 @@
+{
+  "package": "@types/serve-static@2.2.0",
+  "name": "@types/serve-static",
+  "version": "2.2.0",
+  "license": "MIT",
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/serve-static",
+  "packageArchive": "https://registry.npmjs.org/%40types%2Fserve-static/-/serve-static-2.2.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_types_serve-static_2.2.0/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

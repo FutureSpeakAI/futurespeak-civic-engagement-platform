@@ -1,0 +1,17 @@
+{
+  "package": "domelementtype@3.0.0",
+  "name": "domelementtype",
+  "version": "3.0.0",
+  "license": "BSD-2-Clause",
+  "author": "Felix Boehm",
+  "homepage": "https://github.com/fb55/domelementtype#readme",
+  "packageArchive": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/domelementtype_3.0.0/LICENSE",
+      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

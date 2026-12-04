@@ -1,0 +1,17 @@
+{
+  "package": "@jridgewell/remapping@2.3.5",
+  "name": "@jridgewell/remapping",
+  "version": "2.3.5",
+  "license": "MIT",
+  "author": "Justin Ridgewell",
+  "homepage": "https://github.com/jridgewell/sourcemaps/tree/main/packages/remapping",
+  "packageArchive": "https://registry.npmjs.org/%40jridgewell%2Fremapping/-/remapping-2.3.5.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_jridgewell_remapping_2.3.5/LICENSE",
+      "sha256": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

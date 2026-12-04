@@ -1,0 +1,17 @@
+{
+  "package": "strnum@2.5.1",
+  "name": "strnum",
+  "version": "2.5.1",
+  "license": "MIT",
+  "author": "Amit Gupta",
+  "homepage": "https://github.com/NaturalIntelligence/strnum#readme",
+  "packageArchive": "https://registry.npmjs.org/strnum/-/strnum-2.5.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/strnum_2.5.1/LICENSE",
+      "sha256": "2aa16be0f4fad003a352a955a43314e9d1d8deef7034060a82ac9c49f32b81e2"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

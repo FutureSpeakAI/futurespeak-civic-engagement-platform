@@ -1,0 +1,24 @@
+{
+  "package": "drizzle-orm@0.45.4",
+  "name": "drizzle-orm",
+  "version": "0.45.4",
+  "license": "Apache-2.0",
+  "author": "Drizzle Team",
+  "homepage": "https://orm.drizzle.team",
+  "packageArchive": "https://registry.npmjs.org/drizzle-orm/-/drizzle-orm-0.45.4.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/drizzle-orm_0.45.4/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "c274f80372d90c012937370f0e1f15087d22e308ef98b27cea5dc0d2d088366c",
+      "source": "https://spdx.org/licenses/Apache-2.0.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/drizzle-orm_0.45.4/ORIGINAL-PACKAGE-README.md",
+      "sha256": "95713908300b712f1016419a73fa63cd908b2226fc9635e484736e2a6b6d227c",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

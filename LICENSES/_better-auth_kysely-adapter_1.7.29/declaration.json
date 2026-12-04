@@ -1,0 +1,16 @@
+{
+  "package": "@better-auth/kysely-adapter@1.7.29",
+  "name": "@better-auth/kysely-adapter",
+  "version": "1.7.29",
+  "license": "MIT",
+  "homepage": "https://www.better-auth.com/docs/adapters/kysely",
+  "packageArchive": "https://registry.npmjs.org/%40better-auth%2Fkysely-adapter/-/kysely-adapter-1.7.29.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_better-auth_kysely-adapter_1.7.29/LICENSE.md",
+      "sha256": "7a07f7d9085cb3157e4377d944988c9712933141b0f7201955ceccfac92abde4"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

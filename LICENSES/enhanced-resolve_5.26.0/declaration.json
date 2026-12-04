@@ -1,0 +1,17 @@
+{
+  "package": "enhanced-resolve@5.26.0",
+  "name": "enhanced-resolve",
+  "version": "5.26.0",
+  "license": "MIT",
+  "author": "Tobias Koppers @sokra",
+  "homepage": "https://github.com/webpack/enhanced-resolve#readme",
+  "packageArchive": "https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.26.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/enhanced-resolve_5.26.0/LICENSE",
+      "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

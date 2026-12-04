@@ -1,0 +1,17 @@
+{
+  "package": "fast-safe-stringify@2.1.1",
+  "name": "fast-safe-stringify",
+  "version": "2.1.1",
+  "license": "MIT",
+  "author": "David Mark Clements",
+  "homepage": "https://github.com/davidmarkclements/fast-safe-stringify#readme",
+  "packageArchive": "https://registry.npmjs.org/fast-safe-stringify/-/fast-safe-stringify-2.1.1.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/fast-safe-stringify_2.1.1/LICENSE",
+      "sha256": "f0ffe1359ba08038bb99f194c80fbb4f2aae216e749e97b2cd6b006d1861e27b"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

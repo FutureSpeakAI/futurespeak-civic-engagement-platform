@@ -1,0 +1,17 @@
+{
+  "package": "is-unicode-supported@2.1.0",
+  "name": "is-unicode-supported",
+  "version": "2.1.0",
+  "license": "MIT",
+  "author": "Sindre Sorhus",
+  "homepage": "https://github.com/sindresorhus/is-unicode-supported#readme",
+  "packageArchive": "https://registry.npmjs.org/is-unicode-supported/-/is-unicode-supported-2.1.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/is-unicode-supported_2.1.0/license",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "@smithy/node-http-handler@4.14.2",
+  "name": "@smithy/node-http-handler",
+  "version": "4.14.2",
+  "license": "Apache-2.0",
+  "author": "AWS SDK for JavaScript Team",
+  "homepage": "https://github.com/smithy-lang/smithy-typescript/tree/main/packages/node-http-handler",
+  "packageArchive": "https://registry.npmjs.org/%40smithy%2Fnode-http-handler/-/node-http-handler-4.14.2.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_smithy_node-http-handler_4.14.2/LICENSE",
+      "sha256": "d82ceb8cbd004a2d4834085c557d55459f528e30268d95159ee1e4030a693a6e"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,16 @@
+{
+  "package": "@better-fetch/fetch@1.3.3",
+  "name": "@better-fetch/fetch",
+  "version": "1.3.3",
+  "license": "MIT",
+  "homepage": "https://github.com/better-auth/better-fetch#readme",
+  "packageArchive": "https://registry.npmjs.org/%40better-fetch%2Ffetch/-/fetch-1.3.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/_better-fetch_fetch_1.3.3/LICENSE",
+      "sha256": "54d710e643b5fd218f0c29cddea92432b2c730dddd594c7047c97993dd9f9a59"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

@@ -1,0 +1,17 @@
+{
+  "package": "regexparam@3.0.0",
+  "name": "regexparam",
+  "version": "3.0.0",
+  "license": "MIT",
+  "author": "Luke Edwards",
+  "homepage": "https://github.com/lukeed/regexparam#readme",
+  "packageArchive": "https://registry.npmjs.org/regexparam/-/regexparam-3.0.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/regexparam_3.0.0/license",
+      "sha256": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}

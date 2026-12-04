@@ -1,0 +1,23 @@
+{
+  "package": "esrecurse@4.3.0",
+  "name": "esrecurse",
+  "version": "4.3.0",
+  "license": "BSD-2-Clause",
+  "homepage": "https://github.com/estools/esrecurse",
+  "packageArchive": "https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/esrecurse_4.3.0/DECLARED-SPDX-REFERENCE.txt",
+      "sha256": "ffcd6a8c421ee58d9f85b115ee0642805be3b497d2023565739622f044dc11e2",
+      "source": "https://spdx.org/licenses/BSD-2-Clause.txt",
+      "resolution": "canonical-reference-for-publisher-declared-SPDX"
+    },
+    {
+      "file": "LICENSES/esrecurse_4.3.0/ORIGINAL-PACKAGE-README.md",
+      "sha256": "a7007c78c9d9da690ef6cdb0e7a3427d05832edb00abd1f5a9882700d73be4ad",
+      "resolution": "original-package-attribution"
+    }
+  ],
+  "originalPackageOmittedLegalText": true,
+  "missingLegalText": false
+}

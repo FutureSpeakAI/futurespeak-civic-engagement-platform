@@ -1,0 +1,17 @@
+{
+  "package": "json5@2.2.3",
+  "name": "json5",
+  "version": "2.2.3",
+  "license": "MIT",
+  "author": "Aseem Kishore",
+  "homepage": "http://json5.org/",
+  "packageArchive": "https://registry.npmjs.org/json5/-/json5-2.2.3.tgz",
+  "retainedNotices": [
+    {
+      "file": "LICENSES/json5_2.2.3/LICENSE.md",
+      "sha256": "53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927"
+    }
+  ],
+  "originalPackageOmittedLegalText": false,
+  "missingLegalText": false
+}
