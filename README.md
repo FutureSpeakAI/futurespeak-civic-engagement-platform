@@ -35,9 +35,10 @@ Optional generic demonstration seeding is explicit, not automatic.
 
 ## Important membership-evidence limitation
 
-Local filesystem and S3-compatible storage support **general media**, not
-restricted membership evidence. The implemented evidence adapter uses native
-Replit App Storage. **Ordinary evidence intake is deliberately locked on all
+Local filesystem and S3-compatible storage support general media and a separate
+portable encrypted restricted-evidence adapter. Restricted-evidence HTTP intake
+has been exercised only in isolated synthetic fixtures. Native storage remains
+for compatibility. **Ordinary evidence intake is deliberately locked on all
 installations, including configured native-storage installations.** Only isolated
 synthetic fixtures can exercise that workflow. There is no production intake
 unlock switch in this release. Do not solicit personal evidence.
@@ -57,7 +58,7 @@ See [storage](docs/STORAGE.md) and [administration](docs/ADMIN-GUIDE.md).
 | Environment and safe defaults | [Configuration](docs/CONFIGURATION.md) |
 | Workers, monitoring, backup, upgrade and recovery | [Operations](docs/OPERATIONS.md) |
 | Privacy, retention, deletion and TLS | [Security/privacy](docs/SECURITY-PRIVACY.md), [SECURITY](SECURITY.md) |
-| Local/S3 media and restricted native evidence | [Storage](docs/STORAGE.md) |
+| Local/S3 media and restricted evidence | [Storage](docs/STORAGE.md) |
 | Data transfer and corresponding source | [Portability](docs/PORTABILITY.md) |
 | Reader/member/contributor journeys | [User guide](docs/USER-GUIDE.md) |
 | Staff, owner and launch/reclose controls | [Admin guide](docs/ADMIN-GUIDE.md) |

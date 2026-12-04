@@ -22,15 +22,15 @@
       "files": 16
     },
     "helpers": {
-      "sha256": "bae6bbb28948e0dd37dc000dedba691a511aa36acfcd5d5af336c32b03f1e765",
-      "files": 16
+      "sha256": "f24620ffa2da5b8a5fdc0622c43b3b14ab1efe2b88895c59dae48f4e640704ab",
+      "files": 19
     },
     "assets": {
       "sha256": "6a3d3168781ceb1570de87a963974fec0a1a60e2c4594972bbc29993baf27262",
       "files": 2
     }
   },
-  "treeContentSha256": "7ea8e1999f786286f1bbd216219e21ce8cdb0b7c51e37f2b844e2a947bc286d2",
+  "treeContentSha256": "7d8d4d0b108a06113217b09b26d50930578b93a6baa40453656c2eeb27bad926",
   "files": [
     {
       "path": ".dockerignore",
@@ -48,6 +48,12 @@
       "path": ".github/README.md",
       "bytes": 274,
       "sha256": "3a90ea16dc5205b0044f0ce61f94402428a8eb179b7e151d62d2197eb00baa95",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/distribution-verification.yml",
+      "bytes": 2044,
+      "sha256": "4ef9e76ef4d38ae1c8f8b5b24a850445eddc925d05207abec2b05091e23f11b4",
       "mode": "100644"
     },
     {
@@ -11248,8 +11254,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5193,
-      "sha256": "fcb8033c2e18813517f426f78406655ec2d1da2ee800daf48c6133b54933dc6e",
+      "bytes": 5273,
+      "sha256": "e500b3e84ea82924a5fdce5d9bad3bbeb17b0b2ce60bda17d0d96c5fe6b6e337",
       "mode": "100644"
     },
     {
@@ -12669,6 +12675,12 @@
       "mode": "100644"
     },
     {
+      "path": "docs/DISTRIBUTION-VERIFICATION.md",
+      "bytes": 1164,
+      "sha256": "06faaa4e42608ed7616e83cb96afa4550b86d362d5b6a0e8bf4878614251de1b",
+      "mode": "100644"
+    },
+    {
       "path": "docs/INSTALLATION.md",
       "bytes": 4555,
       "sha256": "eb9f7dcfbca732c4aee54a2188bb210208f0913779ce74184059fadc74fa230e",
@@ -13125,6 +13137,12 @@
       "mode": "100644"
     },
     {
+      "path": "scripts/create-verified-source.mjs",
+      "bytes": 2884,
+      "sha256": "a2932973ae9dafbc61927884f34d174729289bfd1c29bde47be937edb96954f5",
+      "mode": "100644"
+    },
+    {
       "path": "scripts/evidence-keyring.mts",
       "bytes": 1737,
       "sha256": "00326ca8e011ec4ca5515b3885e8e9b7813de15ed7e951dacd9ed8a2a0930e44",
@@ -13194,6 +13212,18 @@
       "path": "scripts/verification-smtp.mjs",
       "bytes": 2339,
       "sha256": "e69eebf59e4e007441498377f20da16f6629bf2ac5a41305094ca072e8671810",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/verify-dependency-inventory.mjs",
+      "bytes": 3901,
+      "sha256": "1a6eb6cd8f1c5837db2c63eb32c854f9c2fa07fcc0ccc5556367388468424daf",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/verify-public-delta.mjs",
+      "bytes": 1032,
+      "sha256": "5e6d6537fb07a3fa5f213b0d950994aff14f54247d70e0d94185aebb006ecff0",
       "mode": "100644"
     },
     {

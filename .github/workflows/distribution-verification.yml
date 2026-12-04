@@ -1,0 +1,44 @@
+name: Distribution verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  source-and-sbom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Verify exact source and archive reproducibility
+        run: |
+          set -euo pipefail
+          out="$(mktemp -d "$RUNNER_TEMP/fcep-dist-XXXXXXXX")"
+          echo "FCEP_DISTRIBUTION=$out" >> "$GITHUB_ENV"
+          node scripts/source-manifest.mjs . --check
+          node scripts/verify-public-delta.mjs .
+          node scripts/create-verified-source.mjs . "$out/futurespeak-source.tar.gz"
+      - name: Compare frozen installed dependencies and legal notices
+        run: |
+          npm install --global pnpm@10.26.1 --ignore-scripts
+          pnpm install --frozen-lockfile
+          node scripts/verify-dependency-inventory.mjs . "$FCEP_DISTRIBUTION/sbom.cdx.json"
+      - name: Query public registry for known advisories
+        if: always()
+        run: |
+          set -euo pipefail
+          test -n "$FCEP_DISTRIBUTION"
+          command -v pnpm >/dev/null
+          set +e
+          pnpm audit --json >"$FCEP_DISTRIBUTION/audit.json"
+          result=$?
+          set -e
+          node --input-type=module -e 'import fs from "node:fs";const a=JSON.parse(fs.readFileSync(process.env.FCEP_DISTRIBUTION+"/audit.json","utf8"));if(!a.metadata?.vulnerabilities||a.error)throw Error("Advisory audit did not return a usable report");console.log(JSON.stringify({vulnerabilities:a.metadata.vulnerabilities,advisories:Object.values(a.advisories||{}).map(v=>({module:v.module_name,severity:v.severity,id:v.github_advisory_id||v.id,url:v.url}))}));if(Object.values(a.metadata.vulnerabilities).some(n=>Number(n)>0))process.exitCode=1;'
+          test "$result" -eq 0
