@@ -21,7 +21,8 @@ RUN pnpm install --frozen-lockfile --package-import-method=hardlink
 RUN node scripts/create-verified-source.mjs /app /opt/futurespeak-source.tar.gz
 RUN pnpm run typecheck:libs && PORT=3000 BASE_PATH=/ pnpm --filter @workspace/futurespeak build && pnpm --filter @workspace/api-server build
 ENV NODE_ENV=production PORT=3000 BASE_PATH=/ PROJECT_ROOT=/app SOURCE_ARCHIVE=/opt/futurespeak-source.tar.gz PRIVATE_CONFIG_DIR=/private
-RUN mkdir -p /media /backups /private && chown -R node:node /media /backups /private
+RUN chmod -R a+rX /app && chmod a+r /opt/futurespeak-source.tar.gz \
+ && mkdir -p /media /backups /private && chown -R node:node /media /backups /private
 USER node
 EXPOSE 3000
 CMD ["node","artifacts/api-server/dist/index.mjs"]

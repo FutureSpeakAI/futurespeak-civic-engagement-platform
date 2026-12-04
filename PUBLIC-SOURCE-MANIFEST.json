@@ -6,7 +6,7 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "49f3bb96aa4b9cb2dc2af92710556a017425a32d0600e180784730448de62029",
+      "sha256": "53c72ad05697b1a836048d8119596ff23a98b6375d694504777590bd9fd2f5f2",
       "files": 219
     },
     "dependencies": {
@@ -18,7 +18,7 @@
       "files": 32
     },
     "configuration": {
-      "sha256": "0212ea88dabfc442eb5ee4cd4bd7155fb35e16ed0d81150ac409acbe877365f9",
+      "sha256": "768ca2f7a47603307d8b4a57dcf7b485907ae213c75432076892523b46dc884f",
       "files": 16
     },
     "helpers": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "6837b96ba7e7b79637c66a54fab942f19e7b8d0a9637de6c0a647af58c825783",
+  "treeContentSha256": "e757a95cd78c6b0bf5066dd733a3d33a5eb9514bcd5ad9de186aeaaeeec13b7f",
   "files": [
     {
       "path": ".dockerignore",
@@ -52,8 +52,8 @@
     },
     {
       "path": ".github/workflows/container-verification.yml",
-      "bytes": 6771,
-      "sha256": "8011ad0958df22d1904494d5efffb167e21cdcf9e9f5fd47011c0ca16c4dde8a",
+      "bytes": 8103,
+      "sha256": "ee6a7646be76779a7ff9c5394737a3af126a719c796fb2c6ac439d4c7982d5cb",
       "mode": "100644"
     },
     {
@@ -64,8 +64,8 @@
     },
     {
       "path": ".github/workflows/independent-runtime.yml",
-      "bytes": 8119,
-      "sha256": "f0f36bce3aeee04138dc3feb2c5713f677c68b8e416e6de5d6a1b5873419756b",
+      "bytes": 8678,
+      "sha256": "0d1ac23b5445b8c4e818f42eff87d938b49dca592d4c8d6f8c1c457b0821c7ea",
       "mode": "100644"
     },
     {
@@ -112,8 +112,8 @@
     },
     {
       "path": "Dockerfile",
-      "bytes": 1838,
-      "sha256": "b55387740d63545846c553c18fab6bc8d36904b4ea4a5d1a0f8d7a39fa111c8c",
+      "bytes": 1907,
+      "sha256": "5d24f583466f5108631a219da0cb7d7ca3036825cff38a111a91447c71228a74",
       "mode": "100644"
     },
     {
@@ -11506,8 +11506,8 @@
     },
     {
       "path": "artifacts/api-server/src/operations-cli.ts",
-      "bytes": 14840,
-      "sha256": "ca777362fb9a75efec5e2b22219acf67465e9164ad15eb9618ef777400eba34f",
+      "bytes": 16452,
+      "sha256": "231f77fecd0f93b5f51d42002ca6b1b4031c8c8cf70d266171964a6e12f98f6b",
       "mode": "100644"
     },
     {
@@ -12712,8 +12712,8 @@
     },
     {
       "path": "docs/OPERATIONS.md",
-      "bytes": 6861,
-      "sha256": "7c3f032a1b0e4ce91d644ddee194913e01010cf89c4d5e93ec5409b1d34ac643",
+      "bytes": 7502,
+      "sha256": "57031d5572398c17227e5d60a3ad091f26fa13e55511d77c8e2a18bd92deb731",
       "mode": "100644"
     },
     {

@@ -28,7 +28,7 @@ jobs:
           project="fcep-ci-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$project")"
           test -z "$(docker volume ls -q --filter "label=com.docker.compose.project=$project")"
-          git archive HEAD | tar -x -C "$fixture"
+          git archive HEAD | tar --same-permissions -x -C "$fixture"
           cd "$fixture"
           export FCEP_IMAGE_TAG="$project"
           password="$(openssl rand -hex 32)"
@@ -44,9 +44,21 @@ jobs:
           dc config --quiet
           dc pull db
           dc build web
+          # Confirm the image's non-root user can actually read runtime files.
+          docker run --rm --network none --entrypoint node "futurespeak-local:$project" --input-type=module -e 'import fs from "node:fs/promises";import assert from "node:assert/strict";assert.notEqual(process.getuid(),0);for(const path of ["/app/artifacts/api-server/src/platform/migrate.ts","/app/artifacts/api-server/dist/index.mjs","/opt/futurespeak-source.tar.gz"])await fs.access(path,4);console.log("Non-root image read permissions verified")'
+          # Unique disposable project; report only synthetic logs with fixture
+          # secret values redacted, then stop rather than remove volumes.
+          finish(){
+            result=$?
+            if test "$result" != 0; then
+              dc ps -a || true
+              dc logs --no-color --tail=45 migrate web worker 2>&1 | python3 -c 'import sys,re; data=sys.stdin.read(); values={k:v for k,v in (line.rstrip("\n").split("=",1) for line in open(".env") if "=" in line)}; keys=["POSTGRES_PASSWORD","BETTER_AUTH_SECRET","OWNER_SETUP_SECRET","DATABASE_URL"]; [None for _ in ()]; data=re.sub(r"postgres(?:ql)?://[^\s]+","[database URI redacted]",data); print(__import__("functools").reduce(lambda s,k:s.replace(values[k],"[redacted]") if values.get(k) else s,keys,data))' || true
+            fi
+            dc stop >/dev/null 2>&1 || true
+            exit "$result"
+          }
+          trap finish EXIT
           dc up --no-build --pull never -d
-          # Unique disposable project; never delete volumes or other stacks.
-          trap 'dc stop >/dev/null 2>&1 || true' EXIT
           test "$(docker network inspect "$project""_default" --format '{{.Internal}}')" = true
           for i in $(seq 1 60); do
             if dc exec -T web node -e 'fetch("http://127.0.0.1:3000/api/healthz").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' >/dev/null 2>&1; then break; fi

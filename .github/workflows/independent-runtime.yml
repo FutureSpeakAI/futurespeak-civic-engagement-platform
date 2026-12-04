@@ -135,6 +135,9 @@ jobs:
           node "$WORKSPACE/artifacts/api-server/tests/integration/independent-runtime.mjs" upgrade
           node "$WORKSPACE/artifacts/api-server/tests/integration/public-browser-a11y.mjs"
           stop_app
+          # Model an old open-state snapshot in the proven disposable database,
+          # with web/worker stopped. The restore must reclose it automatically.
+          psql -X -v ON_ERROR_STOP=1 -c "UPDATE installation SET data=jsonb_set(data,'{launch}','{\"state\":\"open\",\"version\":7,\"notBefore\":\"2020-01-01T00:00:00Z\"}'::jsonb) WHERE id=1"
           node "$WORKSPACE/artifacts/api-server/dist/operations-cli.mjs" backup
           bundle="$(find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d | head -1)"
           test -n "$bundle"; test -f "$bundle/manifest.json"
@@ -143,6 +146,8 @@ jobs:
           export MEDIA_DIR="$FIXTURE/restore-media" PRIVATE_CONFIG_DIR="$FIXTURE/restore-private"
           RESTORE_CONFIRMATION="RESTORE INTO EMPTY DATABASE" node "$WORKSPACE/artifacts/api-server/dist/operations-cli.mjs" restore "$bundle"
           migrate "$WORKSPACE"
+          test "$(psql -XAt -c "SELECT data->'launch'->>'state' FROM installation WHERE id=1")" = closed
+          test "$(psql -XAt -c "SELECT data->'launch'->>'version' FROM installation WHERE id=1")" = 8
           start_app "$WORKSPACE"
           node "$WORKSPACE/artifacts/api-server/tests/integration/independent-runtime.mjs" restore
           test "$(psql -XAt -c "SELECT status FROM jobs WHERE id='fixture-maintenance'")" = completed
