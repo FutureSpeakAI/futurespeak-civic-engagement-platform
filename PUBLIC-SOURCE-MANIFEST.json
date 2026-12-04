@@ -6,8 +6,8 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "48332cdeda1ffc5b9e9477c6b972b50134870dcbf28988b0ddf1087a0cc06f4d",
-      "files": 214
+      "sha256": "f22c69c9d37543968b08577ce4ccaa85b6d7924eaa6781733bb0def6ad49d72f",
+      "files": 215
     },
     "dependencies": {
       "sha256": "4f376ba85c2f4bfb46cd8ca5cd5aed638eff744bf2e13c31ee3c7ecc2daf8c69",
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "d82f338310067246ec924131c3b76e64206cd93e8ce7035617440445134756a6",
+  "treeContentSha256": "2bdb17bd4f448b23a68b1e586f6da3260767a5fae9193e0d1b02c50b5ef6a162",
   "files": [
     {
       "path": ".dockerignore",
@@ -48,6 +48,12 @@
       "path": ".github/README.md",
       "bytes": 274,
       "sha256": "3a90ea16dc5205b0044f0ce61f94402428a8eb179b7e151d62d2197eb00baa95",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/isolated-storage.yml",
+      "bytes": 3443,
+      "sha256": "45c4148092fe645f4c9413ba096afd4c0281e3ca8651a778b88a6b9464c6a9ab",
       "mode": "100644"
     },
     {
@@ -11758,20 +11764,26 @@
     },
     {
       "path": "artifacts/api-server/src/platform/restricted-evidence-core.ts",
-      "bytes": 4929,
-      "sha256": "8231595f084a5d3ee51bd065a9e0f08ad1949bfad718abc21747a184be20a23a",
+      "bytes": 4961,
+      "sha256": "e99130d912390c7e99f21f636386445d2d5e925e02e0b829238e9c8458157c91",
       "mode": "100644"
     },
     {
       "path": "artifacts/api-server/src/platform/restricted-evidence-local.ts",
-      "bytes": 4970,
-      "sha256": "0530c40d9759bddf67437b9216f076aa731cae3673c8511816b7132ede4f3633",
+      "bytes": 5025,
+      "sha256": "be7bef983c42d0083f8e2559239a76475aeb40199fe924b0d23daff3783355ee",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restricted-evidence-recovery.ts",
+      "bytes": 7609,
+      "sha256": "0c55a24874aad416491182edf326009314f19007947e355ccf043e9757e220a1",
       "mode": "100644"
     },
     {
       "path": "artifacts/api-server/src/platform/restricted-evidence-s3.ts",
-      "bytes": 4315,
-      "sha256": "ffa340a3974bc8d0dc483819fc87f1392f2a75c508a783326f532fd165789b0f",
+      "bytes": 4370,
+      "sha256": "dc05f3e37c5aa0b8126f7ee9de7b061689313c3326ffc1fdce47bb0b578a61f5",
       "mode": "100644"
     },
     {
@@ -11835,6 +11847,12 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/tests/integration/restricted-evidence-s3-live.ts",
+      "bytes": 5128,
+      "sha256": "d9e627e83be1283ab97924dafee68f2f4143b75461ab32b01d923c743bd8d16a",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/tests/release-contracts.test.ts",
       "bytes": 3055,
       "sha256": "8754a99005d1929d80a13d2e6b4092b25e3e91f3202ad2455c306f76b892a00c",
@@ -11844,6 +11862,12 @@
       "path": "artifacts/api-server/tests/restricted-evidence-local.test.ts",
       "bytes": 7176,
       "sha256": "cecddac5bfb43f1eb9fca6584e2d3f1506e1d105109a644996d0d2e2cd6ed290",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/restricted-evidence-recovery.test.ts",
+      "bytes": 6433,
+      "sha256": "6707065c4d426255bf9fd6c5d3298e7ffaa7ac8bbf33bf1a9344c5a265fdaae4",
       "mode": "100644"
     },
     {
@@ -12630,6 +12654,12 @@
       "path": "docs/RESTRICTED-EVIDENCE-FOUNDATION.md",
       "bytes": 4445,
       "sha256": "9407b82c3383150e5d0de49f93e4dce39bf679330aaa0254285f8d1e22b559b1",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/RESTRICTED-EVIDENCE-RECOVERY.md",
+      "bytes": 2678,
+      "sha256": "4fefc152eb0f7260a2dc93e5d3ca585e526cd31353d0bc5dd4a8e9b4d57de1ba",
       "mode": "100644"
     },
     {

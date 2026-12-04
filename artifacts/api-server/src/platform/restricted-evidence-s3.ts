@@ -10,6 +10,7 @@ import {EvidenceEnvelopeCodec, MAX_RECORD, deletedRecord, fail, parts, type Evid
  */
 export class S3RestrictedEvidenceStore implements RestrictedEvidenceStore {
   private readonly codec: EvidenceEnvelopeCodec;
+  get namespaceId() { return this.codec.namespaceId; }
   constructor(private readonly client: S3Client, private readonly bucket: string, namespaceId: string, keyring: EvidenceKeyring) {
     if (!/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.test(bucket)) fail();
     this.codec = new EvidenceEnvelopeCodec(namespaceId, keyring);

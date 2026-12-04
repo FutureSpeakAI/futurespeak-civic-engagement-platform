@@ -21,6 +21,7 @@ const code = (e: unknown) => (e as NodeJS.ErrnoException)?.code;
 export class LocalRestrictedEvidenceStore implements RestrictedEvidenceStore {
   private readonly root: string;
   private readonly codec: EvidenceEnvelopeCodec;
+  get namespaceId() { return this.codec.namespaceId; }
   constructor(root: string, namespaceId: string, keyring: EvidenceKeyring) {
     if (process.platform !== "linux" || uid() === undefined || !isAbsolute(root) || resolve(root) !== root || root === "/") fail();
     this.root = root;

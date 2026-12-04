@@ -4,6 +4,7 @@ import {createCipheriv, createDecipheriv, createHash, randomBytes} from "node:cr
 export type EvidenceRef = {tenantId: string; caseId: string; evidenceId: string};
 export type SealedEvidence = {sha256: string; bytes: number; keyId: string};
 export interface RestrictedEvidenceStore {
+  readonly namespaceId: string;
   seal(ref: EvidenceRef, bytes: Buffer): Promise<SealedEvidence>;
   read(ref: EvidenceRef): Promise<Buffer>;
   remove(ref: EvidenceRef): Promise<void>;
