@@ -4,9 +4,9 @@ import { useEffect } from 'react';
 import { FileCheck2, Upload, ShieldAlert, ExternalLink } from 'lucide-react';
 import { Page, PageHead, Skeleton, ErrorState, Notice } from '@/components/shell';
 import { ConfirmDialog } from '@/components/parts';
-import { useAct, useMe, errMsg, fmtDate } from '@/lib/fs';
+import { useAct, useMe, useReadonly, errMsg, fmtDate } from '@/lib/fs';
 import { useToast } from '@/hooks/use-toast';
-import { useEligibilityPolicy, useMine, useRefreshEligibility, ACT, FILE_TYPES, MAX_BYTES, LIVE, evidenceUrl, STATUS_LABEL, statusChip, type Mine, type Source, type Policy, type Retention } from '@/lib/eligibility';
+import { useEligibilityPolicy, useMine, useRefreshEligibility, ACT, FILE_TYPES, MAX_BYTES, LIVE, evidenceUrl, STATUS_LABEL, statusChip, APPEAL_REASONS, type Mine, type Source, type Policy, type Retention } from '@/lib/eligibility';
 
 export function RetentionNotice({ retention }: { retention: Retention }) {
   return (
@@ -79,10 +79,37 @@ function Body({ d }: { d: Mine }) {
       <PathNotice policy={d.policy} />
       {!d.emailVerified && <Notice tone="warn">Verify your email before providing evidence. <Link href="/account/security" className="underline">Go to security</Link>.</Notice>}
       {a && <StatusPanel d={d} />}
+      {a && (a.status === 'denied' || !!d.appeals?.length) && <ApplicantAppeal d={d} />}
       {d.retention.intakeAvailable && a && live && a.status === 'draft' && <Evidence d={d} />}
-      {d.retention.intakeAvailable && (!a || !live) && d.emailVerified && <StartForm policy={d.policy} again={!!a} />}
+      {d.retention.intakeAvailable && (!a || !live) && !d.appeals?.some(a=>a.state==='pending') && d.emailVerified && <StartForm policy={d.policy} again={!!a} />}
     </div>
   );
+}
+
+
+function ApplicantAppeal({d}:{d:Mine}) {
+  const {run,pending}=useAct(),readonly=useReadonly(),refresh=useRefreshEligibility();
+  const [reason,setReason]=useState<keyof typeof APPEAL_REASONS>('procedure');
+  const [message,setMessage]=useState(''),[error,setError]=useState(false);
+  async function submit(e:FormEvent){
+    e.preventDefault();
+    if(!d.application||readonly||!d.retention.intakeAvailable)return;
+    try{const r=await run(ACT('appeal'),d.application.id,{reason});if(!r.ok)throw Error(r.message);setError(false);setMessage(r.message);}
+    catch(e){setError(true);setMessage(errMsg(e));}
+    finally{refresh();}
+  }
+  return <section className="panel p-5 space-y-3" aria-labelledby="applicant-appeal-heading">
+    <h2 id="applicant-appeal-heading" className="font-display text-2xl">Appeal a decision</h2>
+    {!!d.appeals?.length?d.appeals.map(a=><div key={a.id}><p>{APPEAL_REASONS[a.reason]??'Review concern'} · <strong className="capitalize" data-testid="appeal-status">{a.state}</strong></p>
+      <p className="hint">An appeal is not membership approval. Deleted evidence is not restored.</p></div>):
+      d.retention.intakeAvailable&&d.emailVerified&&d.application?.status==='denied'?<form className="space-y-3" onSubmit={submit}>
+        <p className="hint">Request an independent review using a structured reason. Do not submit real personal information in this test environment.</p>
+        <label className="label" htmlFor="appeal-reason">Reason for appeal</label>
+        <select className="input" id="appeal-reason" value={reason} onChange={e=>setReason(e.target.value as keyof typeof APPEAL_REASONS)}>{Object.entries(APPEAL_REASONS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
+        <button className="btn btn-ink" type="submit" disabled={pending||readonly} data-testid="appeal-submit">Request independent review</button>
+      </form>:<Notice tone="warn">New appeal requests are unavailable in ordinary operation.</Notice>}
+    <div aria-live="polite">{message&&<Notice tone={error?'bad':'ok'}>{message}</Notice>}</div>
+  </section>;
 }
 
 function StatusPanel({ d }: { d: Mine }) {

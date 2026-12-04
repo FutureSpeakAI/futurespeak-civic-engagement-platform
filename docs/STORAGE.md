@@ -5,7 +5,7 @@
 | Core relational state | Independent PostgreSQL | Persist and back up it; source code contains no live database |
 | General media/files | Persistent local filesystem or S3-compatible adapter | Enforce application authorization; bucket access is not content permission |
 | Private installation configuration | Protected runtime directory; optional native provisioning integration | Never include another installation's configuration/artwork |
-| Restricted eligibility evidence | Native Replit App Storage adapter | No independent local/S3 evidence adapter; ordinary intake locked |
+| Restricted eligibility evidence | Native compatibility and independently tested encrypted local/S3 adapters | Portable HTTP intake is synthetic-only; ordinary intake locked; optional deletion-only maintenance |
 | Recovery bundles | Protected persistent backup destination | Sensitive private operational data, never public release assets |
 
 ## General media
@@ -23,9 +23,14 @@ published. A URL capable of downloading private material is sensitive.
 
 ## Restricted evidence
 
-This release does **not** implement a production filesystem or S3 eligibility
-backend. General-media encryption/access rules are not a substitute for that
-missing adapter. No hidden fallback stores evidence publicly or in general media.
+Portable local and S3 adapters now implement authenticated per-object
+envelope encryption, immutable sealing and tombstones. Their HTTP intake
+integration is verified only in disposable synthetic fixtures. Ordinary
+intake remains disabled. Independent operators can provision a separate
+maintenance-only deletion capability without enabling reads or uploads.
+General media is never a fallback. See [key management](RESTRICTED-EVIDENCE-KEYS.md),
+[durable ledger](RESTRICTED-EVIDENCE-LEDGER.md) and
+[fixture integration](PORTABLE-MEMBERSHIP-FIXTURE.md).
 
 The native backend's isolated tests can create sealed, integrity-checked objects,
 expire/delete them and restore ready unexpired sources into a different private

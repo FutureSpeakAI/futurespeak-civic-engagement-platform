@@ -125,3 +125,14 @@ database/media/runtime snapshot **together with** matching old binaries.
 | Restore refuses | Empty isolated target, complete manifest/bytes, correct keys and separate namespace |
 
 Record exact release identities and observations without publishing private values.
+
+## Restricted recovery hold
+
+Ordinary backup refuses a nonempty portable evidence ledger, even if its
+entries are only deletion markers. Ordinary restore rejects portable evidence
+history or an unexpired native evidence bundle without a separately protected
+current deletion checkpoint. Do not treat a valid old checksum as permission
+to restore removed information. Preserve existing protected backups; arrange
+reviewed restricted-object recovery rather than removing this guard. The
+restored community is always closed, regardless of the snapshot's launch state.
+Only the operator may authorize a subsequent opening after all gates pass.

@@ -5722,9 +5722,7 @@
       "packageArchive": "https://registry.npmjs.org/lucide-react/-/lucide-react-0.545.0.tgz",
       "originalPackageOmittedLegalText": false,
       "notices": [
-        "LICENSES/lucide-react_0.545.0/LICENSE",
-        "LICENSES/lucide-react_0.545.0/dist/esm/icons/copyright.js",
-        "LICENSES/lucide-react_0.545.0/dist/esm/icons/copyright.js.map"
+        "LICENSES/lucide-react_0.545.0/LICENSE"
       ],
       "missingLegalText": false
     },

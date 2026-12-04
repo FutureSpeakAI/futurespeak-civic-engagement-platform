@@ -1,0 +1,156 @@
+name: Independent runtime and upgrade
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  native-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Build candidate and exact public v0.1.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@10.26.1 --ignore-scripts
+          fixture="$(mktemp -d "$RUNNER_TEMP/fs-runtime-XXXXXXXX")"
+          chmod 700 "$fixture"
+          mkdir "$fixture/baseline"
+          test "$(git rev-parse 'v0.1.0^{commit}')" = e406e93fac25957d3a639e629265f1fe1508cc8b
+          git archive e406e93fac25957d3a639e629265f1fe1508cc8b | tar -x -C "$fixture/baseline"
+          node scripts/source-manifest.mjs . --check
+          pnpm install --frozen-lockfile
+          pnpm run build
+          (
+            cd "$fixture/baseline"
+            node scripts/source-manifest.mjs . --check
+            pnpm install --frozen-lockfile
+            pnpm run build
+          )
+          pnpm --filter @workspace/api-server exec playwright install --with-deps chromium
+          echo "FS_RUNTIME_FIXTURE=$fixture" >> "$GITHUB_ENV"
+      - name: Isolated PostgreSQL runtime, upgrade and restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(stat -c %u "$FS_RUNTIME_FIXTURE")" = "$(id -u)"
+          test "$(stat -c %a "$FS_RUNTIME_FIXTURE")" = 700
+          pg_bin="$(pg_config --bindir)"
+          test -x "$pg_bin/initdb"
+          cat > "$FS_RUNTIME_FIXTURE/run.sh" <<'SH'
+          set -euo pipefail
+          umask 077
+          test "$(id -u)" != 0
+          test "$(ip -o link show | wc -l)" = 1
+          test -z "$(ip -4 route show)"
+          test "$(stat -c %u "$FIXTURE")" = "$(id -u)"
+          test "$(stat -c %a "$FIXTURE")" = 700
+          test ! -e "$FIXTURE/pg"
+          mkdir "$FIXTURE/home" "$FIXTURE/socket" "$FIXTURE/media" "$FIXTURE/private" "$FIXTURE/backups" "$FIXTURE/restore-media" "$FIXTURE/restore-private"
+          export HOME="$FIXTURE/home" PATH="$PG_BIN:$PATH"
+          postgres --version
+          test "$(postgres --version | grep -oE '[0-9]+' | head -1)" -ge 16
+          initdb -D "$FIXTURE/pg" -A trust --no-locale -U fixture >"$FIXTURE/init.log"
+          pg_ctl -D "$FIXTURE/pg" -l "$FIXTURE/pg.log" -o "-h '' -k $FIXTURE/socket -p 55432 -c unix_socket_permissions=0700" -w start
+          web= worker=
+          stop_app() {
+            for child in "$web" "$worker"; do
+              if test -n "$child" && test "$(stat -c %u "/proc/$child" 2>/dev/null || true)" = "$(id -u)"; then
+                kill -TERM "$child" 2>/dev/null || true
+                wait "$child" || true
+              fi
+            done
+            web= worker=
+          }
+          trap 'stop_app; pg_ctl -D "$FIXTURE/pg" -m fast -w stop >/dev/null || true' EXIT
+          export PGHOST="$FIXTURE/socket" PGPORT=55432 PGUSER=fixture
+          test "$(stat -c %u "$PGHOST/.s.PGSQL.55432")" = "$(id -u)"
+          test "$(stat -c %a "$PGHOST")" = 700
+          createdb future_fixture
+          createdb future_restore
+          export NODE_ENV=production APP_URL=http://127.0.0.1:3000 PORT=3000 BASE_PATH=/ WORKER_IN_WEB=false
+          export ALLOW_EXTERNAL_DELIVERY=false ALLOW_PAYMENTS=false REQUIRE_EMAIL_VERIFICATION=false
+          export BETTER_AUTH_SECRET="$(openssl rand -hex 32)" OWNER_SETUP_SECRET="$(openssl rand -hex 32)"
+          export MEDIA_DIR="$FIXTURE/media" PRIVATE_CONFIG_DIR="$FIXTURE/private" BACKUP_DIR="$FIXTURE/backups"
+          target_db() {
+            export PGDATABASE="$1"
+            export DATABASE_URL="postgresql://fixture@localhost:55432/$1?host=$PGHOST"
+            test "$(psql -XAt -c 'SELECT inet_server_addr() IS NULL')" = t
+            test "$(psql -XAt -c 'SELECT current_database()')" = "$1"
+          }
+          migrate() {
+            export PROJECT_ROOT="$1"
+            (cd "$1/artifacts/api-server"; node --import tsx src/platform/migrate.ts)
+          }
+          start_app() {
+            export PROJECT_ROOT="$1"
+            (cd "$1"; exec node artifacts/api-server/dist/index.mjs) >"$FIXTURE/web.log" 2>&1 &
+            web=$!
+            (cd "$1/artifacts/api-server"; exec node --import tsx src/platform/worker.ts) >"$FIXTURE/worker.log" 2>&1 &
+            worker=$!
+            for i in $(seq 1 40); do
+              kill -0 "$web"; kill -0 "$worker"
+              if curl -fsS --max-time 2 http://127.0.0.1:3000/api/healthz >/dev/null 2>&1; then break; fi
+              sleep 1
+            done
+            kill -0 "$web"; kill -0 "$worker"
+            export FS_WEB_PID="$web"
+          }
+          target_db future_fixture
+          migrate "$FIXTURE/baseline"
+          migrate "$FIXTURE/baseline"
+          printf '%s' '{"rules":{"years":[],"participationRequired":false,"residencyRequired":false,"municipality":"Example region","party":"Example association"},"reason":"Synthetic optional policy for fixture"}' >"$FIXTURE/policy.json"
+          (cd "$FIXTURE/baseline/scripts"; node --import tsx configure-eligibility-policy.mts "$FIXTURE/policy.json")
+          start_app "$FIXTURE/baseline"
+          node "$FIXTURE/baseline/scripts/check-selfhost.mjs" http://127.0.0.1:3000/ "$web"
+          node "$WORKSPACE/artifacts/api-server/tests/integration/independent-runtime.mjs" baseline
+          # Explicit synthetic harmless job, on the validated disposable socket only.
+          psql -X -v ON_ERROR_STOP=1 -c "INSERT INTO jobs(id,type,record_id,payload) VALUES('fixture-maintenance','media-delete','fixture-maintenance','{\"storageKey\":\"uploads/00000000-0000-0000-0000-000000000001\"}')"
+          for i in $(seq 1 20); do
+            if test "$(psql -XAt -c "SELECT status FROM jobs WHERE id='fixture-maintenance'")" = completed; then break; fi
+            sleep 1
+          done
+          test "$(psql -XAt -c "SELECT status FROM jobs WHERE id='fixture-maintenance'")" = completed
+          echo "Independent supervised worker processed isolated maintenance job."
+          stop_app
+          mkdir "$FIXTURE/baseline-backups"
+          BACKUP_DIR="$FIXTURE/baseline-backups" node "$FIXTURE/baseline/artifacts/api-server/dist/operations-cli.mjs" backup
+          echo "Pre-upgrade v0.1.0 backup completed."
+          migrate "$WORKSPACE"
+          migrate "$WORKSPACE"
+          start_app "$WORKSPACE"
+          node "$WORKSPACE/artifacts/api-server/tests/integration/independent-runtime.mjs" upgrade
+          node "$WORKSPACE/artifacts/api-server/tests/integration/public-browser-a11y.mjs"
+          stop_app
+          # Model an old open-state snapshot in the proven disposable database,
+          # with web/worker stopped. The restore must reclose it automatically.
+          psql -X -v ON_ERROR_STOP=1 -c "UPDATE installation SET data=jsonb_set(data,'{launch}','{\"state\":\"open\",\"version\":7,\"notBefore\":\"2020-01-01T00:00:00Z\"}'::jsonb) WHERE id=1"
+          node "$WORKSPACE/artifacts/api-server/dist/operations-cli.mjs" backup
+          bundle="$(find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d | head -1)"
+          test -n "$bundle"; test -f "$bundle/manifest.json"
+          target_db future_restore
+          test "$(psql -XAt -c "SELECT count(*) FROM pg_tables WHERE schemaname='public'")" = 0
+          export MEDIA_DIR="$FIXTURE/restore-media" PRIVATE_CONFIG_DIR="$FIXTURE/restore-private"
+          RESTORE_CONFIRMATION="RESTORE INTO EMPTY DATABASE" node "$WORKSPACE/artifacts/api-server/dist/operations-cli.mjs" restore "$bundle"
+          migrate "$WORKSPACE"
+          test "$(psql -XAt -c "SELECT data->'launch'->>'state' FROM installation WHERE id=1")" = closed
+          test "$(psql -XAt -c "SELECT data->'launch'->>'version' FROM installation WHERE id=1")" = 8
+          start_app "$WORKSPACE"
+          node "$WORKSPACE/artifacts/api-server/tests/integration/independent-runtime.mjs" restore
+          test "$(psql -XAt -c "SELECT status FROM jobs WHERE id='fixture-maintenance'")" = completed
+          echo "Independent v0.1.0 upgrade and populated restore fixture passed."
+          SH
+          sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env -i PATH="$2" FIXTURE="$3" WORKSPACE="$4" PG_BIN="$5" PLAYWRIGHT_BROWSERS_PATH="$6" GITHUB_ACTIONS=true bash "$3/run.sh"' _ "$(id -un)" "$PATH" "$FS_RUNTIME_FIXTURE" "$GITHUB_WORKSPACE" "$pg_bin" "$HOME/.cache/ms-playwright"

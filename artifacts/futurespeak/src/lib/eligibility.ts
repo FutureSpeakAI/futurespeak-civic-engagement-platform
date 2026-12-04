@@ -14,10 +14,13 @@ export type Application = {
   reviewedAt: string | null; expiresAt: string | null; revision: number;
 };
 export type Source = { id: string; category: 'participation' | 'residency'; contentType: string; state: string; expiresAt: string };
-export type Mine = { policy: Policy; retention: Retention; reasons: Record<string, string>; emailVerified: boolean; application: Application | null; sources: Source[] };
+export type Appeal = { id: string; reason: 'record-error' | 'procedure' | 'other'; state: 'pending' | 'upheld' | 'reopened'; requested_at: string; resolved_at?: string | null; canResolve?: boolean };
+export type Mine = { policy: Policy; retention: Retention; reasons: Record<string, string>; emailVerified: boolean; application: Application | null; sources: Source[]; appeals?: Appeal[] };
 export type QueueItem = Application & { applicantId: string };
 export type Queue = { policy: Policy; retention: Retention; reasons: Record<string, string>; items: QueueItem[] };
-export type Inspect = { application: Application; sources: Source[]; policy: Policy; reasons: Record<string, string> };
+export type Inspect = { application: Application; sources: Source[]; policy: Policy; reasons: Record<string, string>; appeals?: Appeal[] };
+export type AssignmentQueue = { items: { id: string; status: string; reviewers: string[] }[]; reviewers: { id: string; name: string }[] };
+export const APPEAL_REASONS = { 'record-error': 'A record or decision contains an error', procedure: 'The review procedure was not followed', other: 'Another review concern' } as const;
 
 export const ELIG_KEY = ['eligibility'] as const;
 export const ACT = (op: string) => `prelaunch-eligibility-${op}`;
@@ -62,11 +65,19 @@ export function useReviewer() {
 }
 export function useQueue(allowed: boolean) {
   const qc = useQueryClient();
-  useEffect(() => { if (!allowed) qc.removeQueries({ queryKey: [...ELIG_KEY, 'queue'] }); qc.removeQueries({ queryKey: [...ELIG_KEY, 'inspect'] }); }, [allowed, qc]);
-  return useCall<Queue>('queue', [...ELIG_KEY, 'queue'], allowed, undefined, true);
+  const { data: me } = useMe();
+  useEffect(() => { if (!allowed) qc.removeQueries({ queryKey: [...ELIG_KEY, 'queue'] }); qc.removeQueries({ queryKey: [...ELIG_KEY, 'inspect'] }); }, [allowed, qc, me?.id]);
+  return useCall<Queue>('queue', [...ELIG_KEY, 'queue', me?.id ?? ''], allowed && !!me?.id, undefined, true);
 }
 export function useInspect(id: string, allowed: boolean) {
-  return useCall<Inspect>('inspect', [...ELIG_KEY, 'inspect', id], allowed && !!id, id, true);
+  const { data: me } = useMe();
+  return useCall<Inspect>('inspect', [...ELIG_KEY, 'inspect', id, me?.id ?? ''], allowed && !!id && !!me?.id, id, true);
+}
+export function useAssignments(allowed: boolean) {
+  const { data: me } = useMe();
+  const qc = useQueryClient();
+  useEffect(() => { if (!allowed) qc.removeQueries({ queryKey: [...ELIG_KEY, 'assignments'] }); }, [allowed, qc, me?.id]);
+  return useCall<AssignmentQueue>('assignments', [...ELIG_KEY, 'assignments', me?.id ?? ''], allowed && !!me?.id, undefined, true);
 }
 export function useRefreshEligibility() {
   const qc = useQueryClient();

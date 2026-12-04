@@ -1,0 +1,44 @@
+# Portable membership fixture integration (development only)
+
+The existing applicant workflow can now use local or S3 restricted
+evidence through authenticated same-origin PUT uploads in the original
+disposable Unix-socket test guard. No signed upload/download link or
+general-media fallback exists on this path. Bytes are size/type checked,
+decoded, re-encoded without image metadata, encrypted and sealed;
+database metadata records the cleaned digest and byte count. Exact
+duplicate upload reconciliation is conditional; changed content or a
+deleted state cannot overwrite sealed evidence. No ordinary runtime
+intake-enable switch exists.
+
+The additive migration installs reviewer assignments, recorded review
+decisions and minimal structured appeals. Reviewer queue, inspection,
+source reads and decisions require an assigned case and current-session
+MFA/owner-or-administrator privilege. Owners can view minimal assignment
+metadata and assign or revoke an active MFA-enrolled reviewer. Existing
+unassigned cases are default-denied to staff; do not infer assignments
+for an existing installation. The applicant can read their own current
+source after verified identity. Self-review is refused. Decisions are
+append-only through these application actions, not immutable against a
+database administrator; cryptographic audit anchoring is not yet present.
+Appeal resolution requires an assigned reviewer different from the
+original decision maker. Reopening requires new review, never restores
+deleted evidence or grants automatic admission.
+
+The fixture backend and assignment/appeal writes remain guarded by
+isolatedEligibilityFixture. Runtime keys are provisioned separately in
+the disposable fixture, not committed. The existing native adapter
+remains for legacy keys. The ordinary operator backup explicitly refuses
+live portable references until its DB checkpoint and authenticated
+encrypted recovery workflow are integrated; do not publish a partial
+backup as verified. Physical backup purge, durable latest-ledger storage,
+generic policy/UI redesign and production key-management approvals remain
+separate gates. No private installation migration or real intake is
+authorized by this work.
+
+The synthetic review UI now exposes case assignment/revocation and structured
+appeals. Assignment metadata is owner-only and excludes evidence contents;
+review queues and inspect queries are session-identity scoped. The local
+browser fixture serves the exact built static assets with actual same-origin
+API calls and the synthetic identities' real authentication cookies. No API
+responses are mocked. This is still not a production intake or real-data review
+interface; ordinary writes remain guarded and no policy thresholds changed.

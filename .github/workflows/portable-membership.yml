@@ -1,0 +1,144 @@
+name: Portable membership lifecycle
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-membership:
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [local, s3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Build candidate and prepare fixture
+        env:
+          BACKEND: ${{ matrix.backend }}
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@10.26.1 --ignore-scripts
+          node scripts/source-manifest.mjs . --check
+          pnpm install --frozen-lockfile
+          pnpm run build
+          if test "$BACKEND" = local; then pnpm --filter @workspace/api-server exec playwright install --with-deps chromium; fi
+          fixture="$(mktemp -d /tmp/fs-elig-XXXXXXXX)"
+          chmod 700 "$fixture"
+          if test "$BACKEND" = s3; then
+            curl --fail --silent --show-error --location --proto '=https' --max-time 120 https://github.com/seaweedfs/seaweedfs/releases/download/4.56/linux_amd64.tar.gz -o "$fixture/weed.tar.gz"
+            echo "a8e88eddf8d3d11bcc1ed9da13f005a62f30d2c960d0f33e1ad1c34642223a77  $fixture/weed.tar.gz" | sha256sum --check
+            tar -xzf "$fixture/weed.tar.gz" -C "$fixture" weed
+            "$fixture/weed" version
+          fi
+          echo "FS_RUNTIME_FIXTURE=$fixture" >> "$GITHUB_ENV"
+      - name: Isolated HTTP membership lifecycle
+        env:
+          BACKEND: ${{ matrix.backend }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(stat -c %u "$FS_RUNTIME_FIXTURE")" = "$(id -u)"
+          test "$(stat -c %a "$FS_RUNTIME_FIXTURE")" = 700
+          pg_bin="$(pg_config --bindir)"
+          test -x "$pg_bin/initdb"
+          cat > "$FS_RUNTIME_FIXTURE/run.sh" <<'SH'
+          set -euo pipefail
+          umask 077
+          test "$(id -u)" != 0
+          test "$(ip -o link show | wc -l)" = 1
+          test -z "$(ip -4 route show)"
+          test "$(stat -c %u "$FIXTURE")" = "$(id -u)"
+          test "$(stat -c %a "$FIXTURE")" = 700
+          test ! -e "$FIXTURE/pg"
+          mkdir "$FIXTURE/home" "$FIXTURE/socket" "$FIXTURE/media" "$FIXTURE/private" "$FIXTURE/backups" "$FIXTURE/restore-media" "$FIXTURE/restore-private"
+          export HOME="$FIXTURE/home" PATH="$PG_BIN:$PATH"
+          postgres --version
+          test "$(postgres --version | grep -oE '[0-9]+' | head -1)" -ge 16
+          initdb -D "$FIXTURE/pg" -A trust --no-locale -U fixture >"$FIXTURE/init.log"
+          pg_ctl -D "$FIXTURE/pg" -l "$FIXTURE/pg.log" -o "-h '' -k $FIXTURE/socket -p 55432 -c unix_socket_permissions=0700" -w start
+          web= worker= service=
+          stop_app() {
+            for child in "$web" "$worker" "$service"; do
+              if test -n "$child" && test "$(stat -c %u "/proc/$child" 2>/dev/null || true)" = "$(id -u)"; then
+                kill -TERM "$child" 2>/dev/null || true
+                wait "$child" || true
+              fi
+            done
+            web= worker=
+          }
+          trap 'stop_app; pg_ctl -D "$FIXTURE/pg" -m fast -w stop >/dev/null || true' EXIT
+          export PGHOST="$FIXTURE/socket" PGPORT=55432 PGUSER=fixture
+          test "$(stat -c %u "$PGHOST/.s.PGSQL.55432")" = "$(id -u)"
+          test "$(stat -c %a "$PGHOST")" = 700
+          createdb eligibility
+          createdb portable_restore
+          export NODE_ENV=test ELIGIBILITY_SYNTHETIC_FIXTURE=disposable-unix APP_URL=http://127.0.0.1:3000 PORT=3000 BASE_PATH=/ WORKER_IN_WEB=false
+          export ALLOW_EXTERNAL_DELIVERY=false ALLOW_PAYMENTS=false REQUIRE_EMAIL_VERIFICATION=false
+          export BETTER_AUTH_SECRET="$(openssl rand -hex 32)" OWNER_SETUP_SECRET="$(openssl rand -hex 32)"
+          export MEDIA_DIR="$FIXTURE/media" PRIVATE_CONFIG_DIR="$FIXTURE/private" BACKUP_DIR="$FIXTURE/backups"
+          target_db() {
+            export PGDATABASE="$1"
+            export DATABASE_URL="postgresql://fixture@localhost:55432/$1?host=$PGHOST"
+            test "$(psql -XAt -c 'SELECT inet_server_addr() IS NULL')" = t
+            test "$(psql -XAt -c 'SELECT current_database()')" = "$1"
+          }
+          migrate() {
+            export PROJECT_ROOT="$1"
+            (cd "$1/artifacts/api-server"; node --import tsx src/platform/migrate.ts)
+          }
+          start_app() {
+            export PROJECT_ROOT="$1"
+            (cd "$1"; exec node artifacts/api-server/dist/index.mjs) >"$FIXTURE/web.log" 2>&1 &
+            web=$!
+            (cd "$1/artifacts/api-server"; exec node --import tsx src/platform/worker.ts) >"$FIXTURE/worker.log" 2>&1 &
+            worker=$!
+            for i in $(seq 1 40); do
+              kill -0 "$web"; kill -0 "$worker"
+              if curl -fsS --max-time 2 http://127.0.0.1:3000/api/healthz >/dev/null 2>&1; then break; fi
+              sleep 1
+            done
+            kill -0 "$web"; kill -0 "$worker"
+            export FS_WEB_PID="$web"
+          }
+          target_db eligibility
+          export EXPECTED_DATABASE_FINGERPRINT="$(psql -XAt -c "SELECT md5(current_database()||':'||coalesce(current_setting('neon.branch_id',true),''))")"
+          mkdir "$FIXTURE/restricted-evidence" "$FIXTURE/data" "$FIXTURE/sockets"
+          export RESTRICTED_EVIDENCE_BACKEND="$BACKEND" RESTRICTED_EVIDENCE_NAMESPACE="$(node -e 'console.log(require("crypto").randomUUID())')"
+          node -e 'require("fs").writeFileSync(process.env.FIXTURE+"/evidence-keys.json",JSON.stringify({activeKeyId:"fixture",keys:{fixture:require("crypto").randomBytes(32).toString("hex")}}),{mode:0o600})'
+          if test "$BACKEND" = s3; then
+            export RESTRICTED_EVIDENCE_S3_ACCESS="fixture-$(openssl rand -hex 12)" RESTRICTED_EVIDENCE_S3_SECRET="$(openssl rand -hex 32)"
+            export RESTRICTED_EVIDENCE_S3_BUCKET="fixture-$(node -e 'console.log(require("crypto").randomUUID())')" AWS_EC2_METADATA_DISABLED=true
+            node -e 'require("fs").writeFileSync(process.env.FIXTURE+"/s3.json",JSON.stringify({identities:[{name:"synthetic-ci",credentials:[{accessKey:process.env.RESTRICTED_EVIDENCE_S3_ACCESS,secretKey:process.env.RESTRICTED_EVIDENCE_S3_SECRET}],actions:["Admin","Read","List","Tagging","Write"]}]}),{mode:0o600})'
+            cd "$FIXTURE"
+            "$FIXTURE/weed" server -ip=127.0.0.1 -ip.bind=127.0.0.1 -dir="$FIXTURE/data" -grpc.localSocketDir="$FIXTURE/sockets" -master.telemetry=false -s3 -s3.config="$FIXTURE/s3.json" -s3.autoCreateBucket=false >"$FIXTURE/weed.log" 2>&1 &
+            service=$!
+            for i in $(seq 1 60); do
+              kill -0 "$service"
+              if curl --silent --max-time 2 http://127.0.0.1:8333/ >/dev/null; then break; fi
+              sleep 1
+            done
+            kill -0 "$service"
+            cd "$WORKSPACE/artifacts/api-server"
+            node --input-type=module -e 'import {S3Client,CreateBucketCommand} from "@aws-sdk/client-s3"; const c=new S3Client({endpoint:"http://127.0.0.1:8333",region:"us-east-1",forcePathStyle:true,credentials:{accessKeyId:process.env.RESTRICTED_EVIDENCE_S3_ACCESS,secretAccessKey:process.env.RESTRICTED_EVIDENCE_S3_SECRET}}); await c.send(new CreateBucketCommand({Bucket:process.env.RESTRICTED_EVIDENCE_S3_BUCKET}));c.destroy()'
+          fi
+          migrate "$WORKSPACE"
+          printf '%s' '{"rules":{"years":[],"participationRequired":false,"residencyRequired":true,"municipality":"Example region","party":"Example association"},"reason":"Synthetic residency fixture policy"}' >"$FIXTURE/policy.json"
+          (cd "$WORKSPACE/scripts"; node --import tsx configure-eligibility-policy.mts "$FIXTURE/policy.json")
+          start_app "$WORKSPACE"
+          cd "$WORKSPACE/artifacts/api-server"
+          node --import tsx tests/integration/portable-membership.mjs
+          SH
+          sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env -i PATH="$2" FIXTURE="$3" WORKSPACE="$4" PG_BIN="$5" BACKEND="$6" PLAYWRIGHT_BROWSERS_PATH="$7" GITHUB_ACTIONS=true bash "$3/run.sh"' _ "$(id -un)" "$PATH" "$FS_RUNTIME_FIXTURE" "$GITHUB_WORKSPACE" "$pg_bin" "$BACKEND" "$HOME/.cache/ms-playwright"

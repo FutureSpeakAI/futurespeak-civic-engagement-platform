@@ -8,6 +8,7 @@ import {pool,query,assert,uid} from "./platform/database";
 import {privateDirectory} from "./platform/config";
 import {backupMediaBytes,restoreMediaBytes} from "./platform/media";
 import {eligibilityStore} from "./platform/eligibility-storage";
+import {verifyDatabaseTarget} from "./platform/runtime-readiness";
 import {logger} from "./lib/logger";
 import {symmetricEncrypt} from "better-auth/crypto";
 
@@ -29,6 +30,14 @@ async function backup(){
   const manifest:any={format:"futurespeak-private-backup-1",id,createdAt:new Date().toISOString(),media:[],eligibilitySources:[],runtimeFiles:[],tables:{},containsPrivateData:true,containsAuthenticationData:true,environmentSecretsIncluded:false};
   try{
     await client.query("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY");
+    // Never certify a DB-only snapshot as an evidence-safe backup. The
+    // portable ledger must be captured and restored with a current, separately
+    // protected checkpoint, even when every current object is tombstoned.
+    const [ledgerTable]=await query("SELECT to_regclass('public.restricted_evidence_ledger') IS NOT NULL AS present",[],client);
+    if(ledgerTable.present){
+      const [ledger]=await query("SELECT EXISTS(SELECT 1 FROM restricted_evidence_ledger) AS used",[],client);
+      assert(!ledger.used,503,"Portable evidence recovery requires the bound database/object checkpoint workflow; ordinary backup is unavailable.");
+    }
     const snapshot=(await client.query("SELECT pg_export_snapshot() AS id")).rows[0].id;
     await run(process.env.PG_DUMP_BIN||"pg_dump",["--format=custom","--no-owner","--no-privileges",`--snapshot=${snapshot}`,`--file=${join(directory,"database.dump")}`]);
     const media=await query("SELECT id,storage_key,content_type FROM media WHERE status='ready' ORDER BY id",[],client);
@@ -46,6 +55,7 @@ async function backup(){
       await mkdir(join(directory,"eligibility"),{mode:0o700});
     }
     for(const row of sources){
+      assert(!String(row.object_key).startsWith("portable/"),503,"Portable restricted evidence requires the authenticated current-ledger recovery procedure; ordinary operator backup cannot certify it yet.");
       assert(/^[a-f0-9-]{36}$/.test(row.id)&&/^eligibility\/[a-f0-9-]{36}\/sealed$/.test(row.object_key),400,"Invalid private evidence identifier.");
       const data=await eligibilityStore.read(row.object_key),file=`${row.id}.bin`;
       await writeFile(join(directory,"eligibility",file),data,{mode:0o600,flag:"wx"});
@@ -72,6 +82,8 @@ async function restore(){
   phase="read-backup-manifest";
   const directory=resolve(input!),manifest=JSON.parse(await readFile(join(directory,"manifest.json"),"utf8"));
   assert(manifest.format==="futurespeak-private-backup-1",400,"Unsupported backup format.");
+  assert(!Number(manifest.tables?.restricted_evidence_ledger||0)&&!(manifest.eligibilitySources||[]).some((s:any)=>String(s.object_key).startsWith("portable/")),409,"Ordinary restoration cannot certify portable evidence history. Use reviewed bound recovery.");
+  assert(!((manifest.eligibilitySources||[]).some((s:any)=>new Date(s.expires_at).getTime()>Date.now())),409,"Live restricted evidence requires a current independently retained deletion checkpoint; this legacy bundle cannot establish it.");
   const tables=await query("SELECT tablename FROM pg_tables WHERE schemaname='public'");
   assert(tables.length===0,409,"Restore refuses to overwrite a populated database. Use a separate empty database and empty media storage.");
   const dump=await readFile(join(directory,"database.dump"));assert(digest(dump)===manifest.database.sha256,400,"Database checksum mismatch.");
@@ -103,7 +115,13 @@ async function restore(){
   await query("UPDATE civic_reminders SET enabled=false,withdrawn_at=coalesce(withdrawn_at,now()),version=version+1");
   await query("UPDATE jobs SET status='needs_review',locked_at=NULL,last_error='Restored work is quarantined. Reconcile provider evidence before explicitly resuming.',updated_at=now() WHERE type IN('mail','social','newsletter-dispatch','notification-digest') AND status NOT IN('sent','published','completed','cancelled')");
   await query("UPDATE content SET status='needs_review',version=version+1 WHERE kind='social' AND status IN('queued','publishing')");
-  await query("UPDATE installation SET data=jsonb_set(data,'{canonicalUrl}',to_jsonb($1::text)) WHERE id=1",[new URL(process.env.APP_URL!).origin]);
+  // Recovery is not launch authorization. Always reclose the restored
+  // installation, even when the historical backup recorded an open state.
+  await query(`UPDATE installation SET data=jsonb_set(
+    jsonb_set(data,'{canonicalUrl}',to_jsonb($1::text)),'{launch}',
+    coalesce(data->'launch','{}'::jsonb)||jsonb_build_object(
+      'state','closed','version',coalesce((data->'launch'->>'version')::int,1)+1,
+      'changedAt',now(),'changedBy',null)) WHERE id=1`,[new URL(process.env.APP_URL!).origin]);
   phase="restore-media-and-private-files";
   for(const item of manifest.media)await restoreMediaBytes(item,await readFile(join(directory,"media",item.file)));
   phase="restore-private-evidence";
@@ -132,6 +150,7 @@ async function restore(){
   logger.info({backupId:manifest.id,media:manifest.media.length},"Isolated restore verified. Run migrations before starting web; review quarantined jobs before starting delivery.");
 }
 try{
+  await verifyDatabaseTarget();
   if(command==="backup"||command==="export")await backup();
   else if(command==="restore")await restore();
   else throw Error("Use backup, export, or restore.");
