@@ -6,8 +6,8 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "73496e50a83e9bb583fb30ad6b79cc43c2bd1b36a87f402ca853f67eecf4ea53",
-      "files": 217
+      "sha256": "56d090a6c61c12426e9d4ceb157fece107e235eede595e0742bd2bedbc6c505d",
+      "files": 219
     },
     "dependencies": {
       "sha256": "4f376ba85c2f4bfb46cd8ca5cd5aed638eff744bf2e13c31ee3c7ecc2daf8c69",
@@ -18,19 +18,19 @@
       "files": 32
     },
     "configuration": {
-      "sha256": "3d9ab1a2855c07d381ec0e67a71a0f54d11259178cbe2520d440c5b6a514fef1",
+      "sha256": "9ecddb6f20d147f9db30dd1bff58209a95300df0383900eaa002d32f1d932eb4",
       "files": 16
     },
     "helpers": {
-      "sha256": "acfdf8b057c0b191ca9eb3cb7dd5b6f63450301bc947afe4d101e4de9382dc4c",
-      "files": 15
+      "sha256": "bae6bbb28948e0dd37dc000dedba691a511aa36acfcd5d5af336c32b03f1e765",
+      "files": 16
     },
     "assets": {
       "sha256": "6a3d3168781ceb1570de87a963974fec0a1a60e2c4594972bbc29993baf27262",
       "files": 2
     }
   },
-  "treeContentSha256": "7bd34350dba54acd1f16412f72d700b7c74906aee5b138d79a46fa648b06f949",
+  "treeContentSha256": "dcc187542aa95e491c2b29406d7497dea32afbf9d2e8fc37d70cd8bf3abfe160",
   "files": [
     {
       "path": ".dockerignore",
@@ -40,8 +40,8 @@
     },
     {
       "path": ".env.example",
-      "bytes": 2092,
-      "sha256": "31ad70262f9beb23e3e8c0e2cd991624689672597da9bdc3d7132c50685fdbd3",
+      "bytes": 2728,
+      "sha256": "d05dc9c4e1b8ff8f0759f47dd2ae5eeeb443ad56751375f20ea60b7f080c2324",
       "mode": "100644"
     },
     {
@@ -11590,8 +11590,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/eligibility-portable.ts",
-      "bytes": 7805,
-      "sha256": "dd4a8ee633bff06e5e25af51dc8ed04378f30052337b551dcda78a9c7c7b9548",
+      "bytes": 7489,
+      "sha256": "527766655241cd10fb0c4367b9a581c864678833351c44c1815a2688fe7df6a3",
       "mode": "100644"
     },
     {
@@ -11793,9 +11793,21 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/src/platform/restricted-evidence-configuration.ts",
+      "bytes": 4343,
+      "sha256": "a1e5835ff74fd1f1d58df4d3284e72362094892c243ac8b6ab79c436e5f26cae",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/src/platform/restricted-evidence-core.ts",
       "bytes": 5013,
       "sha256": "883f260587ec937a717c7d99ac7815430804e39962f8976391e1e441588fdfa7",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restricted-evidence-keyring.ts",
+      "bytes": 4729,
+      "sha256": "dbf08190fb9801305d761a0516b869d84fff8d077877440744e9581b93990a28",
       "mode": "100644"
     },
     {
@@ -11904,6 +11916,12 @@
       "path": "artifacts/api-server/tests/release-contracts.test.ts",
       "bytes": 3055,
       "sha256": "8754a99005d1929d80a13d2e6b4092b25e3e91f3202ad2455c306f76b892a00c",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/restricted-evidence-keyring.test.ts",
+      "bytes": 5553,
+      "sha256": "353a25afd17876880812d4a8a64c9fd2f87c504cecb492fe1e9258deff20dd31",
       "mode": "100644"
     },
     {
@@ -12711,6 +12729,12 @@
       "mode": "100644"
     },
     {
+      "path": "docs/RESTRICTED-EVIDENCE-KEYS.md",
+      "bytes": 2942,
+      "sha256": "8123fca2bd55035f7ec51b601cc41a091b357fd76e71147d765a4183bab27947",
+      "mode": "100644"
+    },
+    {
       "path": "docs/RESTRICTED-EVIDENCE-LEDGER.md",
       "bytes": 1916,
       "sha256": "000c598814542cb3b13b8926ce371325aee8790b6c3c7d221dd1f09507e3a4e7",
@@ -12736,8 +12760,8 @@
     },
     {
       "path": "docs/STORAGE.md",
-      "bytes": 3341,
-      "sha256": "8565dbc6d5ec05a351ba6a16eff512581e22a2cb4daef77918cbf8d260dec768",
+      "bytes": 3730,
+      "sha256": "b56470556f25111d8124eb157830cac125b47f093e62b29f2b70283f24ffc70c",
       "mode": "100644"
     },
     {
@@ -13098,6 +13122,12 @@
       "path": "scripts/configure-eligibility-policy.mts",
       "bytes": 1661,
       "sha256": "9ef324021e159571ae3b781269f39ab12250399ccf65aa2677aecb60e6f75d9a",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/evidence-keyring.mts",
+      "bytes": 1737,
+      "sha256": "00326ca8e011ec4ca5515b3885e8e9b7813de15ed7e951dacd9ed8a2a0930e44",
       "mode": "100644"
     },
     {

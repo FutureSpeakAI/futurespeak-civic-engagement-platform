@@ -1,17 +1,19 @@
 /**
- * Application adapter for the existing disposable eligibility fixture ONLY.
+ * Application adapter: synthetic upload/read only; explicit deletion-only maintenance.
  * Ordinary-runtime intake remains locked. No general-media fallback and no
  * native provider calls are made for a portable key.
  */
-import {constants} from "node:fs";
-import {open,lstat,realpath} from "node:fs/promises";
-import {join} from "node:path";
+import {lstat,realpath} from "node:fs/promises";
+import {join,resolve} from "node:path";
 import {createHash} from "node:crypto";
 import {S3Client} from "@aws-sdk/client-s3";
 import sharp from "sharp";
 import {assert} from "./database";
-import {assertEligibilityIntake} from "./eligibility-intake";
-import {origin} from "./config";
+import {assertEligibilityIntake,isolatedEligibilityFixture} from "./eligibility-intake";
+import {origin,root,privateDirectory} from "./config";
+import {readProtectedKeyring} from "./restricted-evidence-keyring";
+import {createMaintenanceStore} from "./restricted-evidence-configuration";
+import {verifyDatabaseTarget} from "./runtime-readiness";
 import {LocalRestrictedEvidenceStore} from "./restricted-evidence-local";
 import {S3RestrictedEvidenceStore} from "./restricted-evidence-s3";
 import type {RestrictedEvidenceStore,EvidenceRef,EvidenceKeyring} from "./restricted-evidence-core";
@@ -43,36 +45,15 @@ function parse(key:string):{ref:EvidenceRef;kind:string}{
   assert(match&&match[1]===namespace(),503,"Restricted evidence reference is unavailable.");
   return {ref:{tenantId:match[1],caseId:match[2],evidenceId:match[3]},kind:match[4]};
 }
-async function keyring(directory:string):Promise<EvidenceKeyring>{
-  const path=join(directory,"evidence-keys.json");
-  const h=await open(path,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);
-  try{
-    const s=await h.stat();
-    assert(s.isFile()&&s.uid===process.getuid?.()&&(s.mode&0o777)===0o600&&s.size>0&&s.size<=16384&&await realpath(path)===path,503,"Restricted evidence keyring is unavailable.");
-    const buffer=Buffer.alloc(s.size+1);
-    let offset=0;
-    while(offset<buffer.length){const {bytesRead}=await h.read(buffer,offset,buffer.length-offset,offset);if(!bytesRead)break;offset+=bytesRead;}
-    assert(offset===s.size,503,"Restricted evidence keyring changed.");
-    try{
-      const parsed=JSON.parse(buffer.subarray(0,offset).toString("utf8"));
-      assert(typeof parsed.activeKeyId==="string"&&parsed.keys&&typeof parsed.keys==="object"&&!Array.isArray(parsed.keys),503,"Restricted evidence keyring is invalid.");
-      const keys=new Map<string,Buffer>();
-      for(const [id,value] of Object.entries(parsed.keys)){
-        assert(typeof value==="string"&&/^[a-f0-9]{64}$/.test(value),503,"Restricted evidence keyring is invalid.");
-        keys.set(id,Buffer.from(value,"hex"));
-      }
-      return {activeKeyId:parsed.activeKeyId,keys};
-    }finally{buffer.fill(0);}
-  }finally{await h.close();}
-}
 let cached:RestrictedEvidenceStore|undefined;
+let maintenance:Awaited<ReturnType<typeof createMaintenanceStore>>|undefined;
 export async function portableStore():Promise<RestrictedEvidenceStore>{
   await assertEligibilityIntake();
   assert(portableConfigured(),503,"Portable restricted evidence is unavailable.");
   if(cached)return cached;
   const socket=new URL(process.env.DATABASE_URL!).searchParams.get("host")!;
   const directory=socket.slice(0,-"/socket".length);
-  const ns=namespace(),keys=await keyring(directory);
+  const ns=namespace(),keys=await readProtectedKeyring(join(directory,"evidence-keys.json"));
   if(process.env.RESTRICTED_EVIDENCE_BACKEND==="local"){
     const root=join(directory,"restricted-evidence"),s=await lstat(root);
     assert(s.isDirectory()&&s.uid===process.getuid?.()&&(s.mode&0o777)===0o700&&await realpath(root)===root,503,"Restricted evidence directory is unavailable.");
@@ -126,6 +107,17 @@ export async function removePortable(key:string){
   const {ref,kind}=parse(key);
   // The authenticated portable PUT seals directly. No incoming object or
   // transferable signed capability exists; the pending DB row is the gate.
-  const store=await portableStore();
-  if(kind==="sealed")await store.remove(ref);
+  if(kind!=="sealed")return;
+  if(await isolatedEligibilityFixture()){
+    await (await portableStore()).remove(ref);return;
+  }
+  // A separately provisioned, pinned maintenance configuration can erase
+  // retained references, but cannot reach the guarded upload/read paths.
+  assert(process.env.RESTRICTED_EVIDENCE_MODE==="maintenance-only",503,"Portable evidence maintenance is not configured.");
+  assert(await verifyDatabaseTarget(),503,"Evidence maintenance requires a pinned database target.");
+  if(!maintenance)maintenance=await createMaintenanceStore(process.env,[
+    root,privateDirectory,resolve(root,process.env.MEDIA_DIR||".local/private/media"),
+    resolve(root,process.env.BACKUP_DIR||".local/backups")
+  ]);
+  await maintenance.remove(ref);
 }
