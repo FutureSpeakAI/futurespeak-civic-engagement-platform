@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "beafbab23433833a4446ac0e103cc6fc5e915b59623f509ec04aa5e4b892d585",
+  "treeContentSha256": "01da5b71ce10b4b806bb0c7a03c0ad866b25400348734eb933fdca7206cf57cc",
   "files": [
     {
       "path": ".dockerignore",
@@ -48,6 +48,12 @@
       "path": ".github/README.md",
       "bytes": 274,
       "sha256": "3a90ea16dc5205b0044f0ce61f94402428a8eb179b7e151d62d2197eb00baa95",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/safe-source.yml",
+      "bytes": 1236,
+      "sha256": "9219f0a5ac8bf5c07117df87016a3df064f04f261259cb8d3013650b05bebfc0",
       "mode": "100644"
     },
     {

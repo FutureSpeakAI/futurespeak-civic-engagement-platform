@@ -1,0 +1,41 @@
+name: Safe source verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  source-and-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: "true"
+    steps:
+      - name: Checkout candidate without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Set up supported Node major
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Verify source inventory and safe read-only checker
+        run: |
+          node --version
+          node scripts/source-manifest.mjs . --check
+          node --test scripts/check-source-manifest.test.mjs scripts/check-selfhost.test.mjs
+      - name: Install pinned package manager
+        run: npm install --global pnpm@10.26.1 --ignore-scripts
+      - name: Install frozen workspace
+        run: |
+          pnpm --version
+          pnpm install --frozen-lockfile
+      - name: Run safe API unit suite
+        run: pnpm --filter @workspace/api-server test
+      - name: Typecheck and build workspace
+        run: pnpm run build
