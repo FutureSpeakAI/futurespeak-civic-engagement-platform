@@ -244,10 +244,14 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
   privileged(who,"owner","administrator");
   if(operation==="assignments"){
     privileged(who,"owner");
+    await assertEligibilityIntake();
     const items=await query(`SELECT a.id,a.status,coalesce((SELECT jsonb_agg(r.reviewer_id ORDER BY r.reviewer_id)
       FROM eligibility_review_assignments r WHERE r.application_id=a.id AND r.revoked_at IS NULL),'[]'::jsonb) AS reviewers
-      FROM eligibility_applications a ORDER BY a.created_at DESC LIMIT 100`);
-    return {ok:true,data:{items}};
+      FROM eligibility_applications a
+      WHERE a.status IN('draft','submitted','denied') OR EXISTS(SELECT 1 FROM eligibility_review_assignments r WHERE r.application_id=a.id AND r.revoked_at IS NULL)
+      ORDER BY a.created_at DESC LIMIT 100`);
+    const reviewers=await query('SELECT u.id,u.name FROM membership m JOIN "user" u ON u.id=m.user_id WHERE m.status=\'active\' AND u."twoFactorEnabled" IS TRUE AND m.roles && ARRAY[\'owner\',\'administrator\']::text[] ORDER BY u.name,u.id LIMIT 100');
+    return {ok:true,data:{items,reviewers}};
   }
   if(operation==="assign"){
     privileged(who,"owner");
@@ -291,7 +295,10 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
   if(operation==="inspect"){
     return transaction(async c=>{
       const a=await application(id,c);await assigned(who,id,c);
-      const appeals=await query("SELECT id,reason,state,requested_at,resolved_at FROM eligibility_review_appeals WHERE application_id=$1",[id],c);
+      const appeals=await query(`SELECT r.id,r.reason,r.state,r.requested_at,r.resolved_at,
+        (r.state='pending' AND d.reviewer_id<>$2 AND a.user_id<>$2 AND a.status='denied') AS "canResolve"
+        FROM eligibility_review_appeals r JOIN eligibility_review_decisions d ON d.id=r.decision_id
+        JOIN eligibility_applications a ON a.id=r.application_id WHERE r.application_id=$1`,[id,who.id],c);
       await audit(who.id,"eligibility-inspected",id,{},c);
       return {ok:true,data:{application:safeApplication(a),sources:await sources(id,c),appeals,policy,reasons}};
     });

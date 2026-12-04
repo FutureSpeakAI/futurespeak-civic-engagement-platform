@@ -6,7 +6,7 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "2f6a1f90b7f9bd1e1efa9ced7c145638ee93560889ee1d5626b9a06b47fccfc5",
+      "sha256": "0f9e7889a687a512808f1fb50950b4894aec7c18f51dae74c700e9e7aeb7672d",
       "files": 220
     },
     "dependencies": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "55b1605f4e24cceca48ce491b1268900106b2101c29a65ca43348e7d44d6825d",
+  "treeContentSha256": "4106c7ee856458bfa4bec0c92bd8f13a0850a1c4d9908188d23247b59e684c5f",
   "files": [
     {
       "path": ".dockerignore",
@@ -76,8 +76,8 @@
     },
     {
       "path": ".github/workflows/portable-membership.yml",
-      "bytes": 8199,
-      "sha256": "0872a5b98771ada8afbdaa8c7e78081699c7f425ecddcd60193338eb474302aa",
+      "bytes": 8386,
+      "sha256": "978791c4f259fddff5566aa9b7c6cb9c72236fc21c6c04f51fa5e31c23055f8a",
       "mode": "100644"
     },
     {
@@ -11614,8 +11614,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/eligibility.ts",
-      "bytes": 30172,
-      "sha256": "a0396d4f983b17f6958c1565b087a52b46529ae12450fea5aac1b419110c24d1",
+      "bytes": 30902,
+      "sha256": "20139b6eadeb6dc29186b95952fe638dfb53e8de8e1334134378af30e8e292d8",
       "mode": "100644"
     },
     {
@@ -11920,8 +11920,8 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/portable-membership.mjs",
-      "bytes": 21393,
-      "sha256": "322c28cf273889fdd03907f7663795c07546f617d8d5da1f7b7323155fa92b49",
+      "bytes": 22940,
+      "sha256": "2c0f6133100f37cbe73e61b15fe018a2481b9515ee1a0aa19f9a134df65d903d",
       "mode": "100644"
     },
     {
@@ -11934,6 +11934,12 @@
       "path": "artifacts/api-server/tests/integration/restricted-evidence-s3-live.ts",
       "bytes": 5128,
       "sha256": "d9e627e83be1283ab97924dafee68f2f4143b75461ab32b01d923c743bd8d16a",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/integration/review-browser.mjs",
+      "bytes": 2614,
+      "sha256": "e0766f5cf6ea3d1ee807c27576f4677bd89e4aebdbb9aab68edefe34e5db091c",
       "mode": "100644"
     },
     {
@@ -12520,8 +12526,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/lib/eligibility.ts",
-      "bytes": 4705,
-      "sha256": "9774fc2c99e029ecb33649061be3abe60628f9cd9866a2e4c09642f495c2553e",
+      "bytes": 5765,
+      "sha256": "ade2390fca84ec12322ac81fd8169882a9b1284bbe9327843adee97f3e66295d",
       "mode": "100644"
     },
     {
@@ -12604,14 +12610,14 @@
     },
     {
       "path": "artifacts/futurespeak/src/pages/eligibility-admin.tsx",
-      "bytes": 15082,
-      "sha256": "ee937efc6125b4b03b42d2b463dbefdffa9691a849472db42223c9a7bfffd3b7",
+      "bytes": 20452,
+      "sha256": "b8f3fc716808c369abb75bc5008b0c10f40b8a77c26863223745bb0c60accc0d",
       "mode": "100644"
     },
     {
       "path": "artifacts/futurespeak/src/pages/eligibility-applicant.tsx",
-      "bytes": 19044,
-      "sha256": "d2b7af8e8ee452f145e851a3f2a0edcc5ae5ba76b0769bdf9b4c1d8c142919f9",
+      "bytes": 21309,
+      "sha256": "728dcddc39a20ee5a884e7aa748490a092d3dd97a7624c0e043e88e065d41c31",
       "mode": "100644"
     },
     {
@@ -12742,8 +12748,8 @@
     },
     {
       "path": "docs/PORTABLE-MEMBERSHIP-FIXTURE.md",
-      "bytes": 2198,
-      "sha256": "57711cec60ec880e3a72d04f930ac8ab258b0e70c2d3d27ca1830eb15cb73217",
+      "bytes": 2734,
+      "sha256": "9c5bf38a0c4d8d366c265308289121a4eec9fc81f9706465aac70eb04f4cde6a",
       "mode": "100644"
     },
     {

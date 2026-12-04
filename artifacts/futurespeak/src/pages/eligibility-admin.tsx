@@ -7,7 +7,7 @@ import { ConfirmDialog } from '@/components/parts';
 import {ReadonlyFields} from '@/components/readonly';
 import { useAct, useReadonly, errMsg, fmtDate } from '@/lib/fs';
 import { useToast } from '@/hooks/use-toast';
-import { ELIG_KEY, useReviewer, useQueue, useInspect, useRefreshEligibility, ACT, evidenceUrl, STATUS_LABEL, statusChip, type Policy, type Decision } from '@/lib/eligibility';
+import { ELIG_KEY, useReviewer, useQueue, useInspect, useAssignments, useRefreshEligibility, ACT, evidenceUrl, STATUS_LABEL, statusChip, APPEAL_REASONS, type Appeal, type Policy, type Decision } from '@/lib/eligibility';
 import { RetentionNotice } from '@/pages/eligibility-applicant';
 import { setQueryParam } from '@/lib/fs';
 
@@ -33,10 +33,11 @@ export function EligibilityAdmin() {
       {q.isLoading ? <Skeleton lines={8} /> : q.error ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : q.data && (
         <div className="space-y-10">
           <RetentionNotice retention={q.data.retention} />
+          {r.owner && q.data.retention.intakeAvailable && <AssignmentPanel />}
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-8">
             <section aria-labelledby="eq-h">
               <h2 id="eq-h" className="font-display text-2xl rule pt-3 mb-3">Queue <span className="meta">refreshes every 15s</span></h2>
-              {q.data.items.length === 0 ? <Empty title="No applications" body="Applications appear here after applicants start them." /> : (
+              {q.data.items.length === 0 ? <Empty title="No applications" body="Only cases currently assigned to you appear here." /> : (
                 <ul className="divide-y divide-border">{q.data.items.map((a) => (
                   <li key={a.id}><button className={`w-full text-left py-3 px-2 flex flex-wrap gap-2 justify-between items-center ${sel === a.id ? 'bg-accent/10' : 'hover:bg-muted'}`} aria-pressed={sel === a.id} onClick={() => setSel(a.id)} data-testid={`button-queue-${a.id}`}>
                     <span><span className="font-mono text-xs">{a.id.slice(0, 8)}</span> <span className="meta">v{a.policyVersion}{a.electionYear != null ? ` · ${a.electionYear} ${a.electionType ?? ''}` : ''}</span></span>
@@ -46,7 +47,7 @@ export function EligibilityAdmin() {
               )}
             </section>
             <section aria-live="polite">
-              {sel ? <Inspector key={sel} onDone={() => setSel('')} id={sel} applicantId={q.data.items.find((i) => i.id === sel)?.applicantId ?? ''} policy={q.data.policy} reasons={q.data.reasons} intakeAvailable={q.data.retention.intakeAvailable} self={q.data.items.find((i) => i.id === sel)?.applicantId === r.me?.id} /> : <p className="hint">Select an application to inspect it. Inspection is audited.</p>}
+              {sel && q.data.items.some(item => item.id === sel) ? <Inspector key={sel} onDone={() => setSel('')} id={sel} applicantId={q.data.items.find((i) => i.id === sel)?.applicantId ?? ''} policy={q.data.policy} reasons={q.data.reasons} intakeAvailable={q.data.retention.intakeAvailable} self={q.data.items.find((i) => i.id === sel)?.applicantId === r.me?.id} /> : <p className="hint">Select an application to inspect it. Inspection is audited.</p>}
             </section>
           </div>
           {r.owner && <PolicyEditor policy={q.data.policy} />}
@@ -79,9 +80,73 @@ function Inspector({ id, applicantId, policy, reasons, self, onDone, intakeAvail
         ))}</div>
       )}
       {a.status === 'submitted' && (self ? <Notice tone="warn">Self-review is not allowed.</Notice> : intakeAvailable ? <ReviewForm onDone={onDone} id={id} revision={a.revision} reasons={reasons} /> : <Notice tone="warn">Eligibility decisions are unavailable outside isolated automated fixtures.</Notice>)}
+      {!!q.data.appeals?.length && <AppealReview id={a.id} appeals={q.data.appeals} enabled={intakeAvailable && !self} />}
       {a.status === 'accepted' && applicantId && <MemberApproval applicantId={applicantId} />}
     </div>
   );
+}
+
+
+/** These controls are available only in the guarded synthetic workflow. */
+function AssignmentPanel() {
+  const q = useAssignments(true);
+  const {run,pending}=useAct();
+  const readonly=useReadonly();
+  const refresh=useRefreshEligibility();
+  const [caseId,setCaseId]=useState('');
+  const [reviewer,setReviewer]=useState('');
+  const [message,setMessage]=useState('');
+  const [error,setError]=useState(false);
+  const selected=q.data?.items.find(item=>item.id===caseId);
+  async function change(reviewerId:string,assigned:boolean) {
+    if(!selected||!reviewerId||readonly)return;
+    try {
+      const r=await run(ACT('assign'),selected.id,{reviewerId,assigned});
+      if(!r.ok)throw new Error(r.message);
+      setError(false);setMessage(assigned?'Reviewer assigned.':'Reviewer assignment revoked.');
+    }catch(e){setError(true);setMessage(errMsg(e));}
+    finally{refresh();}
+  }
+  return <section className="panel p-5 space-y-4" aria-labelledby="assignment-heading">
+    <h2 id="assignment-heading" className="font-display text-2xl">Case reviewer assignments</h2>
+    <p className="hint">Assign only active MFA-enrolled staff. Assignment is case-specific and never grants membership or opens the community. Synthetic fixture only.</p>
+    {q.isLoading?<Skeleton lines={3}/>:q.error?<ErrorState error={q.error} onRetry={()=>q.refetch()}/>:<>
+      <div className="field"><label className="label" htmlFor="assignment-case">Case</label>
+        <select id="assignment-case" className="input" data-testid="assignment-case" value={caseId} onChange={e=>{setCaseId(e.target.value);setReviewer('');setMessage('');}}>
+          <option value="">Select case</option>{q.data?.items.map(item=><option key={item.id} value={item.id}>{item.id.slice(0,8)} · {STATUS_LABEL[item.status]??item.status}</option>)}
+        </select></div>
+      {selected&&<>
+        <div className="field"><label className="label" htmlFor="assignment-reviewer">Reviewer</label>
+          <select id="assignment-reviewer" className="input" data-testid="assignment-reviewer" value={reviewer} onChange={e=>setReviewer(e.target.value)}>
+            <option value="">Select active reviewer</option>{q.data?.reviewers.filter(r=>!selected.reviewers.includes(r.id)).map(r=><option key={r.id} value={r.id}>{r.name}</option>)}
+          </select></div>
+        <button type="button" className="btn btn-ink" disabled={readonly||pending||!reviewer} onClick={()=>void change(reviewer,true)} data-testid="assignment-add">Assign reviewer</button>
+        <h3 className="font-medium">Current assignments</h3>
+        {!selected.reviewers.length?<p className="hint">No assigned reviewers.</p>:<ul className="space-y-2">{selected.reviewers.map(id=><li key={id} className="flex flex-wrap gap-2 items-center justify-between">
+          <span>{q.data?.reviewers.find(r=>r.id===id)?.name??'Previously assigned reviewer'}</span>
+          <button type="button" className="btn btn-outline btn-sm" disabled={readonly||pending} onClick={()=>void change(id,false)} aria-label={'Revoke reviewer '+(q.data?.reviewers.find(r=>r.id===id)?.name??id.slice(0,8))}>Revoke</button></li>)}</ul>}
+      </>}
+    </>}
+    <div aria-live="polite">{message&&<Notice tone={error?'bad':'ok'}>{message}</Notice>}</div>
+  </section>;
+}
+function AppealReview({id,appeals,enabled}:{id:string;appeals:Appeal[];enabled:boolean}){
+  const {run,pending}=useAct(),readonly=useReadonly(),refresh=useRefreshEligibility();
+  const [message,setMessage]=useState(''),[error,setError]=useState(false);
+  const [resolution,setResolution]=useState<'upheld'|'reopened'|null>(null);
+  return <section className="space-y-3 border-t border-border pt-4" aria-label="Appeal review">
+    <h3 className="font-display text-xl">Appeal review</h3>
+    {appeals.map(a=><div key={a.id} className="space-y-2">
+      <p>{APPEAL_REASONS[a.reason]??'Review concern'} · <strong className="capitalize">{a.state}</strong></p>
+      {a.state==='pending'&&(enabled&&a.canResolve?<div className="flex flex-wrap gap-2">
+        <button type="button" className="btn btn-outline" disabled={readonly||pending} onClick={()=>setResolution('upheld')}>Uphold decision</button>
+        <button type="button" className="btn btn-ink" disabled={readonly||pending} onClick={()=>setResolution('reopened')} data-testid="appeal-reopen">Reopen review</button>
+      </div>:<p className="hint">A different assigned reviewer must resolve this appeal.</p>)}
+    </div>)}
+    <div aria-live="polite">{message&&<Notice tone={error?'bad':'ok'}>{message}</Notice>}</div>
+    <ConfirmDialog open={resolution!==null} onOpenChange={open=>{if(!open)setResolution(null);}} title="Resolve this appeal?" body="Reopening requires a fresh review. It never restores deleted evidence or grants admission." confirmLabel="Resolve appeal"
+      onConfirm={async()=>{if(!resolution||readonly)return;try{const r=await run(ACT('appeal-review'),id,{resolution});if(!r.ok)throw Error(r.message);setError(false);setMessage(r.message);}catch(e){setError(true);setMessage(errMsg(e));throw e;}finally{refresh();}}}/>
+  </section>;
 }
 
 function ReviewForm({ id, revision, reasons, onDone }: { onDone: () => void; id: string; revision: number; reasons: Record<string, string> }) {

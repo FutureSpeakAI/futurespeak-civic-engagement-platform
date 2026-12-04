@@ -34,6 +34,7 @@ jobs:
           node scripts/source-manifest.mjs . --check
           pnpm install --frozen-lockfile
           pnpm run build
+          if test "$BACKEND" = local; then pnpm --filter @workspace/api-server exec playwright install --with-deps chromium; fi
           fixture="$(mktemp -d /tmp/fs-elig-XXXXXXXX)"
           chmod 700 "$fixture"
           if test "$BACKEND" = s3; then
@@ -140,4 +141,4 @@ jobs:
           cd "$WORKSPACE/artifacts/api-server"
           node --import tsx tests/integration/portable-membership.mjs
           SH
-          sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env -i PATH="$2" FIXTURE="$3" WORKSPACE="$4" PG_BIN="$5" BACKEND="$6" GITHUB_ACTIONS=true bash "$3/run.sh"' _ "$(id -un)" "$PATH" "$FS_RUNTIME_FIXTURE" "$GITHUB_WORKSPACE" "$pg_bin" "$BACKEND"
+          sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env -i PATH="$2" FIXTURE="$3" WORKSPACE="$4" PG_BIN="$5" BACKEND="$6" PLAYWRIGHT_BROWSERS_PATH="$7" GITHUB_ACTIONS=true bash "$3/run.sh"' _ "$(id -un)" "$PATH" "$FS_RUNTIME_FIXTURE" "$GITHUB_WORKSPACE" "$pg_bin" "$BACKEND" "$HOME/.cache/ms-playwright"

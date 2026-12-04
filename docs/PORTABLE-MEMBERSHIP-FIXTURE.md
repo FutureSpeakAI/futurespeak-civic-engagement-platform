@@ -34,3 +34,11 @@ backup as verified. Physical backup purge, durable latest-ledger storage,
 generic policy/UI redesign and production key-management approvals remain
 separate gates. No private installation migration or real intake is
 authorized by this work.
+
+The synthetic review UI now exposes case assignment/revocation and structured
+appeals. Assignment metadata is owner-only and excludes evidence contents;
+review queues and inspect queries are session-identity scoped. The local
+browser fixture serves the exact built static assets with actual same-origin
+API calls and the synthetic identities' real authentication cookies. No API
+responses are mocked. This is still not a production intake or real-data review
+interface; ordinary writes remain guarded and no policy thresholds changed.

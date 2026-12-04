@@ -203,7 +203,16 @@ try{
   assert.equal((await action(rb,"queue")).data.items.length,0);
   await action(rb,"inspect",{},first.id,403);
   await rb.request(evidencePath(first.sourceId),{status:403});await ob.request(evidencePath(first.sourceId),{status:403});
-  await assign(first.id,reviewer.id);
+  if(process.env.RESTRICTED_EVIDENCE_BACKEND==="local"){
+    const {withReviewBrowser}=await import("./review-browser.mjs");
+    await withReviewBrowser(ob.jar,"/admin/eligibility",async page=>{
+      await page.getByTestId("assignment-case").selectOption(first.id);
+      await page.getByTestId("assignment-reviewer").selectOption(reviewer.id);
+      await page.getByTestId("assignment-add").click();
+      await page.getByText("Reviewer assigned.",{exact:true}).waitFor();
+    });
+    console.log("PASS browser: owner case assignment via real authorized fixture API");
+  }else await assign(first.id,reviewer.id);
   assert.equal((await action(rb,"queue")).data.items[0].id,first.id);
   assert.equal(hash(await rb.request(evidencePath(first.sourceId))),first.digest);
   await assign(first.id,reviewer.id,false);
@@ -213,9 +222,26 @@ try{
   await action(rb,"review",{revision:details.data.application.revision,participation:"accepted",residency:"denied",participationReason:"accepted",residencyReason:"residency"},first.id);
   await rb.request(evidencePath(first.sourceId),{status:404});await ab.request(evidencePath(first.sourceId),{status:404});
   assert.equal((await action(ab,"mine")).data.application.status,"denied");
-  await action(ab,"appeal",{reason:"procedure"},first.id);await action(ab,"appeal",{reason:"procedure"},first.id,409);
+  if(process.env.RESTRICTED_EVIDENCE_BACKEND==="local"){
+    const {withReviewBrowser}=await import("./review-browser.mjs");
+    await withReviewBrowser(ab.jar,"/account/eligibility",async page=>{
+      await page.getByTestId("appeal-submit").click();
+      await page.getByTestId("appeal-status").filter({hasText:"pending"}).waitFor();
+    });
+    console.log("PASS browser: applicant submitted a structured appeal through the real API");
+  }else await action(ab,"appeal",{reason:"procedure"},first.id);
+  await action(ab,"appeal",{reason:"procedure"},first.id,409);
   await action(rb,"appeal-review",{resolution:"reopened"},first.id,403);
-  await assign(first.id,owner.id);await action(ob,"appeal-review",{resolution:"reopened"},first.id);
+  await assign(first.id,owner.id);
+  if(process.env.RESTRICTED_EVIDENCE_BACKEND==="local"){
+    const {withReviewBrowser}=await import("./review-browser.mjs");
+    await withReviewBrowser(ob.jar,"/admin/eligibility?id="+first.id,async page=>{
+      await page.getByTestId("appeal-reopen").click();
+      await page.getByRole("button",{name:"Resolve appeal",exact:true}).click();
+      await page.getByText("reopened",{exact:true}).waitFor();
+    });
+    console.log("PASS browser: independent assigned reviewer resolved appeal through real API");
+  }else await action(ob,"appeal-review",{resolution:"reopened"},first.id);
   const after=await action(ab,"mine");assert.equal(after.data.application.status,"correction");assert.equal(after.data.appeals[0].state,"reopened");
   const afterReview=await checkpointPortableLedger(db,namespace,ledgerKey);
   const rejectedTarget=await freshStore("bound-rejected");
