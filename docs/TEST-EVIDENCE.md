@@ -13,6 +13,38 @@ Executed December 4, 2026 in a fresh public-only checkout on Linux, Node
 24.22.3, pnpm 10.26.1 through Corepack. No private installation database,
 credentials, artwork, records, grant or Git history was imported.
 
+## Verified remote CI revision and results
+
+The implemented revision is
+[`ffb55f339f0387c31a3a83b97399156bb8e8d764`](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/commit/ffb55f339f0387c31a3a83b97399156bb8e8d764),
+tree `2f6000ea012e9f308013a9a4aa57aac5b2068a15`, submitted in
+[pull request #2](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/pull/2).
+[CI run 47377514006](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47377514006)
+completed successfully. The checked-out pull-request merge revision was
+`bb524d323e541370298e934a2ac31913e241a44e`; GitHub's Git tree API verified that
+its tree is the same `2f6000ea012e9f308013a9a4aa57aac5b2068a15` as the implemented
+revision. These results apply to that tree; later source changes require their
+own verification.
+
+The job steps and decoded logs were inspected, not inferred from the workflow
+definition. The runner used Ubuntu 24.04, Node 24.22.3 and pnpm 10.26.1.
+
+| Verified job | Observed result | Scope |
+|---|---|---|
+| [Source and unit checks, job 145196427119](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47377514006/job/145196427119) | PASS; 92/92 API test records and 4/4 script tests, no failures or skips | Frozen install, workspace typecheck, web/API builds and source-manifest checks also passed |
+| [Isolated S3 protocol, job 145196427621](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47377514006/job/145196427621) | PASS; six actual SDK/HTTP subtests plus their parent, 7/7 records, no failures or skips; cleanup PASS | Pinned disposable RustFS container and owned synthetic bucket; genuine compatible-endpoint protocol behavior |
+| [Isolated PostgreSQL, job 145196427727](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47377514006/job/145196427727) | Report status PASS; all 11 evidence groups passed, no failures or skips; verified shutdown | Fresh PostgreSQL 16 cluster in a new network namespace, normal migrations and real application-service lifecycle with seeded synthetic Actors |
+
+The PostgreSQL report establishes trusted binary and namespace checks;
+cluster/process/socket ownership and identity; normal auth and application
+migrations run twice; real guard prerequisites; ownership, duplicate and missing
+evidence handling; encrypted local upload, sealing and submission; seeded-Actor
+role/MFA/self-review/revision checks, review and deletion; policy supersession and
+withdrawal; audit behavior, inactive-owner and closed-installation checks; absence
+of native sessions and external jobs; and verified shutdown. Seeded Actor fields
+exercise the guards but do not establish native login, a session MFA ceremony,
+browser end-to-end behavior, populated restoration or production deployment.
+
 ## Executed commands
 
 From repository root unless a working directory is specified:
@@ -42,7 +74,7 @@ unnecessary IPC listener. The local environment rejects that IPC socket with
 | Check | Evidence scope |
 |---|---|
 | Frozen dependency installation | 600 packages installed; lockfile unchanged |
-| Workspace typecheck / web and API builds | Baseline and development candidate passed; exact pushed revision and CI run are recorded on the pull request |
+| Workspace typecheck / web and API builds | Baseline and development candidate passed locally; verified remote run and tested tree recorded above |
 | Existing API contracts | 7 policy/closed-intake/external-effect/native-import tests |
 | Ciphertext adapters | 12 tests, including real filesystem persistence and three competing Node writer processes; S3 transport injected |
 | Vault and keys | 40 adversarial tests across real local storage and injected S3 transport |
@@ -51,6 +83,8 @@ unnecessary IPC listener. The local environment rejects that IPC socket with
 | HTTP router | 32 actual loopback HTTP cases in one isolated harness; DB/identity/storage collaborators mocked |
 | Request-path logging | 3 regressions for mixed-case capability/evidence paths and query removal |
 | Source checks | Two manifest tests and two read-only checker tests |
+| Real S3 protocol | Remote CI: six real SDK/HTTP subtests plus parent against disposable RustFS; cleanup passed |
+| Real PostgreSQL service lifecycle | Remote CI: all 11 evidence groups passed using an owned PostgreSQL 16 cluster and seeded synthetic Actors; shutdown verified |
 
 The final ordinary API wildcard run passed 92/92 Node test records, with zero
 failures, skips or cancellations. That total includes parent tests and the HTTP
@@ -80,19 +114,21 @@ are removed; that is not database fault injection.
 
 ## Not established by these checks
 
-Current synthetic storage tests do not establish live S3 provider behavior,
-native authentication exchanges, assigned-case authorization, full database
-membership lifecycle, populated database restoration, migration fault tolerance,
-Compose runtime, live external providers, legal adoption, or spoken accessibility.
+The verified compatible-endpoint and PostgreSQL fixtures do not establish a
+production S3 provider's configuration or durability, native authentication
+exchanges, assigned-case authorization, a complete browser membership lifecycle,
+populated database restoration, migration fault tolerance, Compose application
+runtime, live external providers, owner/legal acceptance, or spoken accessibility.
 
 The local runner has no PostgreSQL or Docker/Podman binaries. A newly owned Unix
-socket and `unshare --net` both fail with `EPERM`. No installed database was used
-as a substitute and no isolation restriction was weakened. Opt-in integrations
-on another runner must record their actual executed result separately.
+socket and `unshare --net` both fail with `EPERM`. Local PostgreSQL and S3 service
+integration therefore remain **NOT RUN**. No installed database was used as a
+substitute and no isolation restriction was weakened. The successful remote
+fixtures above ran separately on a capable CI runner.
 
-CI source is versioned in `.github/workflows/ci.yml`. A workflow file alone is
-not a successful CI run. Final revision, remote result and any additional scoped
-integration evidence must be attached to the development pull request.
+CI source is versioned in `.github/workflows/ci.yml`. The actual successful run is
+linked above and on the development pull request. Passing these scoped checks
+does not pass any full acceptance gate in [release status](RELEASE-STATUS.md).
 
 ## Opt-in integration runners
 
@@ -114,4 +150,5 @@ fixture, not endorsement or production certification of a provider.
 Both runners are excluded from the ordinary unit-test wildcard. The local
 database preflight stopped before creating any cluster because the required
 binaries were absent. The local S3 runner refused missing fixture confirmation
-before service access. Their remote outcomes must be read from the actual CI run.
+before service access. Both remote runners subsequently passed in the verified
+CI run above; those outcomes do not change the local **NOT RUN** record.
