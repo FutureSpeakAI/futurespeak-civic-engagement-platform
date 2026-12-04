@@ -46,6 +46,7 @@ async function backup(){
       await mkdir(join(directory,"eligibility"),{mode:0o700});
     }
     for(const row of sources){
+      assert(!String(row.object_key).startsWith("portable/"),503,"Portable restricted evidence requires the authenticated current-ledger recovery procedure; ordinary operator backup cannot certify it yet.");
       assert(/^[a-f0-9-]{36}$/.test(row.id)&&/^eligibility\/[a-f0-9-]{36}\/sealed$/.test(row.object_key),400,"Invalid private evidence identifier.");
       const data=await eligibilityStore.read(row.object_key),file=`${row.id}.bin`;
       await writeFile(join(directory,"eligibility",file),data,{mode:0o600,flag:"wx"});

@@ -6,16 +6,16 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "90adab013e3ac4a15ccd4ba7dcf3253f63ddca3bda9e70519514da95f6d46333",
-      "files": 215
+      "sha256": "c77b43c054d585863771c8c178abfc58b3747b43ce3640f9549235a59f3a366e",
+      "files": 216
     },
     "dependencies": {
       "sha256": "4f376ba85c2f4bfb46cd8ca5cd5aed638eff744bf2e13c31ee3c7ecc2daf8c69",
       "files": 10
     },
     "migrations": {
-      "sha256": "3f076dbd8f177c4dbfc85cc86300312e35398ddf3e9dc9868f495b8d0e53d19a",
-      "files": 30
+      "sha256": "46a1481a52fb9cf688fe526c6f65593a32ef25ce8d675771ea0e7f41667a59c7",
+      "files": 31
     },
     "configuration": {
       "sha256": "3d9ab1a2855c07d381ec0e67a71a0f54d11259178cbe2520d440c5b6a514fef1",
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "f9f9750eb4913bc57b1cfee4e8c5e4b79985d75133b2d0d1795501a46b83656e",
+  "treeContentSha256": "905a1f923278b5b292d88c4de6148f8e0dfc48884ea698b9e02caaf0ed46b885",
   "files": [
     {
       "path": ".dockerignore",
@@ -11439,6 +11439,12 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/migrations/031-portable-evidence-review.sql",
+      "bytes": 1756,
+      "sha256": "b4b0c0543cdc060cf615bd76a4228ba1b4f4781e25f30da2513c72e04474d869",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/package.json",
       "bytes": 1658,
       "sha256": "4182c522b416c637886c966785b08fb4a91444542e91a4128abd29aa998a2585",
@@ -11476,8 +11482,8 @@
     },
     {
       "path": "artifacts/api-server/src/operations-cli.ts",
-      "bytes": 14632,
-      "sha256": "810db707a14c0f48b43311a9df2214b15d33e54fcc464a287d19756c926e15c6",
+      "bytes": 14840,
+      "sha256": "ca777362fb9a75efec5e2b22219acf67465e9164ad15eb9618ef777400eba34f",
       "mode": "100644"
     },
     {
@@ -11571,6 +11577,12 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/src/platform/eligibility-portable.ts",
+      "bytes": 7805,
+      "sha256": "dd4a8ee633bff06e5e25af51dc8ed04378f30052337b551dcda78a9c7c7b9548",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/src/platform/eligibility-storage.ts",
       "bytes": 4057,
       "sha256": "3c4003d24759dc07d49827932fd4338d9306e0dd7eaddb2f78b9525cf24fd7f6",
@@ -11578,8 +11590,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/eligibility.ts",
-      "bytes": 20356,
-      "sha256": "b036585c80a0046958820a0cfe796d70ecfff99f402ca02cbd236b828cd8a301",
+      "bytes": 29375,
+      "sha256": "0fa1a94f40e7e54d8429aa3af961920b2ece2ea6e42675ecb371380672c81c45",
       "mode": "100644"
     },
     {
@@ -11734,8 +11746,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/prelaunch-gate.ts",
-      "bytes": 7282,
-      "sha256": "aa5d03009026c84d05e30212a1e74576d7b6e5c0acc07c0346d8e913e3023e8e",
+      "bytes": 7338,
+      "sha256": "bd1b8912ca442201f89711a00cc6945c6fb73a58c26104d123079e7906608b6a",
       "mode": "100644"
     },
     {
@@ -12642,6 +12654,12 @@
       "path": "docs/PORTABILITY.md",
       "bytes": 3578,
       "sha256": "48b110bcbbae6c13c7f0ee791f04b44d5ee1400d17a529e1e4a51db4ee3b27e6",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/PORTABLE-MEMBERSHIP-FIXTURE.md",
+      "bytes": 2198,
+      "sha256": "57711cec60ec880e3a72d04f930ac8ab258b0e70c2d3d27ca1830eb15cb73217",
       "mode": "100644"
     },
     {

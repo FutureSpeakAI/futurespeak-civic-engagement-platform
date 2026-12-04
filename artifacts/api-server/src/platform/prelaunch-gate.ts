@@ -45,7 +45,7 @@ export async function prelaunchGate(req:Request,res:Response,next:NextFunction){
     // Frame URLs serve only the existing SPA. Every frame data read still goes
     // through the active-grant/session-MFA/pinned-target preview guard; this is
     // not an exception for operational APIs or normal staff/member routes.
-    if(path.startsWith("/api/auth/")||path.startsWith("/api/eligibility/evidence/")||path==="/account/eligibility"||path==="/admin/eligibility"||path==="/preview"||req.method==="GET"&&path.startsWith("/preview/frame/")||publicPages.has(path)||safeApi.has(path)){next();return;}
+    if(path.startsWith("/api/auth/")||(path.startsWith("/api/eligibility/evidence/")||path.startsWith("/api/eligibility/evidence-upload/"))||path==="/account/eligibility"||path==="/admin/eligibility"||path==="/preview"||req.method==="GET"&&path.startsWith("/preview/frame/")||publicPages.has(path)||safeApi.has(path)){next();return;}
     const who=await actor(req);
     if(fullAdministrator(who)){next();return;}
     // A restriction must not remove the subject's private notice/appeal route.
