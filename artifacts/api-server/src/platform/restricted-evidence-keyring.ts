@@ -6,7 +6,7 @@ import {dirname,isAbsolute,resolve,join} from "node:path";
 import type {EvidenceKeyring} from "./restricted-evidence-core";
 const KEY_ID=/^[A-Za-z0-9_-]{1,64}$/;
 const MAX_KEYS=32, MAX_FILE=16384;
-const refuse=():never=>{throw Error("Protected evidence keyring unavailable or invalid");};
+function refuse():never {throw Error("Protected evidence keyring unavailable or invalid");}
 export async function protectedDirectory(path:string){
   if(process.platform!=="linux"||process.getuid?.()===undefined||!isAbsolute(path)||resolve(path)!==path||path==="/")refuse();
   const s=await lstat(path);

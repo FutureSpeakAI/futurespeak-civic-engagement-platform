@@ -12,7 +12,7 @@ import {S3RestrictedEvidenceStore} from "./restricted-evidence-s3";
 import {protectedDirectory,readProtectedKeyring} from "./restricted-evidence-keyring";
 import type {RestrictedEvidenceStore} from "./restricted-evidence-core";
 type Env=Readonly<Record<string,string|undefined>>;
-const refuse=():never=>{throw Error("Restricted evidence maintenance configuration unavailable or invalid");};
+function refuse():never {throw Error("Restricted evidence maintenance configuration unavailable or invalid");}
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 function path(value:string|undefined){if(!value||!isAbsolute(value)||resolve(value)!==value||value==="/")refuse();return value;}
 function overlaps(a:string,b:string){return a===b||a.startsWith(b+sep)||b.startsWith(a+sep);}

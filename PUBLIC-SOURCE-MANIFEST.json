@@ -6,7 +6,7 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "56d090a6c61c12426e9d4ceb157fece107e235eede595e0742bd2bedbc6c505d",
+      "sha256": "49f3bb96aa4b9cb2dc2af92710556a017425a32d0600e180784730448de62029",
       "files": 219
     },
     "dependencies": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "dcc187542aa95e491c2b29406d7497dea32afbf9d2e8fc37d70cd8bf3abfe160",
+  "treeContentSha256": "7ea8e1999f786286f1bbd216219e21ce8cdb0b7c51e37f2b844e2a947bc286d2",
   "files": [
     {
       "path": ".dockerignore",
@@ -11795,7 +11795,7 @@
     {
       "path": "artifacts/api-server/src/platform/restricted-evidence-configuration.ts",
       "bytes": 4343,
-      "sha256": "a1e5835ff74fd1f1d58df4d3284e72362094892c243ac8b6ab79c436e5f26cae",
+      "sha256": "53bca7f6b26db7af77ca0df1572cca0bde89fc171d244430815f77bb7de4406b",
       "mode": "100644"
     },
     {
@@ -11807,7 +11807,7 @@
     {
       "path": "artifacts/api-server/src/platform/restricted-evidence-keyring.ts",
       "bytes": 4729,
-      "sha256": "dbf08190fb9801305d761a0516b869d84fff8d077877440744e9581b93990a28",
+      "sha256": "e123d9df7b9c4c556c80b83ce6bea4efb12e53877cedc24fd8fb7c280c82e75a",
       "mode": "100644"
     },
     {
