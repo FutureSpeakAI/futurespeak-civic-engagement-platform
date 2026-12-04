@@ -96,6 +96,12 @@ export class LocalRestrictedEvidenceStore implements RestrictedEvidenceStore {
       } catch (e) { plain.fill(0); throw e; }
     } finally { await h.close(); }
   }
+  async tombstoneAbsent(ref: EvidenceRef): Promise<void> {
+    const {dir, path} = await this.directory({...ref}, true);
+    const tmp = await this.prepare(dir, deletedRecord());
+    try { await link(tmp, path); await this.syncDir(dir); }
+    finally { await unlink(tmp); }
+  }
   async remove(ref: EvidenceRef): Promise<void> {
     const {dir, path} = await this.directory({...ref}, true);
     const tmp = await this.prepare(dir, deletedRecord());

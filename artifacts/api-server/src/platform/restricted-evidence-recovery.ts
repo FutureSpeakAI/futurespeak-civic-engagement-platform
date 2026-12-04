@@ -85,7 +85,7 @@ export async function captureEvidence(signed:AuthenticatedLedger,key:Buffer,sour
   let copied=0,tombstones=0;
   for(const entry of ledger.entries){
     if(ready(entry,now)){await copy(entry,source,backup);copied++;}
-    else{await backup.remove(entry.ref);tombstones++;}
+    else{await backup.tombstoneAbsent(entry.ref);tombstones++;}
   }
   return {revision:ledger.revision,copied,tombstones};
 }
@@ -106,6 +106,7 @@ export async function restoreEvidence(options:{
   if(snapshot.namespaceId!==current.namespaceId||[backup.namespaceId,target.namespaceId].includes(current.namespaceId)||
       !Number.isSafeInteger(options.latestRevision)||current.revision!==options.latestRevision||
       current.revision<snapshot.revision) refuse("Missing current authoritative evidence checkpoint");
+  if(current.revision===snapshot.revision&&JSON.stringify(current)!==JSON.stringify(snapshot)) refuse("Conflicting ledger at the same revision");
   const now=Date.now(), before=new Map(snapshot.entries.map(e=>[refKey(e.ref),e])),
     after=new Map(current.entries.map(e=>[refKey(e.ref),e]));
   // Validate the entire relationship graph before touching the destination.
@@ -124,12 +125,12 @@ export async function restoreEvidence(options:{
   let restored=0,tombstones=0;
   // Write tombstones first, including items deleted since the snapshot.
   for(const entry of current.entries){
-    if(!ready(entry,now)){await target.remove(entry.ref);tombstones++;}
+    if(!ready(entry,now)){await target.tombstoneAbsent(entry.ref);tombstones++;}
   }
   for(const entry of current.entries){
     if(ready(entry,now)){
       // Do not resurrect an object that expires during a long recovery.
-      if(entry.expiresAt<=Date.now()){await target.remove(entry.ref);tombstones++;continue;}
+      if(entry.expiresAt<=Date.now()){await target.tombstoneAbsent(entry.ref);tombstones++;continue;}
       await copy(entry,backup,target);
       if(entry.expiresAt<=Date.now()){await target.remove(entry.ref);tombstones++;}else restored++;
     }

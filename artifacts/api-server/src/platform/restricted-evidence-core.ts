@@ -8,6 +8,7 @@ export interface RestrictedEvidenceStore {
   seal(ref: EvidenceRef, bytes: Buffer): Promise<SealedEvidence>;
   read(ref: EvidenceRef): Promise<Buffer>;
   remove(ref: EvidenceRef): Promise<void>;
+  tombstoneAbsent(ref: EvidenceRef): Promise<void>;
 }
 export type EvidenceKeyring = {activeKeyId: string; keys: ReadonlyMap<string, Buffer>};
 

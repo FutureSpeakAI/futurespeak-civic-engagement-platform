@@ -58,6 +58,12 @@ export class S3RestrictedEvidenceStore implements RestrictedEvidenceStore {
       } catch (e) { plain.fill(0); throw e; }
     } finally { signal.removeEventListener("abort", abort); body?.destroy?.(); }
   }
+  async tombstoneAbsent(ref: EvidenceRef): Promise<void> {
+    const key = this.key({...ref}), record = deletedRecord(), signal = AbortSignal.timeout(15000);
+    await this.assertUnversioned(signal);
+    await this.client.send(new PutObjectCommand({Bucket: this.bucket, Key: key, Body: record,
+      ContentType: "application/octet-stream", ContentLength: record.length, CacheControl: "no-store", IfNoneMatch: "*"}), {abortSignal: signal});
+  }
   async remove(ref: EvidenceRef): Promise<void> {
     const key = this.key({...ref}), record = deletedRecord(), signal = AbortSignal.timeout(15000);
     await this.assertUnversioned(signal);

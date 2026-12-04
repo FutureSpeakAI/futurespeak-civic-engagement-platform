@@ -82,3 +82,12 @@ test("duplicate references and inactive sensitive digests are rejected",()=>{
   assert.throws(()=>signEvidenceLedger({namespaceId,revision:1,entries:[e,e]},key),/duplicate/);
   assert.throws(()=>signEvidenceLedger({namespaceId,revision:1,entries:[{...e,state:"deleted"}]},key),/Inactive/);
 });
+
+test("restoring an inactive entry refuses to overwrite a preexisting destination object",async()=>fixture(async({source,backup,target,key})=>{
+  const gone:LedgerEntry={ref:ref(),state:"deleted",expiresAt:0};
+  const snapshot=signEvidenceLedger(ledger(source,1,[gone]),key);
+  await captureEvidence(snapshot,key,source,backup);
+  await target.seal(gone.ref,Buffer.from("existing destination"));
+  await assert.rejects(restoreEvidence({snapshot,current:snapshot,latestRevision:1,ledgerKey:key,backup,target}),{code:"EEXIST"});
+  assert.deepEqual(await target.read(gone.ref),Buffer.from("existing destination"));
+}));
