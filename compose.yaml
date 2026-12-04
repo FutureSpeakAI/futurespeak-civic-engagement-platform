@@ -13,6 +13,7 @@ services:
       retries: 20
     restart: unless-stopped
   migrate:
+    image: futurespeak-local:${FCEP_IMAGE_TAG:-development}
     build: .
     env_file: .env
     working_dir: /app/artifacts/api-server
@@ -21,6 +22,7 @@ services:
       db:
         condition: service_healthy
   web:
+    image: futurespeak-local:${FCEP_IMAGE_TAG:-development}
     build: .
     env_file: .env
     environment:
@@ -28,7 +30,7 @@ services:
       BACKUP_DIR: /backups
       PRIVATE_CONFIG_DIR: /private
       WORKER_IN_WEB: "false"
-      SOURCE_ARCHIVE: ${SOURCE_ARCHIVE:-/app/corresponding-source.tar.gz}
+      SOURCE_ARCHIVE: ${SOURCE_ARCHIVE:-/opt/futurespeak-source.tar.gz}
     ports:
       - "127.0.0.1:3000:3000"
     volumes:
@@ -44,6 +46,7 @@ services:
       interval: 30s
       retries: 3
   worker:
+    image: futurespeak-local:${FCEP_IMAGE_TAG:-development}
     build: .
     env_file: .env
     environment:

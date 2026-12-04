@@ -18,11 +18,11 @@
       "files": 32
     },
     "configuration": {
-      "sha256": "9ecddb6f20d147f9db30dd1bff58209a95300df0383900eaa002d32f1d932eb4",
+      "sha256": "0212ea88dabfc442eb5ee4cd4bd7155fb35e16ed0d81150ac409acbe877365f9",
       "files": 16
     },
     "helpers": {
-      "sha256": "f24620ffa2da5b8a5fdc0622c43b3b14ab1efe2b88895c59dae48f4e640704ab",
+      "sha256": "f682716dfdf37cd1eac7638d0654929fc9739cc87ab443dcb213d84593ea2bf1",
       "files": 19
     },
     "assets": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "7d8d4d0b108a06113217b09b26d50930578b93a6baa40453656c2eeb27bad926",
+  "treeContentSha256": "6837b96ba7e7b79637c66a54fab942f19e7b8d0a9637de6c0a647af58c825783",
   "files": [
     {
       "path": ".dockerignore",
@@ -51,6 +51,12 @@
       "mode": "100644"
     },
     {
+      "path": ".github/workflows/container-verification.yml",
+      "bytes": 6771,
+      "sha256": "8011ad0958df22d1904494d5efffb167e21cdcf9e9f5fd47011c0ca16c4dde8a",
+      "mode": "100644"
+    },
+    {
       "path": ".github/workflows/distribution-verification.yml",
       "bytes": 2044,
       "sha256": "4ef9e76ef4d38ae1c8f8b5b24a850445eddc925d05207abec2b05091e23f11b4",
@@ -58,8 +64,8 @@
     },
     {
       "path": ".github/workflows/independent-runtime.yml",
-      "bytes": 7878,
-      "sha256": "9b4080d4cdb8e1189fe61cbfdfb17c72e82cc52b40fcf2544116854fd271b92d",
+      "bytes": 8119,
+      "sha256": "f0f36bce3aeee04138dc3feb2c5713f677c68b8e416e6de5d6a1b5873419756b",
       "mode": "100644"
     },
     {
@@ -106,8 +112,8 @@
     },
     {
       "path": "Dockerfile",
-      "bytes": 1955,
-      "sha256": "d69c8d68b3697edefe748b54e4dc5faf3b641ed738a4f28beedd5176dabd434c",
+      "bytes": 1838,
+      "sha256": "b55387740d63545846c553c18fab6bc8d36904b4ea4a5d1a0f8d7a39fa111c8c",
       "mode": "100644"
     },
     {
@@ -7288,8 +7294,8 @@
     },
     {
       "path": "LICENSES/inventory.json",
-      "bytes": 386971,
-      "sha256": "09cd8b96f3cee90d3b16b97c0f05237a24b16df0e416a66ba070c28bbac679be",
+      "bytes": 386593,
+      "sha256": "23c192a686773f5f7b3ef00b6d450d9af170fae364bd272454e6473dcfd8db6a",
       "mode": "100644"
     },
     {
@@ -7792,8 +7798,8 @@
     },
     {
       "path": "LICENSES/lucide-react_0.545.0/declaration.json",
-      "bytes": 860,
-      "sha256": "ef1e389b2b8c5f40019ed3235aba83e39f96482f5401ff748968c8b36b4d10fb",
+      "bytes": 514,
+      "sha256": "c8eeb8c9dca3c3666b1d718c2f28479aa72fac2178b84e1ce81fae0264468e9a",
       "mode": "100644"
     },
     {
@@ -11254,8 +11260,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5273,
-      "sha256": "e500b3e84ea82924a5fdce5d9bad3bbeb17b0b2ce60bda17d0d96c5fe6b6e337",
+      "bytes": 5194,
+      "sha256": "d28bc960753c6c8a85d8bf18e1f6208db0c2fb8e17f01823271d73df707f50ff",
       "mode": "100644"
     },
     {
@@ -11910,6 +11916,12 @@
       "path": "artifacts/api-server/tests/integration/portable-membership.mjs",
       "bytes": 15496,
       "sha256": "c655301c80f908f41cf6709677bbdc93f975d4f07da6ca5113eeeb8e1f9760c6",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/integration/public-browser-a11y.mjs",
+      "bytes": 3292,
+      "sha256": "6c1e28211f3edd95d17dfc3c3f51c42a77fbc3fa42545873f06a3e800e3cb67a",
       "mode": "100644"
     },
     {
@@ -12640,14 +12652,14 @@
     },
     {
       "path": "compose.yaml",
-      "bytes": 1725,
-      "sha256": "e9593c8a3709a8f7665185c6d866b61b45e88e473208c0f8d821dfe66ed8d1ab",
+      "bytes": 1903,
+      "sha256": "381417151ba54347e8074b339fb004a6179213931b6e36abac87bc4eeed3565f",
       "mode": "100644"
     },
     {
       "path": "dependency-licenses.json",
-      "bytes": 295212,
-      "sha256": "504c53e3c52d3ae3c1daa7ef9c5365f2a4d7ae8addbfd38e8a8375380d91ce48",
+      "bytes": 295070,
+      "sha256": "82664f945765051e66a7acc80b1f9c4ba589003b2741426920a77216ca08070c",
       "mode": "100644"
     },
     {
@@ -12676,8 +12688,8 @@
     },
     {
       "path": "docs/DISTRIBUTION-VERIFICATION.md",
-      "bytes": 1164,
-      "sha256": "06faaa4e42608ed7616e83cb96afa4550b86d362d5b6a0e8bf4878614251de1b",
+      "bytes": 1775,
+      "sha256": "6b19fde85e1e43f42555efb75005e0f7a362ce85111d6804d509a93534cdc319",
       "mode": "100644"
     },
     {
@@ -13162,8 +13174,8 @@
     },
     {
       "path": "scripts/inventory-licenses.mjs",
-      "bytes": 11142,
-      "sha256": "25b9d382d364a8562c907e0469bd837f21d8687709b993a40609177fabaa52ac",
+      "bytes": 11193,
+      "sha256": "c9d1c4e52d6ef53b115bc1084d18e9ec05d4afd50491d884fe12d454fc988ecd",
       "mode": "100644"
     },
     {

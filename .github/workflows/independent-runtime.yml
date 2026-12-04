@@ -40,6 +40,7 @@ jobs:
             pnpm install --frozen-lockfile
             pnpm run build
           )
+          pnpm --filter @workspace/api-server exec playwright install --with-deps chromium
           echo "FS_RUNTIME_FIXTURE=$fixture" >> "$GITHUB_ENV"
       - name: Isolated PostgreSQL runtime, upgrade and restore
         shell: bash
@@ -132,6 +133,7 @@ jobs:
           migrate "$WORKSPACE"
           start_app "$WORKSPACE"
           node "$WORKSPACE/artifacts/api-server/tests/integration/independent-runtime.mjs" upgrade
+          node "$WORKSPACE/artifacts/api-server/tests/integration/public-browser-a11y.mjs"
           stop_app
           node "$WORKSPACE/artifacts/api-server/dist/operations-cli.mjs" backup
           bundle="$(find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d | head -1)"
@@ -146,4 +148,4 @@ jobs:
           test "$(psql -XAt -c "SELECT status FROM jobs WHERE id='fixture-maintenance'")" = completed
           echo "Independent v0.1.0 upgrade and populated restore fixture passed."
           SH
-          sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env -i PATH="$2" FIXTURE="$3" WORKSPACE="$4" PG_BIN="$5" GITHUB_ACTIONS=true bash "$3/run.sh"' _ "$(id -un)" "$PATH" "$FS_RUNTIME_FIXTURE" "$GITHUB_WORKSPACE" "$pg_bin"
+          sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env -i PATH="$2" FIXTURE="$3" WORKSPACE="$4" PG_BIN="$5" PLAYWRIGHT_BROWSERS_PATH="$6" GITHUB_ACTIONS=true bash "$3/run.sh"' _ "$(id -un)" "$PATH" "$FS_RUNTIME_FIXTURE" "$GITHUB_WORKSPACE" "$pg_bin" "$HOME/.cache/ms-playwright"

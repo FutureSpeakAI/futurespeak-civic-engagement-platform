@@ -67,7 +67,7 @@ async function pinnedNotices(metadata){
 async function legalFiles(directory,depth=0){
   const result=[];
   for(const item of await readdir(directory,{withFileTypes:true})){
-    if(item.isFile()&&legalName.test(item.name))result.push(resolve(directory,item.name));
+    if(item.isFile()&&legalName.test(item.name)&&!/\.(?:js|mjs|cjs|ts|map|wasm)$/i.test(item.name))result.push(resolve(directory,item.name));
     else if(item.isDirectory()&&depth<8&&!["node_modules",".git"].includes(item.name)){
       result.push(...await legalFiles(resolve(directory,item.name),depth+1));
     }

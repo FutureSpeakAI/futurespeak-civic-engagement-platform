@@ -16,10 +16,9 @@ availability of optional providers. See [licensing and attribution](docs/LICENSE
 See [release verification scope](docs/RELEASE-VERIFICATION.md) for the shipped
 read-only checker, separately executed integration scope and explicit exclusions.
 Historical private-candidate results are not fresh execution of this package.
-The included Docker/Compose recipe is **experimental and unverified for this
-release**. A preceding candidate's build reached image export before exceeding
-its build environment's storage quota. That was not a runtime test of this
-revised recipe; do not promote earlier container results to this release.
+The included Docker/Compose recipe remains experimental until its exact-candidate
+isolated runtime checks pass. See Actions for current verification; container
+build, startup, persistence and recovery are distinct assertions.
 
 1. Read the [support and storage limits](docs/STORAGE.md), especially membership evidence.
 2. Follow [quickstart](docs/QUICKSTART.md) and [installation](docs/INSTALLATION.md).
