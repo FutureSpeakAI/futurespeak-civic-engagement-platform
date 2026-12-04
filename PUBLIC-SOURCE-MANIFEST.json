@@ -6,8 +6,8 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "95285e7397ea58cd6130624fffbbafcb3c7e948bed7d41e2ae5fe0c4e6671973",
-      "files": 211
+      "sha256": "c57e5dfdea004e16ddcdcc693ae2e455b180968ebc2ffe7eca4e9542a7c1d993",
+      "files": 212
     },
     "dependencies": {
       "sha256": "4f376ba85c2f4bfb46cd8ca5cd5aed638eff744bf2e13c31ee3c7ecc2daf8c69",
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "f55ce48c7cbf36601bb0c0ee70506ad921fd58fd2102ec883c679147d67c0d93",
+  "treeContentSha256": "beafbab23433833a4446ac0e103cc6fc5e915b59623f509ec04aa5e4b892d585",
   "files": [
     {
       "path": ".dockerignore",
@@ -11751,6 +11751,12 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/src/platform/restricted-evidence-local.ts",
+      "bytes": 8737,
+      "sha256": "a8d492c75425c82abd05e1044672d8c07bd8688ea46160e42cebcc587a238652",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/src/platform/routes.ts",
       "bytes": 18295,
       "sha256": "8ec6e2fd04925cd7a560495aa25e5fc0609f3c47e42abebb2af3fd6dd791c1e7",
@@ -11814,6 +11820,12 @@
       "path": "artifacts/api-server/tests/release-contracts.test.ts",
       "bytes": 3055,
       "sha256": "8754a99005d1929d80a13d2e6b4092b25e3e91f3202ad2455c306f76b892a00c",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/restricted-evidence-local.test.ts",
+      "bytes": 7176,
+      "sha256": "cecddac5bfb43f1eb9fca6584e2d3f1506e1d105109a644996d0d2e2cd6ed290",
       "mode": "100644"
     },
     {
@@ -12588,6 +12600,12 @@
       "path": "docs/RELEASE-VERIFICATION.md",
       "bytes": 3679,
       "sha256": "18f7ba04c3f47117c9aba4dda8f9692c8540c1ee27bc4247068ff688e5aad541",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/RESTRICTED-EVIDENCE-FOUNDATION.md",
+      "bytes": 4326,
+      "sha256": "c54d4ca762690777d3c2f1396804d2d7589c043eb727f5ef7e33eef9e0c23668",
       "mode": "100644"
     },
     {
