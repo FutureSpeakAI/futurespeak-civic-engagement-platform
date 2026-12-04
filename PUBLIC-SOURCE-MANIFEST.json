@@ -6,8 +6,8 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "53c72ad05697b1a836048d8119596ff23a98b6375d694504777590bd9fd2f5f2",
-      "files": 219
+      "sha256": "2f6a1f90b7f9bd1e1efa9ced7c145638ee93560889ee1d5626b9a06b47fccfc5",
+      "files": 220
     },
     "dependencies": {
       "sha256": "4f376ba85c2f4bfb46cd8ca5cd5aed638eff744bf2e13c31ee3c7ecc2daf8c69",
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "e757a95cd78c6b0bf5066dd733a3d33a5eb9514bcd5ad9de186aeaaeeec13b7f",
+  "treeContentSha256": "55b1605f4e24cceca48ce491b1268900106b2101c29a65ca43348e7d44d6825d",
   "files": [
     {
       "path": ".dockerignore",
@@ -76,8 +76,8 @@
     },
     {
       "path": ".github/workflows/portable-membership.yml",
-      "bytes": 8163,
-      "sha256": "55fb1427a6c0a0c717e5a88c6dee7c20e39e0884ab07ad51bca8ce2945daede6",
+      "bytes": 8199,
+      "sha256": "0872a5b98771ada8afbdaa8c7e78081699c7f425ecddcd60193338eb474302aa",
       "mode": "100644"
     },
     {
@@ -11805,6 +11805,12 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/src/platform/restricted-evidence-bound-backup.ts",
+      "bytes": 7735,
+      "sha256": "7c6c327f34d995149eb1e1c5347afb7c51edf94c1e2201010f4e71eae91ddde2",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/src/platform/restricted-evidence-configuration.ts",
       "bytes": 4343,
       "sha256": "53bca7f6b26db7af77ca0df1572cca0bde89fc171d244430815f77bb7de4406b",
@@ -11914,8 +11920,8 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/portable-membership.mjs",
-      "bytes": 15496,
-      "sha256": "c655301c80f908f41cf6709677bbdc93f975d4f07da6ca5113eeeb8e1f9760c6",
+      "bytes": 21393,
+      "sha256": "322c28cf273889fdd03907f7663795c07546f617d8d5da1f7b7323155fa92b49",
       "mode": "100644"
     },
     {
@@ -11934,6 +11940,12 @@
       "path": "artifacts/api-server/tests/release-contracts.test.ts",
       "bytes": 3055,
       "sha256": "8754a99005d1929d80a13d2e6b4092b25e3e91f3202ad2455c306f76b892a00c",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/restricted-evidence-bound-backup.test.ts",
+      "bytes": 4063,
+      "sha256": "f9d2b84e275fbbc9d77f71fceb77db82fde6b5ae84301420c4a7861a3e8d99ca",
       "mode": "100644"
     },
     {
@@ -12672,6 +12684,12 @@
       "path": "docs/ARCHITECTURE.md",
       "bytes": 9293,
       "sha256": "40ea4b2e6c63eb91c590dc8585ada00878662c5e1ec4e178caa40119ab545a7a",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/BOUND-EVIDENCE-BACKUP.md",
+      "bytes": 1798,
+      "sha256": "de74e915b0238fbefe2b3ee1d53e5bfa6ed42cb1e47d3c70e6482fc29133aa08",
       "mode": "100644"
     },
     {

@@ -83,6 +83,7 @@ jobs:
           test "$(stat -c %u "$PGHOST/.s.PGSQL.55432")" = "$(id -u)"
           test "$(stat -c %a "$PGHOST")" = 700
           createdb eligibility
+          createdb portable_restore
           export NODE_ENV=test ELIGIBILITY_SYNTHETIC_FIXTURE=disposable-unix APP_URL=http://127.0.0.1:3000 PORT=3000 BASE_PATH=/ WORKER_IN_WEB=false
           export ALLOW_EXTERNAL_DELIVERY=false ALLOW_PAYMENTS=false REQUIRE_EMAIL_VERIFICATION=false
           export BETTER_AUTH_SECRET="$(openssl rand -hex 32)" OWNER_SETUP_SECRET="$(openssl rand -hex 32)"
