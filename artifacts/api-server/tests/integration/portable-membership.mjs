@@ -33,7 +33,19 @@ class Browser {
     const headers={origin};
     if(this.jar.size)headers.cookie=[...this.jar].map(([k,v])=>k+"="+v).join("; ");
     if(body!==undefined||raw!==undefined)headers["content-type"]=type;
-    const response=await fetch(origin+path,{method,headers,body:raw??(body===undefined?undefined:JSON.stringify(body)),redirect:"error",signal:AbortSignal.timeout(10000)});
+    const send=()=>fetch(origin+path,{method,headers,body:raw??(body===undefined?undefined:JSON.stringify(body)),redirect:"error",signal:AbortSignal.timeout(10000)});
+    let response=await send();
+    // Four fixture identities share a single loopback IP. Exercise the real
+    // limit and honor its cooldown; do not bypass, reset or relax the limiter.
+    if(response.status===429&&label==="sign-in"){
+      const seconds=Number(response.headers.get("retry-after")||"60");
+      assert.ok(Number.isFinite(seconds)&&seconds>=0&&seconds<=120,"unexpected sign-in cooldown");
+      await response.body?.cancel();
+      console.log("Synthetic sign-in rate limit observed; honoring cooldown.");
+      await new Promise(r=>setTimeout(r,Math.max(seconds+1,12)*1000));
+      await ownsListener(pid,port);
+      response=await send();
+    }
     for(const line of response.headers.getSetCookie()){
       const first=line.split(";")[0],at=first.indexOf("=");
       if(at<1)continue;

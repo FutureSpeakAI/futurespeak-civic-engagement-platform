@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "3bcf973d2f38c099940c0b85d319b809cea4656242ba69fb0daceecd7b7399fd",
+  "treeContentSha256": "110d0e6840ca7d47879fcdbc8cbd066452b7c6f5e9d74a43f7e5e0708b152256",
   "files": [
     {
       "path": ".dockerignore",
@@ -11878,8 +11878,8 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/portable-membership.mjs",
-      "bytes": 11710,
-      "sha256": "70c0f71d99409c525d2df80d8b5d65522fdce38034f37ee5c45667568b2c73d4",
+      "bytes": 12371,
+      "sha256": "30141e5b1113337cb0591f6b473ddcd614c75a236846c6dd18fe92a39f1360b6",
       "mode": "100644"
     },
     {
