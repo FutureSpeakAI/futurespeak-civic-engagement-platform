@@ -6,8 +6,8 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "c57e5dfdea004e16ddcdcc693ae2e455b180968ebc2ffe7eca4e9542a7c1d993",
-      "files": 212
+      "sha256": "48332cdeda1ffc5b9e9477c6b972b50134870dcbf28988b0ddf1087a0cc06f4d",
+      "files": 214
     },
     "dependencies": {
       "sha256": "4f376ba85c2f4bfb46cd8ca5cd5aed638eff744bf2e13c31ee3c7ecc2daf8c69",
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "01da5b71ce10b4b806bb0c7a03c0ad866b25400348734eb933fdca7206cf57cc",
+  "treeContentSha256": "d82f338310067246ec924131c3b76e64206cd93e8ce7035617440445134756a6",
   "files": [
     {
       "path": ".dockerignore",
@@ -11757,9 +11757,21 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/src/platform/restricted-evidence-core.ts",
+      "bytes": 4929,
+      "sha256": "8231595f084a5d3ee51bd065a9e0f08ad1949bfad718abc21747a184be20a23a",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/src/platform/restricted-evidence-local.ts",
-      "bytes": 8737,
-      "sha256": "a8d492c75425c82abd05e1044672d8c07bd8688ea46160e42cebcc587a238652",
+      "bytes": 4970,
+      "sha256": "0530c40d9759bddf67437b9216f076aa731cae3673c8511816b7132ede4f3633",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restricted-evidence-s3.ts",
+      "bytes": 4315,
+      "sha256": "ffa340a3974bc8d0dc483819fc87f1392f2a75c508a783326f532fd165789b0f",
       "mode": "100644"
     },
     {
@@ -11832,6 +11844,12 @@
       "path": "artifacts/api-server/tests/restricted-evidence-local.test.ts",
       "bytes": 7176,
       "sha256": "cecddac5bfb43f1eb9fca6584e2d3f1506e1d105109a644996d0d2e2cd6ed290",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/restricted-evidence-s3.test.ts",
+      "bytes": 9513,
+      "sha256": "531abc66403f33d673ccd6610ed5d5400a726f40f16b61d2a9a65cb93b89fcdb",
       "mode": "100644"
     },
     {
@@ -12610,8 +12628,14 @@
     },
     {
       "path": "docs/RESTRICTED-EVIDENCE-FOUNDATION.md",
-      "bytes": 4326,
-      "sha256": "c54d4ca762690777d3c2f1396804d2d7589c043eb727f5ef7e33eef9e0c23668",
+      "bytes": 4445,
+      "sha256": "9407b82c3383150e5d0de49f93e4dce39bf679330aaa0254285f8d1e22b559b1",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/RESTRICTED-EVIDENCE-S3.md",
+      "bytes": 2609,
+      "sha256": "a4423773b4dcc8d2072ad0336774ba043525418478350621053dc7df90f3ec86",
       "mode": "100644"
     },
     {

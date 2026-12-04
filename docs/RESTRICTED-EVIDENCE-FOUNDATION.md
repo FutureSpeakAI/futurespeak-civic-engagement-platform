@@ -60,7 +60,7 @@ and repeated all 10 as an unprivileged Linux user (nobody); both runs had
 10 passes, 0 failures, 0 skipped. This is not the full supported Node 24
 workspace build or integration suite.
 
-Tested Git blob identities (verify against candidate tree):
+Initial milestone tested Git blob identities at commit 8c7db0f6125f60b5b9f214001545c9206b2c0fd6 (before the shared codec refactor):
 - artifacts/api-server/src/platform/restricted-evidence-local.ts:
   a3af10c1bfc39f1b780e708bdab27638101274ca
 - artifacts/api-server/tests/restricted-evidence-local.test.ts:
@@ -69,7 +69,8 @@ Tested Git blob identities (verify against candidate tree):
 Tests cover envelope authentication, key changes and missing keys,
 concurrent immutability/deletion, ciphertext substitution and tampering,
 size boundaries, file modes, symlink rejection and invalid identifiers.
-The existing intake lock remains closed. A03/A04 are NOT passed: S3,
+The existing intake lock remains closed. A03/A04 are NOT passed:
 application authorization, retention, cross-namespace recovery, and
-provider/crash behavior still require work. Source manifest regeneration
-and the full supported workspace suite are required before merge/release.
+provider/crash behavior still require work. See the later
+[experimental S3 adapter](RESTRICTED-EVIDENCE-S3.md) for its separate scope.
+Full release acceptance remains required before merge/release.
