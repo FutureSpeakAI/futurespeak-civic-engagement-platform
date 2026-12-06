@@ -31,7 +31,7 @@ remains for legacy keys. The ordinary operator backup explicitly refuses
 live portable references until its DB checkpoint and authenticated
 encrypted recovery workflow are integrated; do not publish a partial
 backup as verified. Physical backup purge, durable latest-ledger storage,
-generic policy/UI redesign and production key-management approvals remain
+whole-installation recovery orchestration and production key-management approvals remain
 separate gates. No private installation migration or real intake is
 authorized by this work.
 
@@ -41,4 +41,21 @@ review queues and inspect queries are session-identity scoped. The local
 browser fixture serves the exact built static assets with actual same-origin
 API calls and the synthetic identities' real authentication cookies. No API
 responses are mocked. This is still not a production intake or real-data review
-interface; ordinary writes remain guarded and no policy thresholds changed.
+interface; ordinary writes remain guarded.
+
+The [generic membership policy](MEMBERSHIP-POLICY.md) provides configurable
+qualifying events, group/jurisdiction labels, effective dates and re-verification
+intervals. Existing policies retain their meaning. The extended fixture drives
+the owner editor and applicant event selection through actual APIs, checks
+issuer constraints and refusal of unnecessary evidence, and verifies that an
+already-approved session loses eligibility when its review expires or its
+policy is superseded. These checks never enable ordinary-runtime intake.
+
+The [streaming recovery](BOUND-EVIDENCE-BACKUP.md) fixture uses actual exported
+PostgreSQL snapshots and pg_dump/pg_restore streams. A second quarantined DB
+covers live, expired, pending, deleted and orphaned evidence together, including
+all metadata references and durable tombstones. Every namespace is distinct;
+no restored web/worker is started. Historical preview grants and sessions are
+revoked, active contact permissions suspended, queued external work quarantined,
+and the restored community closed. These are acceptance scenarios executed by
+CI, not proof that a particular operator has completed a production drill.

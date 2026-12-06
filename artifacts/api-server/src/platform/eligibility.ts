@@ -4,6 +4,7 @@ import type {PoolClient} from "pg";
 import {actor,requireActor,privileged,type Actor} from "./auth";
 import {query,transaction,assert,audit,uid,throttle} from "./database";
 import {currentEligibilityPolicy,eligibilityRules} from "./eligibility-policy";
+import {qualifyingEventForClaim,applicationMeetsPolicy,eligibilityValidUntil} from "./eligibility-policy-rules";
 import {eligibilityStore} from "./eligibility-storage";
 import {assertEligibilityIntake, isolatedEligibilityFixture, intakeUnavailable} from "./eligibility-intake";
 import {GetEligibilityEvidenceParams} from "@workspace/api-zod";
@@ -15,19 +16,26 @@ const reasons={
   accepted:"The supplied evidence documents this requirement.",
   missing:"Required evidence is missing or unreadable.",
   participation:"The record does not document participation under the configured eligibility policy.",
-  residency:"The record does not establish current residence within the municipal city limits.",
+  residency:"The record does not establish current residence within the policy's configured jurisdiction.",
   mismatch:"The supplied records need clarification to establish that they concern the applicant.",
   redaction:"Please redact unrelated history, identifiers and sensitive details, then resubmit.",
   policy:"The policy changed. Review the new policy and submit a new application.",
 };
 export {reasons as eligibilityReasons};
-const safeApplication=(a:any)=>a?{
+const safeApplication=(a:any,policy?:Awaited<ReturnType<typeof currentEligibilityPolicy>>)=>a?{
   id:a.id,policyVersion:a.policy_version,electionYear:a.election_year,electionType:a.election_type,jurisdiction:a.jurisdiction,
+  qualifyingEventId:a.qualifying_event_id??null,
+  qualifyingEventLabel:policy&&policy.version===a.policy_version?policy.rules.qualifyingEvents.find(e=>e.id===a.qualifying_event_id)?.label??null:null,
+  validUntil:policy&&policy.version===a.policy_version?eligibilityValidUntil(policy.rules,a.reviewed_at):null,
+  eligibilityCurrent:!!policy&&applicationMeetsPolicy(a,policy.version,policy.rules,policy.checked_at),
   status:a.status,participation:a.participation,residency:a.residency,
   participationReason:a.participation_reason,residencyReason:a.residency_reason,
   reviewedAt:a.reviewed_at,expiresAt:a.expires_at,revision:a.revision,
 }:null;
 const mutable=(a:any)=>["draft","submitted"].includes(a.status);
+function activePolicy(policy:Awaited<ReturnType<typeof currentEligibilityPolicy>>){
+  assert(policy.active,409,"This eligibility policy is not currently effective. Intake and admission are unavailable.");
+}
 async function application(id:string,c?:PoolClient){
   const [a]=await query("SELECT * FROM eligibility_applications WHERE id=$1 FOR UPDATE",[id],c);
   assert(a,404,"Application not found.");return a;
@@ -133,30 +141,30 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
   await expireEligibilitySources();
   if(operation==="mine"){
     const [a]=await query("SELECT * FROM eligibility_applications WHERE user_id=$1 ORDER BY created_at DESC LIMIT 1",[who.id]);
-    return {ok:true,data:{policy,retention,reasons,emailVerified:who.emailVerified,application:safeApplication(a),sources:a?await sources(a.id):[],
+    return {ok:true,data:{policy,retention,reasons,emailVerified:who.emailVerified,application:safeApplication(a,policy),sources:a?await sources(a.id):[],
       appeals:a?await query("SELECT id,reason,state,requested_at,resolved_at FROM eligibility_review_appeals WHERE application_id=$1",[a.id]):[]}};
   }
   if(operation==="start"){
     await applicant(who);
-    const input=z.object({policyVersion:z.number().int(),electionYear:z.number().int().optional(),electionType:z.enum(["primary","runoff"]).optional(),
+    const input=z.object({policyVersion:z.number().int(),qualifyingEventId:z.string().min(1).max(64).optional(),electionYear:z.number().int().optional(),electionType:z.enum(["primary","runoff"]).optional(),
       party:z.string().trim().min(2).max(100).optional(),actualParticipation:z.literal(true).optional(),consent:z.literal(true),
       ownRecords:z.literal(true),redacted:z.literal(true),jurisdiction:z.string().trim().min(2).max(100).optional()}).strict().parse(value);
     assert(input.policyVersion===policy.version,409,"The eligibility policy changed. Read it before applying.");
-    if(policy.rules.participationRequired){
-      assert(input.electionYear&&policy.rules.years.includes(input.electionYear),400,"That election cycle does not qualify under this policy.");
-      assert(input.electionType&&input.party===policy.rules.party&&input.actualParticipation&&input.jurisdiction,400,"Identify participation matching the configured policy and jurisdiction.");
-    }
+    activePolicy(policy);
+    let event:ReturnType<typeof qualifyingEventForClaim>=null;
+    try{event=qualifyingEventForClaim(policy.rules,input);}catch(error){assert(false,400,(error as Error).message);}
     await throttle(`eligibility-start:${who.id}`,8,86400);
     const applicationId=uid();
     await transaction(async c=>{
       const lockedPolicy=await currentEligibilityPolicy(c,true);
       assert(lockedPolicy.version===input.policyVersion,409,"Policy changed. Read the current requirements.");
+      activePolicy(lockedPolicy);
       // A membership-row lock serializes starts, review, withdrawal and approval.
       await query("SELECT user_id FROM membership WHERE user_id=$1 FOR UPDATE",[who.id],c);
       const live=await query("SELECT id FROM eligibility_applications WHERE user_id=$1 AND status IN('draft','submitted')",[who.id],c);
       assert(!live.length,409,"An application is already active. Withdraw it before starting another.");
-      await query(`INSERT INTO eligibility_applications(id,user_id,policy_version,election_year,election_type,jurisdiction)
-        VALUES($1,$2,$3,$4,$5,$6)`,[applicationId,who.id,policy.version,policy.rules.participationRequired?input.electionYear:null,policy.rules.participationRequired?input.electionType:null,policy.rules.participationRequired?input.jurisdiction:""],c);
+      await query(`INSERT INTO eligibility_applications(id,user_id,policy_version,election_year,election_type,jurisdiction,qualifying_event_id)
+        VALUES($1,$2,$3,$4,$5,$6,$7)`,[applicationId,who.id,policy.version,event?.legacyElection?.year??null,event?.legacyElection?.type??null,event?input.jurisdiction:"",event?.id??null],c);
       await query("UPDATE membership SET access_approval='pending' WHERE user_id=$1",[who.id],c);
       await audit(who.id,"eligibility-consented",applicationId,{policyVersion:policy.version},c);
     });
@@ -170,6 +178,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
     if(portable)await portableStore();
     await transaction(async c=>{
       const lockedPolicy=await currentEligibilityPolicy(c,true);
+      activePolicy(lockedPolicy);
       const a=await application(id,c);assert(a.user_id===who.id,404,"Application not found.");
       assert(a.status==="draft"&&new Date(a.expires_at)>new Date(),409,"This application cannot receive evidence.");
       assert(a.policy_version===lockedPolicy.version,409,"The policy changed. Withdraw and apply under the current policy.");
@@ -191,6 +200,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
       const [s]=await query("SELECT * FROM eligibility_sources WHERE id=$1 AND application_id=$2 FOR UPDATE",[z.string().uuid().parse(value.sourceId),id],c);
       assert(s,409,"Pending evidence not found.");
       const lockedPolicy=await currentEligibilityPolicy(c,true);
+      activePolicy(lockedPolicy);
       assert(a.policy_version===lockedPolicy.version,409,"The policy changed. Withdraw and apply again.");
       if(portableKey(s.staging_key)){
         assert(s.state==="ready"&&s.object_key===sealedKey(s.staging_key),409,"Complete the authenticated upload first.");
@@ -216,6 +226,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
         await query("UPDATE eligibility_applications SET status='withdrawn',revision=revision+1 WHERE id=$1",[id],c);
         await query("UPDATE membership SET access_approval='pending' WHERE user_id=$1",[who.id],c);
       }else{
+        activePolicy(lockedPolicy);
         assert(a.status==="draft"&&a.policy_version===lockedPolicy.version&&new Date(a.expires_at)>new Date(),409,"Application is expired or the policy changed. Withdraw and apply under the current policy.");
         const files=await sources(id,c);
         for(const kind of ["participation","residency"] as const)
@@ -290,7 +301,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
       WHERE EXISTS(SELECT 1 FROM eligibility_review_assignments r WHERE r.application_id=a.id AND r.reviewer_id=$1 AND r.revoked_at IS NULL)
       AND NOT EXISTS(SELECT 1 FROM eligibility_applications newer WHERE newer.user_id=a.user_id AND newer.created_at>a.created_at)
       ORDER BY a.created_at DESC LIMIT 100`,[who.id]);
-    return {ok:true,data:{policy,retention,reasons,items:items.map(a=>({...safeApplication(a),applicantId:a.user_id}))}};
+    return {ok:true,data:{policy,retention,reasons,items:items.map(a=>({...safeApplication(a,policy),applicantId:a.user_id}))}};
   }
   if(operation==="inspect"){
     return transaction(async c=>{
@@ -300,7 +311,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
         FROM eligibility_review_appeals r JOIN eligibility_review_decisions d ON d.id=r.decision_id
         JOIN eligibility_applications a ON a.id=r.application_id WHERE r.application_id=$1`,[id,who.id],c);
       await audit(who.id,"eligibility-inspected",id,{},c);
-      return {ok:true,data:{application:safeApplication(a),sources:await sources(id,c),appeals,policy,reasons}};
+      return {ok:true,data:{application:safeApplication(a,policy),sources:await sources(id,c),appeals,policy,reasons}};
     });
   }
   if(operation==="review"){
@@ -308,6 +319,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
       participationReason:z.enum(["accepted","missing","participation","mismatch","redaction","policy"]),residencyReason:z.enum(["accepted","missing","residency","mismatch","redaction","policy"])}).strict().parse(value);
     await transaction(async c=>{
       const lockedPolicy=await currentEligibilityPolicy(c,true);
+      activePolicy(lockedPolicy);
       const [target]=await query("SELECT user_id FROM eligibility_applications WHERE id=$1",[id],c);
       assert(target&&target.user_id!==who.id,403,"Review another applicant's records; self-review is not allowed.");
       const [member]=await query('SELECT m.*,u."emailVerified" FROM membership m JOIN "user" u ON u.id=m.user_id WHERE m.user_id=$1 FOR UPDATE OF m',[target.user_id],c);
@@ -321,6 +333,9 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
           assert(files.some(s=>s.category===kind&&s.state==="ready"),409,"Acceptance requires supplied evidence, not a declaration.");
       }
       const status=v.participation==="denied"||v.residency==="denied"?"denied":v.participation==="correction"||v.residency==="correction"?"correction":"accepted";
+      if(status==="accepted")assert(applicationMeetsPolicy({...a,status,reviewer:who.id,reviewed_at:lockedPolicy.checked_at,
+        participation:v.participation,residency:v.residency},lockedPolicy.version,lockedPolicy.rules,lockedPolicy.checked_at),
+        409,"The application's qualifying event or current policy requirements are not satisfied.");
       await erase(a,c);
       await query("INSERT INTO eligibility_review_decisions(id,application_id,application_revision,policy_version,reviewer_id,decision,reason_codes) VALUES($1,$2,$3,$4,$5,$6,$7)",
         [uid(),id,a.revision,a.policy_version,who.id,status,JSON.stringify({participation:v.participationReason,residency:v.residencyReason})],c);
@@ -367,6 +382,7 @@ eligibilityRouter.put("/eligibility/evidence-upload/:id",async(req,res)=>{
     const current=await applicant(await actor(req));assert(current.id===who.id,403,"The upload session changed.");
     await transaction(async c=>{
       const policy=await currentEligibilityPolicy(c,true),a=await application(initial.application_id,c);
+      activePolicy(policy);
       assert(a.user_id===current.id&&a.status==="draft"&&a.policy_version===policy.version&&new Date(a.expires_at)>new Date(),409,"This application cannot receive evidence.");
       const [s]=await query("SELECT * FROM eligibility_sources WHERE id=$1 AND application_id=$2 FOR UPDATE",[sourceId,a.id],c);
       assert(s&&s.staging_key===initial.staging_key&&["pending","ready"].includes(s.state)&&new Date(s.upload_expires_at)>new Date(),409,"Upload is no longer available.");

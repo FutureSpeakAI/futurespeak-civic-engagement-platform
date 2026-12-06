@@ -6,23 +6,23 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "0f9e7889a687a512808f1fb50950b4894aec7c18f51dae74c700e9e7aeb7672d",
-      "files": 220
+      "sha256": "030eb07b3421d8d9dd3a5871cff915c39f7a0fee8a151b9557f47037cb11699a",
+      "files": 224
     },
     "dependencies": {
       "sha256": "4f376ba85c2f4bfb46cd8ca5cd5aed638eff744bf2e13c31ee3c7ecc2daf8c69",
       "files": 10
     },
     "migrations": {
-      "sha256": "f806e5193e34b99cf21456c3cb24ed847b81008f96ce92392377c657cf2df77f",
-      "files": 32
+      "sha256": "9f08691c31d808d6b53d9713c518d32964eaddbf6edde8925777386b41dd5f3d",
+      "files": 33
     },
     "configuration": {
       "sha256": "768ca2f7a47603307d8b4a57dcf7b485907ae213c75432076892523b46dc884f",
       "files": 16
     },
     "helpers": {
-      "sha256": "f682716dfdf37cd1eac7638d0654929fc9739cc87ab443dcb213d84593ea2bf1",
+      "sha256": "5b2e8b790d957edbbc2021d6b9d96a2b7c30da66f15addf75d797bbba8251cec",
       "files": 19
     },
     "assets": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "4106c7ee856458bfa4bec0c92bd8f13a0850a1c4d9908188d23247b59e684c5f",
+  "treeContentSha256": "42d77f6389132a9c7b786c5ccc0d79f558abce80d9edd856fa9b1e9b4b034d98",
   "files": [
     {
       "path": ".dockerignore",
@@ -76,8 +76,8 @@
     },
     {
       "path": ".github/workflows/portable-membership.yml",
-      "bytes": 8386,
-      "sha256": "978791c4f259fddff5566aa9b7c6cb9c72236fc21c6c04f51fa5e31c23055f8a",
+      "bytes": 8421,
+      "sha256": "c3e1b93eca5e6f1fe08caa0a2fc1796ca6ad047cc3fc96a7b1fae756a85a18d5",
       "mode": "100644"
     },
     {
@@ -11469,6 +11469,12 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/migrations/033-generic-eligibility-policy.sql",
+      "bytes": 483,
+      "sha256": "ccb3c4343591276caa4287f880b0cac97c464f562cbb73b82104effc32371ca9",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/package.json",
       "bytes": 1658,
       "sha256": "4182c522b416c637886c966785b08fb4a91444542e91a4128abd29aa998a2585",
@@ -11506,8 +11512,8 @@
     },
     {
       "path": "artifacts/api-server/src/operations-cli.ts",
-      "bytes": 16452,
-      "sha256": "231f77fecd0f93b5f51d42002ca6b1b4031c8c8cf70d266171964a6e12f98f6b",
+      "bytes": 14931,
+      "sha256": "0639d98aca6bf1d12bda35cf2aa0c8d2c6ced87cc814af63be30053278bbaa03",
       "mode": "100644"
     },
     {
@@ -11595,9 +11601,15 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/src/platform/eligibility-policy-rules.ts",
+      "bytes": 7866,
+      "sha256": "9369dbcfc423f7d17154069fe87a552916a835bb7e3a8239b07be5fb05f000ba",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/src/platform/eligibility-policy.ts",
-      "bytes": 1755,
-      "sha256": "0a772cd13f7952b310a127381bb9359790aa68e7d356eee52fbd28c0328b89f0",
+      "bytes": 1917,
+      "sha256": "aed99234803b4d3235fb8150c2e497b24ec4b7038b6ac5e9abc871ddae33a8db",
       "mode": "100644"
     },
     {
@@ -11614,8 +11626,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/eligibility.ts",
-      "bytes": 30902,
-      "sha256": "20139b6eadeb6dc29186b95952fe638dfb53e8de8e1334134378af30e8e292d8",
+      "bytes": 32117,
+      "sha256": "fca4f62b28f37b8973e422d1bd954489a25c1e14fbc84559944ffa2a2a49bdac",
       "mode": "100644"
     },
     {
@@ -11788,8 +11800,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/preview-samples.ts",
-      "bytes": 9710,
-      "sha256": "e29f36c385113119bc31f894824895f00a723382dc6d512c3200eaa3d62e8181",
+      "bytes": 10292,
+      "sha256": "d4ac6994cf83b016f4e905ba236d38967c065c7197bfc6550d42af130a0ee267",
       "mode": "100644"
     },
     {
@@ -11802,6 +11814,12 @@
       "path": "artifacts/api-server/src/platform/public.ts",
       "bytes": 6550,
       "sha256": "4122231f86ab0099496d9b065376f7f29e0312d39d89c52bd44f75fe8e9855dd",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restored-database-quarantine.ts",
+      "bytes": 2688,
+      "sha256": "38bf880297ee330dc73c0de5fbb76793dc8780f24bc9eb50b20b806459d6a974",
       "mode": "100644"
     },
     {
@@ -11820,6 +11838,12 @@
       "path": "artifacts/api-server/src/platform/restricted-evidence-core.ts",
       "bytes": 5013,
       "sha256": "883f260587ec937a717c7d99ac7815430804e39962f8976391e1e441588fdfa7",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restricted-evidence-database-recovery.ts",
+      "bytes": 10771,
+      "sha256": "deec957878e5586d13746409a43d5cf8008d17f94fe960cfdceaf6c11f6c4158",
       "mode": "100644"
     },
     {
@@ -11850,6 +11874,12 @@
       "path": "artifacts/api-server/src/platform/restricted-evidence-s3.ts",
       "bytes": 4815,
       "sha256": "02505a12ffa87b66968e44688b23a1f79796f66c81d6738b267d9d30f96b44f4",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/restricted-evidence-stream-backup.ts",
+      "bytes": 19694,
+      "sha256": "a80b5c02cbbda9297daf212d5a3dfd0d159090677e8b11957bffcbcc60fc558e",
       "mode": "100644"
     },
     {
@@ -11913,15 +11943,39 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/tests/eligibility-policy.test.ts",
+      "bytes": 7101,
+      "sha256": "3ef57cb05db4df6ea5bde08fabf3205c1109b9b4ef9a3d1603e05d8446f0becc",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/integration/complete-evidence-recovery.mjs",
+      "bytes": 8293,
+      "sha256": "a30907b6f2571ae13319a444fa21fe9cb3c810b6f689da069168a165986ccd33",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/tests/integration/independent-runtime.mjs",
       "bytes": 9345,
       "sha256": "ec093a3c2cdcebc99c84e5ef8d649547f759b65bc692e653b9c0a796ca613521",
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/tests/integration/isolated-pg-streams.mjs",
+      "bytes": 2627,
+      "sha256": "805545ea93ce63239446aa65820bdb5e53323ed64d33c0cd1be92a82e90f7004",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/integration/neutral-policy.mjs",
+      "bytes": 9167,
+      "sha256": "1b54107ca57838bfae504c924836921c572c10d7e39c024ad11a6665ebebf6e8",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/tests/integration/portable-membership.mjs",
-      "bytes": 22940,
-      "sha256": "2c0f6133100f37cbe73e61b15fe018a2481b9515ee1a0aa19f9a134df65d903d",
+      "bytes": 22858,
+      "sha256": "8085958a55256ee8cc545c933fcd24133867fe122c2ae9e50477863696f05532",
       "mode": "100644"
     },
     {
@@ -11943,6 +11997,12 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/tests/isolated-pg-streams.test.ts",
+      "bytes": 2815,
+      "sha256": "dbe1df51afc6c3c7c48fc48a05c940189f46790ce1d853ebfdffaa3b3f64eaaa",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/tests/release-contracts.test.ts",
       "bytes": 3055,
       "sha256": "8754a99005d1929d80a13d2e6b4092b25e3e91f3202ad2455c306f76b892a00c",
@@ -11952,6 +12012,12 @@
       "path": "artifacts/api-server/tests/restricted-evidence-bound-backup.test.ts",
       "bytes": 4063,
       "sha256": "f9d2b84e275fbbc9d77f71fceb77db82fde6b5ae84301420c4a7861a3e8d99ca",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/restricted-evidence-database-recovery.test.ts",
+      "bytes": 4737,
+      "sha256": "67cb34287b4ddd861dd9fe43c827b91156bb10291ff1683e1ae07013fb014d9b",
       "mode": "100644"
     },
     {
@@ -11976,6 +12042,12 @@
       "path": "artifacts/api-server/tests/restricted-evidence-s3.test.ts",
       "bytes": 9513,
       "sha256": "531abc66403f33d673ccd6610ed5d5400a726f40f16b61d2a9a65cb93b89fcdb",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/restricted-evidence-stream-backup.test.ts",
+      "bytes": 12631,
+      "sha256": "c26335618edc7c563d654613bbc7d3de064bfe9ae038f77b6d266b69c7ee2ae1",
       "mode": "100644"
     },
     {
@@ -12526,8 +12598,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/lib/eligibility.ts",
-      "bytes": 5765,
-      "sha256": "ade2390fca84ec12322ac81fd8169882a9b1284bbe9327843adee97f3e66295d",
+      "bytes": 6254,
+      "sha256": "e2c8e0e5d2fe99645ea2ff89e229b3e7db9a511938b7d808dc8e761d2693bde3",
       "mode": "100644"
     },
     {
@@ -12610,14 +12682,14 @@
     },
     {
       "path": "artifacts/futurespeak/src/pages/eligibility-admin.tsx",
-      "bytes": 20452,
-      "sha256": "b8f3fc716808c369abb75bc5008b0c10f40b8a77c26863223745bb0c60accc0d",
+      "bytes": 26872,
+      "sha256": "d3c6cf54333691de64bf9cc01e11682bdb6ef6646f675784bcd8e3f442b2b55c",
       "mode": "100644"
     },
     {
       "path": "artifacts/futurespeak/src/pages/eligibility-applicant.tsx",
-      "bytes": 21309,
-      "sha256": "728dcddc39a20ee5a884e7aa748490a092d3dd97a7624c0e043e88e065d41c31",
+      "bytes": 21511,
+      "sha256": "e1020bf0fda1f7163f727e0a70cc50133f43bce5e547cc6f79cc3eb04e18eced",
       "mode": "100644"
     },
     {
@@ -12694,14 +12766,14 @@
     },
     {
       "path": "docs/BOUND-EVIDENCE-BACKUP.md",
-      "bytes": 1798,
-      "sha256": "de74e915b0238fbefe2b3ee1d53e5bfa6ed42cb1e47d3c70e6482fc29133aa08",
+      "bytes": 7569,
+      "sha256": "e7e687ed80bb898dda5e7fc7e27ebc22f55fff4be7dadf98037189995bddae7b",
       "mode": "100644"
     },
     {
       "path": "docs/CONFIGURATION.md",
-      "bytes": 3977,
-      "sha256": "16df0d69dbc148fa49a0e16ee7943ce1bc54d2d5f72ee6aab8ea3bf1a02632ee",
+      "bytes": 5070,
+      "sha256": "e08047d8b2f4e3ae1156a0c8ec161ffa1cf2e047f80cca6a0f5122e447d41408",
       "mode": "100644"
     },
     {
@@ -12735,6 +12807,12 @@
       "mode": "100644"
     },
     {
+      "path": "docs/MEMBERSHIP-POLICY.md",
+      "bytes": 6204,
+      "sha256": "749d00fdea04c6b4aead19c2e1108194b00b61a509b2eea94406f7ea845e3774",
+      "mode": "100644"
+    },
+    {
       "path": "docs/OPERATIONS.md",
       "bytes": 7502,
       "sha256": "57031d5572398c17227e5d60a3ad091f26fa13e55511d77c8e2a18bd92deb731",
@@ -12748,8 +12826,8 @@
     },
     {
       "path": "docs/PORTABLE-MEMBERSHIP-FIXTURE.md",
-      "bytes": 2734,
-      "sha256": "9c5bf38a0c4d8d366c265308289121a4eec9fc81f9706465aac70eb04f4cde6a",
+      "bytes": 3881,
+      "sha256": "9e65a0e9da5f3128a46215807a70d755fbe4ce08ee38d47d15ddf62dd0b22e20",
       "mode": "100644"
     },
     {
@@ -12766,8 +12844,8 @@
     },
     {
       "path": "docs/RELEASE-VERIFICATION.md",
-      "bytes": 3679,
-      "sha256": "18f7ba04c3f47117c9aba4dda8f9692c8540c1ee27bc4247068ff688e5aad541",
+      "bytes": 3983,
+      "sha256": "a61b70696b559f3a8116d91854fea3e25cbd415fe6703f2902445507ba29914a",
       "mode": "100644"
     },
     {
@@ -13168,8 +13246,8 @@
     },
     {
       "path": "scripts/configure-eligibility-policy.mts",
-      "bytes": 1661,
-      "sha256": "9ef324021e159571ae3b781269f39ab12250399ccf65aa2677aecb60e6f75d9a",
+      "bytes": 1544,
+      "sha256": "83c8cc99023d8fade9e9af372473ba5a3923592cb1156750761fe491b90586c3",
       "mode": "100644"
     },
     {

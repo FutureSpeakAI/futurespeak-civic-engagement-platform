@@ -4,11 +4,15 @@ import { useAct, useMe, mfaState } from '@/lib/fs';
 
 /* Contracts mirror api-server/src/platform/eligibility.ts exactly. */
 export type Decision = 'accepted' | 'denied' | 'correction';
-export type Rules = { years: number[]; participationRequired: boolean; residencyRequired: boolean; municipality: string; party: string };
-export type Policy = { version: number; rules: Rules };
+export type QualifyingEvent = { id: string; label: string; cycle: string | null; jurisdiction: string | null };
+export type Rules = { schemaVersion: 2; legacy: boolean; participationRequired: boolean; residencyRequired: boolean;
+  groupLabel: string; residencyJurisdiction: string; participationInstructions: string; residencyInstructions: string;
+  qualifyingEvents: QualifyingEvent[]; effectiveFrom: string | null; effectiveUntil: string | null; renewAfterDays: number | null };
+export type Policy = { version: number; rules: Rules; active: boolean };
 export type Retention = { accessDays: number; text: string; syntheticOnly: boolean; intakeAvailable: boolean; unavailableReason: string };
 export type Application = {
   id: string; policyVersion: number; electionYear: number | null; electionType: 'primary' | 'runoff' | null; jurisdiction: string;
+  qualifyingEventId: string | null; qualifyingEventLabel: string | null; validUntil: string | null; eligibilityCurrent: boolean;
   status: 'draft' | 'submitted' | 'accepted' | 'denied' | 'correction' | 'withdrawn' | 'expired';
   participation: Decision | 'pending' | null; residency: Decision | 'pending' | null; participationReason: string | null; residencyReason: string | null;
   reviewedAt: string | null; expiresAt: string | null; revision: number;

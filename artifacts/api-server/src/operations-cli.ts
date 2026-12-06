@@ -11,6 +11,7 @@ import {eligibilityStore} from "./platform/eligibility-storage";
 import {verifyDatabaseTarget} from "./platform/runtime-readiness";
 import {logger} from "./lib/logger";
 import {symmetricEncrypt} from "better-auth/crypto";
+import {quarantineRestoredDatabase} from "./platform/restored-database-quarantine";
 
 const exec=promisify(execute);
 const digest=(b:Buffer)=>createHash("sha256").update(b).digest("hex");
@@ -102,26 +103,15 @@ async function restore(){
   for(const item of manifest.runtimeFiles){let existing=false;try{await access(join(privateDirectory,item.file));existing=true;}catch{}assert(!existing,409,"Restore needs a separate empty private configuration directory.");}
   phase="restore-postgresql";
   await run(process.env.PG_RESTORE_BIN||"pg_restore",["--no-owner","--no-privileges","--exit-on-error","--dbname",toolEnv.PGDATABASE,join(directory,"database.dump")]);
-  // Remove reusable login/session proof, and quarantine pending deliveries before a worker starts.
-  await query('DELETE FROM mfa_sessions');await query('DELETE FROM "session"');await query('DELETE FROM verification');
   const revokedCodes=await symmetricEncrypt({key:process.env.BETTER_AUTH_SECRET||process.env.SESSION_SECRET!,data:"[]"});
-  await query('UPDATE "twoFactor" SET "backupCodes"=$1',[revokedCodes]);
-  // Snapshot consent may predate a withdrawal. Preserve history/participation,
-  // but never turn a restored old permission into a new external contact.
-  await query("UPDATE membership SET preferences=jsonb_set(coalesce(preferences,'{}'::jsonb),'{email}','false'::jsonb,true)");
-  const retainedUnsubscribes=await query("INSERT INTO newsletter_unsubscribe_tokens(token_hash,subscriber_id) SELECT token_hash,id FROM newsletter ON CONFLICT DO NOTHING RETURNING 1");
-  await query("UPDATE newsletter SET confirmed=false,confirmed_at=NULL,confirmation_requested_at=NULL,token_hash='restored-reconfirmation-required'");
-  await query("UPDATE commitments SET consent=false");
-  await query("UPDATE civic_reminders SET enabled=false,withdrawn_at=coalesce(withdrawn_at,now()),version=version+1");
-  await query("UPDATE jobs SET status='needs_review',locked_at=NULL,last_error='Restored work is quarantined. Reconcile provider evidence before explicitly resuming.',updated_at=now() WHERE type IN('mail','social','newsletter-dispatch','notification-digest') AND status NOT IN('sent','published','completed','cancelled')");
-  await query("UPDATE content SET status='needs_review',version=version+1 WHERE kind='social' AND status IN('queued','publishing')");
-  // Recovery is not launch authorization. Always reclose the restored
-  // installation, even when the historical backup recorded an open state.
-  await query(`UPDATE installation SET data=jsonb_set(
-    jsonb_set(data,'{canonicalUrl}',to_jsonb($1::text)),'{launch}',
-    coalesce(data->'launch','{}'::jsonb)||jsonb_build_object(
-      'state','closed','version',coalesce((data->'launch'->>'version')::int,1)+1,
-      'changedAt',now(),'changedBy',null)) WHERE id=1`,[new URL(process.env.APP_URL!).origin]);
+  const quarantineClient=await pool.connect();
+  let retainedUnsubscribes=0;
+  try{
+    await quarantineClient.query("BEGIN");
+    ({retainedUnsubscribes}=await quarantineRestoredDatabase(quarantineClient,{appUrl:new URL(process.env.APP_URL!).origin,revokedBackupCodes:revokedCodes}));
+    await quarantineClient.query("COMMIT");
+  }catch(error){await quarantineClient.query("ROLLBACK").catch(()=>{});throw error;}
+  finally{quarantineClient.release();}
   phase="restore-media-and-private-files";
   for(const item of manifest.media)await restoreMediaBytes(item,await readFile(join(directory,"media",item.file)));
   phase="restore-private-evidence";
@@ -143,7 +133,7 @@ async function restore(){
   phase="restore-private-files";
   if(manifest.runtimeFiles.length){await mkdir(privateDirectory,{recursive:true,mode:0o700});for(const item of manifest.runtimeFiles)await cp(join(directory,"runtime",item.file),join(privateDirectory,item.file),{force:false,errorOnExist:true});}
   const mismatches:string[]=[];
-  for(const [table,count] of Object.entries(manifest.tables)){if(["session","mfa_sessions","verification"].includes(table))continue;assert(/^[a-zA-Z0-9_]+$/.test(table),400,"Unsupported table name.");const [row]=await query(`SELECT count(*)::int AS n FROM "${table}"`);const expected=Number(count)+(table==="newsletter_unsubscribe_tokens"?retainedUnsubscribes.length:0);if(row.n!==expected)mismatches.push(table);}
+  for(const [table,count] of Object.entries(manifest.tables)){if(["session","mfa_sessions","verification"].includes(table))continue;assert(/^[a-zA-Z0-9_]+$/.test(table),400,"Unsupported table name.");const [row]=await query(`SELECT count(*)::int AS n FROM "${table}"`);const expected=Number(count)+(table==="newsletter_unsubscribe_tokens"?retainedUnsubscribes:0);if(row.n!==expected)mismatches.push(table);}
   if(mismatches.length)logger.error({tables:mismatches},"Restored table counts differed from the snapshot and documented security transformations. Keep the target isolated.");
   assert(!mismatches.length,500,"Restored row-count verification failed. Keep workers stopped and investigate the isolated target.");
   await evidence("restore","verified","Database counts/media/private-evidence checksums verified. Authentication artifacts revoked, external jobs quarantined and active contact permissions suspended pending fresh consent. Expired and unfinished evidence was not restored.",{backupId:manifest.id,media:manifest.media.length,eligibilitySources:(manifest.eligibilitySources||[]).filter((s:any)=>sourceRows.some(r=>r.id===s.id&&r.unexpired)).length,tables:manifest.tables});

@@ -40,7 +40,7 @@ export function EligibilityAdmin() {
               {q.data.items.length === 0 ? <Empty title="No applications" body="Only cases currently assigned to you appear here." /> : (
                 <ul className="divide-y divide-border">{q.data.items.map((a) => (
                   <li key={a.id}><button className={`w-full text-left py-3 px-2 flex flex-wrap gap-2 justify-between items-center ${sel === a.id ? 'bg-accent/10' : 'hover:bg-muted'}`} aria-pressed={sel === a.id} onClick={() => setSel(a.id)} data-testid={`button-queue-${a.id}`}>
-                    <span><span className="font-mono text-xs">{a.id.slice(0, 8)}</span> <span className="meta">v{a.policyVersion}{a.electionYear != null ? ` · ${a.electionYear} ${a.electionType ?? ''}` : ''}</span></span>
+                    <span><span className="font-mono text-xs">{a.id.slice(0, 8)}</span> <span className="meta">v{a.policyVersion}{a.qualifyingEventLabel ? ` · ${a.qualifyingEventLabel}` : a.electionYear != null ? ` · ${a.electionYear} ${a.electionType ?? ''}` : ''}</span></span>
                     <span className={`chip ${statusChip(a.status)}`}>{STATUS_LABEL[a.status] ?? a.status}</span>
                   </button></li>
                 ))}</ul>
@@ -50,7 +50,7 @@ export function EligibilityAdmin() {
               {sel && q.data.items.some(item => item.id === sel) ? <Inspector key={sel} onDone={() => setSel('')} id={sel} applicantId={q.data.items.find((i) => i.id === sel)?.applicantId ?? ''} policy={q.data.policy} reasons={q.data.reasons} intakeAvailable={q.data.retention.intakeAvailable} self={q.data.items.find((i) => i.id === sel)?.applicantId === r.me?.id} /> : <p className="hint">Select an application to inspect it. Inspection is audited.</p>}
             </section>
           </div>
-          {r.owner && <PolicyEditor policy={q.data.policy} />}
+          {r.owner && <PolicyEditor key={q.data.policy.version} policy={q.data.policy} />}
         </div>
       )}
     </Page>
@@ -67,7 +67,7 @@ function Inspector({ id, applicantId, policy, reasons, self, onDone, intakeAvail
     <div className="panel p-6 space-y-5" data-testid="panel-inspect">
       <div className="flex flex-wrap justify-between gap-2"><h2 className="font-display text-2xl">Application {a.id.slice(0, 8)}</h2><span className={`chip ${statusChip(a.status)}`}>{STATUS_LABEL[a.status] ?? a.status}</span></div>
       <dl className="meta grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-        {a.electionYear != null && <><dt>Event</dt><dd>{a.electionYear} {a.electionType ?? ''}</dd></>}<dt>Jurisdiction</dt><dd>{a.jurisdiction || 'cleared'}</dd>
+        {(a.qualifyingEventId || a.electionYear != null) && <><dt>Event</dt><dd>{a.qualifyingEventLabel ?? a.qualifyingEventId ?? `${a.electionYear} ${a.electionType ?? ''}`}</dd></>}<dt>Jurisdiction</dt><dd>{a.jurisdiction || 'cleared'}</dd>
         <dt>Policy</dt><dd>v{a.policyVersion}{a.policyVersion !== policy.version ? ' (superseded)' : ''}</dd><dt>Revision</dt><dd>{a.revision}</dd>
         {a.expiresAt && <><dt>Expires</dt><dd>{fmtDate(a.expiresAt)}</dd></>}
       </dl>
@@ -79,9 +79,9 @@ function Inspector({ id, applicantId, policy, reasons, self, onDone, intakeAvail
           </figure>
         ))}</div>
       )}
-      {a.status === 'submitted' && (self ? <Notice tone="warn">Self-review is not allowed.</Notice> : intakeAvailable ? <ReviewForm onDone={onDone} id={id} revision={a.revision} reasons={reasons} /> : <Notice tone="warn">Eligibility decisions are unavailable outside isolated automated fixtures.</Notice>)}
+      {a.status === 'submitted' && (self ? <Notice tone="warn">Self-review is not allowed.</Notice> : intakeAvailable && policy.active ? <ReviewForm onDone={onDone} id={id} revision={a.revision} reasons={reasons} /> : <Notice tone="warn">Eligibility decisions are unavailable outside isolated automated fixtures.</Notice>)}
       {!!q.data.appeals?.length && <AppealReview id={a.id} appeals={q.data.appeals} enabled={intakeAvailable && !self} />}
-      {a.status === 'accepted' && applicantId && <MemberApproval applicantId={applicantId} />}
+      {a.status === 'accepted' && applicantId && (a.eligibilityCurrent ? <MemberApproval applicantId={applicantId} /> : <Notice tone="warn">This acceptance no longer satisfies the current policy or review deadline. Admission requires a new application and review.</Notice>)}
     </div>
   );
 }
@@ -203,37 +203,84 @@ function MemberApproval({ applicantId }: { applicantId: string }) {
   );
 }
 
+function localDateTime(value: string | null) {
+  if (!value) return '';
+  const date = new Date(value);
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+
 function PolicyEditor({ policy }: { policy: Policy }) {
   const { run } = useAct();
   const readonly = useReadonly();
   const refresh = useRefreshEligibility();
   const { toast } = useToast();
-  const [f, setF] = useState({ years: policy.rules.years.join(', '), participationRequired: policy.rules.participationRequired, residencyRequired: policy.rules.residencyRequired, municipality: policy.rules.municipality, party: policy.rules.party, reason: '', ack: false });
+  const [f, setF] = useState({
+    participationRequired: policy.rules.participationRequired, residencyRequired: policy.rules.residencyRequired,
+    groupLabel: policy.rules.groupLabel, residencyJurisdiction: policy.rules.residencyJurisdiction,
+    participationInstructions: policy.rules.participationInstructions, residencyInstructions: policy.rules.residencyInstructions,
+    events: policy.rules.qualifyingEvents.map(event => ({ id: event.id, label: event.label, cycle: event.cycle ?? '', jurisdiction: event.jurisdiction ?? '' })),
+    effectiveFrom: localDateTime(policy.rules.effectiveFrom), effectiveUntil: localDateTime(policy.rules.effectiveUntil),
+    renewAfterDays: policy.rules.renewAfterDays?.toString() ?? '', reason: '', ack: false,
+  });
   const [err, setErr] = useState('');
   const [open, setOpen] = useState(false);
-  const years = f.years.split(/[\s,]+/).filter(Boolean).map(Number);
   function check(e: FormEvent) {
     e.preventDefault();
-    if ((f.participationRequired && !years.length) || years.length > 20 || years.some((y) => !Number.isInteger(y) || y < 1900 || y > 2200)) { setErr('List up to 20 valid years; participation review requires at least one.'); return; }
-    if (f.municipality.trim().length < 2 || f.party.trim().length < 2) { setErr('Enter the configured locality and participation label.'); return; }
+    if (f.groupLabel.trim().length < 2 || f.residencyJurisdiction.trim().length < 2) { setErr('Enter a group label and residency jurisdiction.'); return; }
+    if (f.participationInstructions.trim().length < 10 || f.residencyInstructions.trim().length < 10) { setErr('Describe each evidence requirement in at least 10 characters, including any requirement that is currently disabled.'); return; }
+    if ((f.participationRequired && !f.events.length) || f.events.length > 40 || f.events.some(event => event.label.trim().length < 2 || event.jurisdiction.trim().length === 1)) { setErr('Participation review requires a named qualifying event. Use at most 40 events, and at least two characters for any specified issuer.'); return; }
+    const start = f.effectiveFrom ? Date.parse(f.effectiveFrom) : null, end = f.effectiveUntil ? Date.parse(f.effectiveUntil) : null;
+    if ((start !== null && !Number.isFinite(start)) || (end !== null && !Number.isFinite(end)) || (start !== null && end !== null && start >= end)) { setErr('Choose a valid effective interval with its end after its start.'); return; }
+    if (f.renewAfterDays && (!Number.isInteger(Number(f.renewAfterDays)) || Number(f.renewAfterDays) < 1 || Number(f.renewAfterDays) > 3660)) { setErr('Use a review interval from 1 to 3660 days, or leave it blank.'); return; }
     if (f.reason.trim().length < 10) { setErr('Give a reason of at least 10 characters.'); return; }
-    if (!f.ack) { setErr('Acknowledge that earlier eligibility is invalidated.'); return; }
+    if (!f.ack) { setErr('Acknowledge that earlier eligibility is invalidated immediately.'); return; }
     setErr(''); setOpen(true);
   }
+  const setEvent = (id: string, field: 'label' | 'cycle' | 'jurisdiction', value: string) => setF(previous => ({ ...previous, events: previous.events.map(event => event.id === id ? { ...event, [field]: value } : event) }));
   return (
     <ReadonlyFields><form onSubmit={check} className="panel p-6 space-y-4" noValidate aria-labelledby="pe-h">
       <h2 id="pe-h" className="font-display text-2xl flex gap-2 items-center"><Lock size={18} />Eligibility policy <span className="meta">v{policy.version} · owner only</span></h2>
-      <div className="field"><label className="label" htmlFor="pe-years">Qualifying years</label><input id="pe-years" className="input font-mono" value={f.years} onChange={(e) => setF({ ...f, years: e.target.value })} data-testid="input-policy-years" /></div>
-      <div className="field"><label className="label" htmlFor="pe-mun">Municipality (city limits)</label><input id="pe-mun" className="input" maxLength={100} value={f.municipality} onChange={(e) => setF({ ...f, municipality: e.target.value })} data-testid="input-policy-municipality" /></div>
-      <div className="field"><label className="label" htmlFor="pe-party">Participation group label</label><input id="pe-party" className="input" maxLength={100} value={f.party} onChange={(e) => setF({ ...f, party: e.target.value })} /></div>
-      <label className="flex gap-2 text-sm"><input type="checkbox" checked={f.participationRequired} onChange={(e) => setF({ ...f, participationRequired: e.target.checked })} data-testid="checkbox-policy-participation" />Participation evidence required</label>
-      <label className="flex gap-2 text-sm"><input type="checkbox" checked={f.residencyRequired} onChange={(e) => setF({ ...f, residencyRequired: e.target.checked })} data-testid="checkbox-policy-residency" />Residency evidence required</label>
-      <div className="field"><label className="label" htmlFor="pe-reason">Reason for change</label><textarea id="pe-reason" className="input" maxLength={300} value={f.reason} onChange={(e) => setF({ ...f, reason: e.target.value })} data-testid="input-policy-reason" /></div>
-      <label className="flex gap-2 text-sm items-start"><input type="checkbox" className="mt-1" checked={f.ack} onChange={(e) => setF({ ...f, ack: e.target.checked })} data-testid="checkbox-policy-ack" />I understand a new version invalidates all earlier eligibility. Nobody is grandfathered.</label>
+      <p className="hint">Define your organization's requirements. This changes eligibility rules; it does not open intake, approve members or open the community. One listed event is sufficient when participation is required.</p>
+      <div className="field"><label className="label" htmlFor="pe-group">Participation group</label><input id="pe-group" className="input" maxLength={100} value={f.groupLabel} onChange={e => setF({ ...f, groupLabel: e.target.value })} data-testid="input-policy-group" /></div>
+      <label className="flex gap-2 text-sm"><input type="checkbox" checked={f.participationRequired} onChange={e => setF({ ...f, participationRequired: e.target.checked })} data-testid="checkbox-policy-participation" />Participation evidence required</label>
+      <div className="field"><label className="label" htmlFor="pe-participation-instructions">Participation evidence instructions</label><textarea id="pe-participation-instructions" className="input" maxLength={1000} value={f.participationInstructions} onChange={e => setF({ ...f, participationInstructions: e.target.value })} /></div>
+      <fieldset className="space-y-3 border border-border rounded-md p-4"><legend className="label px-1">Qualifying events</legend>
+        {f.events.map((event, index) => <div key={event.id} className="space-y-2 border-b border-border pb-3">
+          <div className="field"><label className="label" htmlFor={`pe-event-${event.id}`}>Event {index + 1} name</label><input id={`pe-event-${event.id}`} className="input" maxLength={120} value={event.label} onChange={e => setEvent(event.id, 'label', e.target.value)} /></div>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div className="field"><label className="label" htmlFor={`pe-cycle-${event.id}`}>Cycle or period (optional)</label><input id={`pe-cycle-${event.id}`} className="input" maxLength={80} value={event.cycle} onChange={e => setEvent(event.id, 'cycle', e.target.value)} /></div>
+            <div className="field"><label className="label" htmlFor={`pe-issuer-${event.id}`}>Required issuing jurisdiction or organization (optional)</label><input id={`pe-issuer-${event.id}`} className="input" maxLength={100} value={event.jurisdiction} onChange={e => setEvent(event.id, 'jurisdiction', e.target.value)} /></div>
+          </div>
+          <button type="button" className="btn btn-outline btn-sm" onClick={() => setF({ ...f, events: f.events.filter(item => item.id !== event.id) })}>Remove event {index + 1}</button>
+        </div>)}
+        {!f.events.length && <p className="hint">No qualifying events configured.</p>}
+        <button type="button" className="btn btn-outline btn-sm" disabled={readonly || f.events.length >= 40} onClick={() => setF({ ...f, events: [...f.events, { id: `event-${crypto.randomUUID()}`, label: '', cycle: '', jurisdiction: '' }] })}>Add qualifying event</button>
+      </fieldset>
+      <div className="field"><label className="label" htmlFor="pe-residency">Residency jurisdiction</label><input id="pe-residency" className="input" maxLength={100} value={f.residencyJurisdiction} onChange={e => setF({ ...f, residencyJurisdiction: e.target.value })} data-testid="input-policy-jurisdiction" /></div>
+      <label className="flex gap-2 text-sm"><input type="checkbox" checked={f.residencyRequired} onChange={e => setF({ ...f, residencyRequired: e.target.checked })} data-testid="checkbox-policy-residency" />Residency evidence required</label>
+      <div className="field"><label className="label" htmlFor="pe-residency-instructions">Residency evidence instructions</label><textarea id="pe-residency-instructions" className="input" maxLength={1000} value={f.residencyInstructions} onChange={e => setF({ ...f, residencyInstructions: e.target.value })} /></div>
+      <div className="grid sm:grid-cols-2 gap-3">
+        <div className="field"><label className="label" htmlFor="pe-start">Effective from (optional, your local time)</label><input id="pe-start" className="input" type="datetime-local" value={f.effectiveFrom} onChange={e => setF({ ...f, effectiveFrom: e.target.value })} /></div>
+        <div className="field"><label className="label" htmlFor="pe-end">Effective until (optional, your local time)</label><input id="pe-end" className="input" type="datetime-local" value={f.effectiveUntil} onChange={e => setF({ ...f, effectiveUntil: e.target.value })} /></div>
+      </div>
+      <div className="field"><label className="label" htmlFor="pe-renew">Review again after this many days (optional)</label><input id="pe-renew" className="input" type="number" min={1} max={3660} value={f.renewAfterDays} onChange={e => setF({ ...f, renewAfterDays: e.target.value })} /><p className="hint">Eligibility ends at this review deadline or the policy's end, whichever is first. No email or automatic renewal is implied.</p></div>
+      <div className="field"><label className="label" htmlFor="pe-reason">Reason for change</label><textarea id="pe-reason" className="input" maxLength={300} value={f.reason} onChange={e => setF({ ...f, reason: e.target.value })} data-testid="input-policy-reason" /></div>
+      <label className="flex gap-2 text-sm items-start"><input type="checkbox" className="mt-1" checked={f.ack} onChange={e => setF({ ...f, ack: e.target.checked })} data-testid="checkbox-policy-ack" />I understand a new version immediately invalidates all earlier eligibility, even when its effective date is in the future. Nobody is grandfathered.</label>
       {err && <Notice tone="bad">{err}</Notice>}
       <button className="btn btn-danger" disabled={readonly} data-testid="button-policy-save">Save new version</button>
-      <ConfirmDialog open={open} onOpenChange={setOpen} typed="NEW POLICY" title={`Publish policy v${policy.version + 1}?`} body="Earlier applications and approvals stop establishing eligibility. The community remains closed." confirmLabel="Save version"
-        onConfirm={async () => { try { const r = await run(ACT('policy-update'), undefined, { version: policy.version, rules: { years, participationRequired: f.participationRequired, residencyRequired: f.residencyRequired, municipality: f.municipality.trim(), party: f.party.trim() }, reason: f.reason.trim(), acknowledgeInvalidation: true }); if (!r.ok) throw new Error(r.message); toast({ title: r.message }); setF((x) => ({ ...x, reason: '', ack: false })); } finally { refresh(); } }} />
+      <ConfirmDialog open={open} onOpenChange={setOpen} typed="NEW POLICY" title={`Publish policy v${policy.version + 1}?`} body="Earlier applications and approvals stop establishing eligibility immediately. The community remains closed." confirmLabel="Save version"
+        onConfirm={async () => {
+          try {
+            const rules = { schemaVersion: 2, participationRequired: f.participationRequired, residencyRequired: f.residencyRequired,
+              groupLabel: f.groupLabel.trim(), residencyJurisdiction: f.residencyJurisdiction.trim(), participationInstructions: f.participationInstructions.trim(), residencyInstructions: f.residencyInstructions.trim(),
+              qualifyingEvents: f.events.map(event => ({ id: event.id, label: event.label.trim(), cycle: event.cycle.trim() || null, jurisdiction: event.jurisdiction.trim() || null })),
+              effectiveFrom: f.effectiveFrom ? new Date(f.effectiveFrom).toISOString() : null, effectiveUntil: f.effectiveUntil ? new Date(f.effectiveUntil).toISOString() : null,
+              renewAfterDays: f.renewAfterDays ? Number(f.renewAfterDays) : null };
+            const r = await run(ACT('policy-update'), undefined, { version: policy.version, rules, reason: f.reason.trim(), acknowledgeInvalidation: true });
+            if (!r.ok) throw new Error(r.message);
+            toast({ title: r.message });
+          } finally { refresh(); }
+        }} />
     </form></ReadonlyFields>
   );
 }

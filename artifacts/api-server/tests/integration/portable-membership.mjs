@@ -12,13 +12,15 @@ import sharp from "sharp";
 import pg from "pg";
 import {checkpointPortableLedger} from "../../src/platform/restricted-evidence-ledger.ts";
 import {verifyEvidenceLedger} from "../../src/platform/restricted-evidence-recovery.ts";
-import {captureBoundBackup,restoreBoundBackup} from "../../src/platform/restricted-evidence-bound-backup.ts";
+import {captureBoundBackupFile,restoreBoundBackupFile} from "../../src/platform/restricted-evidence-stream-backup.ts";
+import {reconcileRestoredEvidenceDatabase} from "../../src/platform/restricted-evidence-database-recovery.ts";
+import {symmetricEncrypt} from "better-auth/crypto";
 import {LocalRestrictedEvidenceStore} from "../../src/platform/restricted-evidence-local.ts";
 import {S3RestrictedEvidenceStore} from "../../src/platform/restricted-evidence-s3.ts";
 import {readProtectedKeyring} from "../../src/platform/restricted-evidence-keyring.ts";
 import {S3Client} from "@aws-sdk/client-s3";
 import {mkdir} from "node:fs/promises";
-import {spawnSync} from "node:child_process";
+import {dumpDatabase,restoreDatabase} from "./isolated-pg-streams.mjs";
 import {ownsListener} from "../../../../scripts/check-selfhost.mjs";
 assert.equal(process.env.GITHUB_ACTIONS,"true");
 assert.ok(process.getuid()!==0);
@@ -158,42 +160,35 @@ try{
   const freshStore=async name=>{const root=join(dir,name);await mkdir(root,{mode:0o700});return new LocalRestrictedEvidenceStore(root,randomUUID(),{activeKeyId:name,keys:new Map([[name,randomBytes(32)]])});};
   const backupStore=await freshStore("bound-backup"),targetStore=await freshStore("bound-target"),databaseKey=randomBytes(32);
   assert.equal(process.env.PGHOST,dir+"/socket");assert.equal(process.env.PGDATABASE,"eligibility");
-  const bound=await captureBoundBackup({client:db,source:sourceStore,backup:backupStore,ledgerKey,databaseKey,dump:async snapshotId=>{
-    const r=spawnSync("pg_dump",["--format=custom","--no-owner","--no-privileges","--snapshot="+snapshotId,"--dbname=eligibility"],{maxBuffer:64*1024*1024});
-    assert.equal(r.status,0,"isolated pg_dump failed");return r.stdout;
-  }});
+  const bound=await captureBoundBackupFile({client:db,source:sourceStore,backup:backupStore,ledgerKey,databaseKey,
+    encryptedDatabasePath:join(dir,"database.encrypted"),dump:snapshotId=>dumpDatabase("eligibility",snapshotId)});
   sdk?.destroy();
   const restoreURL=new URL(process.env.DATABASE_URL);assert.equal(restoreURL.pathname,"/eligibility");restoreURL.pathname="/portable_restore";
   const restoredDB=new pg.Client({connectionString:restoreURL.toString()});await restoredDB.connect();
   try{
     const {rows:[empty]}=await restoredDB.query("SELECT current_database() AS name,inet_server_addr() IS NULL AS local,(SELECT count(*)::int FROM pg_tables WHERE schemaname='public') AS tables");
     assert.deepEqual(empty,{name:"portable_restore",local:true,tables:0});
-    const done=await restoreBoundBackup({...bound,current:beforeReview,latestRevision:beforeReview.ledger.revision,ledgerKey,databaseKey,backup:backupStore,target:targetStore,restoreDatabase:async bytes=>{
-      const r=spawnSync("pg_restore",["--no-owner","--no-privileges","--exit-on-error","--dbname=portable_restore"],{input:bytes,maxBuffer:1024*1024,env:{...process.env,PGDATABASE:"portable_restore"}});
-      assert.equal(r.status,0,"isolated pg_restore failed");
-    }});
+    const {rows:[identity]}=await restoredDB.query("SELECT md5(current_database()||':'||coalesce(current_setting('neon.branch_id',true),'')) AS fingerprint");
+    const done=await restoreBoundBackupFile({...bound,current:beforeReview,latestRevision:beforeReview.ledger.revision,ledgerKey,databaseKey,backup:backupStore,target:targetStore,
+      targetDatabaseFingerprint:identity.fingerprint,restoreDatabase:stream=>restoreDatabase("portable_restore",stream)});
     assert.equal(done.activationAllowed,false);assert.equal(done.restored,1);
     const saved=await checkpointPortableLedger(restoredDB,namespace,ledgerKey);assert.equal(saved.mac,bound.receipt.snapshot.mac);
     const {rows:[row]}=await restoredDB.query("SELECT * FROM eligibility_sources WHERE id=$1",[first.sourceId]);assert.equal(row.state,"ready");
     assert.equal(row.sealed_sha256,first.digest);
     const ref={tenantId:targetStore.namespaceId,caseId:first.id,evidenceId:first.sourceId};
     const data=await targetStore.read(ref);assert.equal(hash(data),row.sealed_sha256);data.fill(0);
-    // Rebind only inside the newly restored, isolated fixture. No live
-    // installation or source DB mutation. A new namespace gets a new ledger.
-    await restoredDB.query("BEGIN");
-    try{
-      await restoredDB.query("UPDATE eligibility_sources SET state='deleted',object_key=NULL,sealed_sha256=NULL,sealed_bytes=NULL WHERE id=$1",[row.id]);
-      await restoredDB.query("DELETE FROM eligibility_sources WHERE id=$1",[row.id]);
-      const staging="portable/v2/"+targetStore.namespaceId+"/"+row.application_id+"/"+row.id+"/incoming";
-      await restoredDB.query("INSERT INTO eligibility_sources(id,application_id,category,content_type,size,staging_key,object_key,upload_expires_at,expires_at,state,sealed_sha256,sealed_bytes) VALUES($1,$2,$3,$4,$5,$6,$7,now(),$8,'ready',$9,$10)",
-        [row.id,row.application_id,row.category,row.content_type,row.size,staging,staging.replace(/incoming$/,"sealed"),row.expires_at,row.sealed_sha256,row.sealed_bytes]);
-      await restoredDB.query('DELETE FROM mfa_sessions');await restoredDB.query('DELETE FROM "session"');await restoredDB.query('DELETE FROM verification');
-      await restoredDB.query("COMMIT");
-    }catch(e){await restoredDB.query("ROLLBACK");throw e;}
-    const rebound=await checkpointPortableLedger(restoredDB,targetStore.namespaceId,ledgerKey);
+    const revokedBackupCodes=await symmetricEncrypt({key:process.env.BETTER_AUTH_SECRET,data:"[]"});
+    const reconciled=await reconcileRestoredEvidenceDatabase({client:restoredDB,target:targetStore,
+      snapshot:bound.receipt.snapshot,current:beforeReview,latestRevision:beforeReview.ledger.revision,ledgerKey,
+      expectedDatabaseFingerprint:identity.fingerprint,sourceDatabaseFingerprint:bound.receipt.sourceDatabaseFingerprint,appUrl:origin,revokedBackupCodes});
+    assert.equal(reconciled.activationAllowed,false);assert.equal(reconciled.sourceRows,1);
+    const rebound=reconciled.checkpoint;
     assert.equal(rebound.ledger.entries[0].ref.tenantId,targetStore.namespaceId);assert.equal(rebound.ledger.entries[0].sha256,first.digest);
     assert.equal((await restoredDB.query('SELECT count(*)::int AS n FROM "session"')).rows[0].n,0);
-    console.log("PASS bound backup: real pg_dump snapshot encrypted, object copy, isolated pg_restore, new namespace and digest, sessions revoked; activation prohibited");
+    console.log("PASS streaming bound backup: real pg_dump snapshot encrypted, authenticated stream to isolated pg_restore, metadata rebind, sessions revoked; activation prohibited");
+    const {verifyCompleteDatabaseRecovery}=await import("./complete-evidence-recovery.mjs");
+    await verifyCompleteDatabaseRecovery({db:restoredDB,source:targetStore,freshStore,ledgerKey,databaseKey,ownerId:owner.id,
+      policyVersion:policy.data.policy.version,revokedBackupCodes,dir,origin,firstSourceId:first.sourceId});
   }finally{await restoredDB.end();}
   assert.equal(verifyEvidenceLedger(beforeReview,ledgerKey).entries.find(e=>e.ref.evidenceId===first.sourceId).state,"ready");
   await assert.rejects(db.query("DELETE FROM eligibility_sources WHERE id=$1",[first.sourceId]),{code:"23514"});
@@ -245,7 +240,8 @@ try{
   const after=await action(ab,"mine");assert.equal(after.data.application.status,"correction");assert.equal(after.data.appeals[0].state,"reopened");
   const afterReview=await checkpointPortableLedger(db,namespace,ledgerKey);
   const rejectedTarget=await freshStore("bound-rejected");
-  await assert.rejects(restoreBoundBackup({...bound,current:afterReview,latestRevision:afterReview.ledger.revision,ledgerKey,databaseKey,backup:backupStore,target:rejectedTarget,restoreDatabase:async()=>assert.fail("stale DB restore must not run")}),/stale/);
+  await assert.rejects(restoreBoundBackupFile({...bound,current:afterReview,latestRevision:afterReview.ledger.revision,ledgerKey,databaseKey,backup:backupStore,target:rejectedTarget,
+    targetDatabaseFingerprint:"0".repeat(32),restoreDatabase:async()=>assert.fail("stale DB restore must not run")}),/stale/);
   await assert.rejects(rejectedTarget.read({tenantId:rejectedTarget.namespaceId,caseId:first.id,evidenceId:first.sourceId}));
   databaseKey.fill(0);
   assert.ok(afterReview.ledger.revision>beforeReview.ledger.revision);
@@ -286,4 +282,6 @@ try{
   assert.equal((await db.query("SELECT count(*)::int AS n FROM eligibility_applications WHERE user_id=$1",[applicant.id])).rows[0].n,0);
   console.log("PASS durable ledger: immutable refs/digests, shortening only, expiry, pending cleanup, account deletion and signed checkpoint retention");
   console.log("PASS "+process.env.RESTRICTED_EVIDENCE_BACKEND+": real HTTP + PostgreSQL membership lifecycle, scoped assignment/revocation, immutable retries, source digest, denied/accepted decisions, independent appeal, evidence deletion, explicit approval and continued community closure");
+  const {verifyNeutralPolicy}=await import("./neutral-policy.mjs");
+  await verifyNeutralPolicy({db,ownerBrowser:ob,reviewerBrowser:rb,applicantBrowser:other,reviewerId:reviewer.id,image,action});
 }finally{await db.end();}
