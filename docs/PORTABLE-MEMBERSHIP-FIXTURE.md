@@ -59,3 +59,18 @@ no restored web/worker is started. Historical preview grants and sessions are
 revoked, active contact permissions suspended, queued external work quarantined,
 and the restored community closed. These are acceptance scenarios executed by
 CI, not proof that a particular operator has completed a production drill.
+
+Further dispatch checks exercise current approval, policy/review validity,
+community closure, email/category consent, recipient identity and content
+visibility. Competing policy insertion and member/email changes must wait for
+the dispatch transaction. The real worker cancels ineligible member notices and
+digests while leaving transactional authentication/newsletter delivery controls
+intact. No SMTP service or external transport is enabled.
+
+The distinct-role scenario enrolls separate editor, moderator and organizer
+identities through native MFA and ordinary membership/review/approval APIs. It
+checks editorial publication and stale revisions, private draft isolation,
+moderation and appeals, participant-only event locations, consent-aware rosters,
+waitlist promotion and volunteer confirmation. Its deliberate launch-state SQL
+prerequisite applies only inside the already guarded disposable test DB and is
+always reclosed; it does not test or grant a real operator's launch approval.

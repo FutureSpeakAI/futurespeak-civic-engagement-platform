@@ -14,6 +14,7 @@ import type {Request} from "express";
 const base="prelaunch-eligibility-";
 const reasons={
   accepted:"The supplied evidence documents this requirement.",
+  "not-required":"Not required by the reviewed policy.",
   missing:"Required evidence is missing or unreadable.",
   participation:"The record does not document participation under the configured eligibility policy.",
   residency:"The record does not establish current residence within the policy's configured jurisdiction.",
@@ -327,25 +328,36 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
       assert(a.status==="submitted"&&a.revision===v.revision&&a.policy_version===lockedPolicy.version&&new Date(a.expires_at)>new Date(),409,"Application changed, expired or belongs to an earlier policy. Ask for a new application.");
       assert(member.emailVerified&&member.status==="active",409,"The applicant must have verified email and an unrestricted account.");
       const files=await sources(id,c);
+      // A reviewer cannot invent a requirement disabled by this exact policy
+      // version. Preserve the request shape for older clients, but record an
+      // explicit not-required reason instead of claiming nonexistent evidence.
+      const outcomes={
+        participation:lockedPolicy.rules.participationRequired?v.participation:"accepted" as const,
+        participationReason:lockedPolicy.rules.participationRequired?v.participationReason:"not-required" as const,
+        residency:lockedPolicy.rules.residencyRequired?v.residency:"accepted" as const,
+        residencyReason:lockedPolicy.rules.residencyRequired?v.residencyReason:"not-required" as const,
+      };
       for(const kind of ["participation","residency"] as const){
-        assert((v[kind]==="accepted")===(v[`${kind}Reason`]==="accepted"),400,"Choose a reason that matches each decision.");
-        if(v[kind]==="accepted"&&(kind==="participation"?lockedPolicy.rules.participationRequired:lockedPolicy.rules.residencyRequired))
+        const required=kind==="participation"?lockedPolicy.rules.participationRequired:lockedPolicy.rules.residencyRequired;
+        if(!required)continue;
+        assert((outcomes[kind]==="accepted")===(outcomes[`${kind}Reason`]==="accepted"),400,"Choose a reason that matches each decision.");
+        if(outcomes[kind]==="accepted")
           assert(files.some(s=>s.category===kind&&s.state==="ready"),409,"Acceptance requires supplied evidence, not a declaration.");
       }
-      const status=v.participation==="denied"||v.residency==="denied"?"denied":v.participation==="correction"||v.residency==="correction"?"correction":"accepted";
+      const status=outcomes.participation==="denied"||outcomes.residency==="denied"?"denied":outcomes.participation==="correction"||outcomes.residency==="correction"?"correction":"accepted";
       if(status==="accepted")assert(applicationMeetsPolicy({...a,status,reviewer:who.id,reviewed_at:lockedPolicy.checked_at,
-        participation:v.participation,residency:v.residency},lockedPolicy.version,lockedPolicy.rules,lockedPolicy.checked_at),
+        participation:outcomes.participation,residency:outcomes.residency},lockedPolicy.version,lockedPolicy.rules,lockedPolicy.checked_at),
         409,"The application's qualifying event or current policy requirements are not satisfied.");
       await erase(a,c);
       await query("INSERT INTO eligibility_review_decisions(id,application_id,application_revision,policy_version,reviewer_id,decision,reason_codes) VALUES($1,$2,$3,$4,$5,$6,$7)",
-        [uid(),id,a.revision,a.policy_version,who.id,status,JSON.stringify({participation:v.participationReason,residency:v.residencyReason})],c);
+        [uid(),id,a.revision,a.policy_version,who.id,status,JSON.stringify({participation:outcomes.participationReason,residency:outcomes.residencyReason})],c);
       await query(`UPDATE eligibility_applications SET status=$2,participation=$3,residency=$4,participation_reason=$5,
         residency_reason=$6,reviewer=$7,reviewed_at=now(),revision=revision+1 WHERE id=$1`,
-      [id,status,v.participation,v.residency,reasons[v.participationReason],reasons[v.residencyReason],who.id],c);
+      [id,status,outcomes.participation,outcomes.residency,reasons[outcomes.participationReason],reasons[outcomes.residencyReason],who.id],c);
       await query("UPDATE membership SET access_approval='pending' WHERE user_id=$1",[a.user_id],c);
-      await audit(who.id,"eligibility-reviewed",id,{policyVersion:a.policy_version,participation:v.participation,residency:v.residency},c);
+      await audit(who.id,"eligibility-reviewed",id,{policyVersion:a.policy_version,participation:outcomes.participation,residency:outcomes.residency},c);
     });
-    return {ok:true,message:"Separate decisions saved and source evidence deleted. Membership approval is a separate administrator action; the community stays closed."};
+    return {ok:true,message:"Human review saved and source evidence deleted. Membership approval is a separate administrator action; the community stays closed."};
   }
   if(operation==="policy-update"){
     privileged(who,"owner");

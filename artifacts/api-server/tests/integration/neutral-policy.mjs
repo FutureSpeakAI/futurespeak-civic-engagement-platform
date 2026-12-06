@@ -71,8 +71,24 @@ export async function verifyNeutralPolicy({db,ownerBrowser,reviewerBrowser,appli
   await action(applicantBrowser,"confirm",{sourceId},id);
   await action(applicantBrowser,"submit",{},id);
   await action(ownerBrowser,"assign",{reviewerId,assigned:true},id);
+  if(process.env.RESTRICTED_EVIDENCE_BACKEND==="local"){
+    const {withReviewBrowser}=await import("./review-browser.mjs");
+    await withReviewBrowser(reviewerBrowser.jar,"/admin/eligibility?id="+id,async page=>{
+      const summary=page.getByTestId("text-eligibility-requirements");
+      await summary.waitFor();
+      assert.match(await summary.innerText(),/one fictional orientation attendance/);
+      await page.getByTestId("review-residency-not-required").waitFor();
+      assert.equal(await page.getByTestId("radio-residency-denied").count(),0);
+      assert.equal(await page.getByTestId("radio-participation-accepted").count(),1);
+    });
+  }
   const inspected=(await action(reviewerBrowser,"inspect",{},id)).data.application;
-  await action(reviewerBrowser,"review",{revision:inspected.revision,participation:"accepted",residency:"accepted",participationReason:"accepted",residencyReason:"accepted"},id);
+  // A stale client cannot add a residency requirement that this policy disabled.
+  await action(reviewerBrowser,"review",{revision:inspected.revision,participation:"accepted",residency:"denied",participationReason:"accepted",residencyReason:"missing"},id);
+  const {rows:[outcome]}=await db.query("SELECT status,residency,residency_reason FROM eligibility_applications WHERE id=$1",[id]);
+  assert.deepEqual(outcome,{status:"accepted",residency:"accepted",residency_reason:"Not required by the reviewed policy."});
+  const {rows:[decision]}=await db.query("SELECT reason_codes FROM eligibility_review_decisions WHERE application_id=$1 ORDER BY application_revision DESC LIMIT 1",[id]);
+  assert.equal(decision.reason_codes.residency,"not-required");
   assert.equal((await applicantBrowser.session()).eligibilityAccepted,true);
   await ownerBrowser.action("prelaunch-membership",{approval:"approved"},applicant.id);
   let session=await applicantBrowser.session();

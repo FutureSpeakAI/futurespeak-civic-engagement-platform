@@ -46,13 +46,13 @@ class Browser {
     if(body!==undefined||raw!==undefined)headers["content-type"]=type;
     const send=()=>fetch(origin+path,{method,headers,body:raw??(body===undefined?undefined:JSON.stringify(body)),redirect:"error",signal:AbortSignal.timeout(10000)});
     let response=await send();
-    // Four fixture identities share a single loopback IP. Exercise the real
-    // limit and honor its cooldown; do not bypass, reset or relax the limiter.
-    if(response.status===429&&label==="sign-in"){
+    // Fixture identities share one loopback IP. Honor the real limiter's
+    // bounded cooldown once; never reset, bypass or relax server-side limits.
+    if(response.status===429&&!(Array.isArray(status)?status:[status]).includes(429)){
       const seconds=Number(response.headers.get("retry-after")||"60");
-      assert.ok(Number.isFinite(seconds)&&seconds>=0&&seconds<=120,"unexpected sign-in cooldown");
+      assert.ok(Number.isFinite(seconds)&&seconds>=0&&seconds<=120,"unexpected fixture cooldown");
       await response.body?.cancel();
-      console.log("Synthetic sign-in rate limit observed; honoring cooldown.");
+      console.log("Synthetic request rate limit observed; honoring cooldown.");
       await new Promise(r=>setTimeout(r,Math.max(seconds+1,12)*1000));
       await ownsListener(pid,port);
       response=await send();
@@ -284,4 +284,9 @@ try{
   console.log("PASS "+process.env.RESTRICTED_EVIDENCE_BACKEND+": real HTTP + PostgreSQL membership lifecycle, scoped assignment/revocation, immutable retries, source digest, denied/accepted decisions, independent appeal, evidence deletion, explicit approval and continued community closure");
   const {verifyNeutralPolicy}=await import("./neutral-policy.mjs");
   await verifyNeutralPolicy({db,ownerBrowser:ob,reviewerBrowser:rb,applicantBrowser:other,reviewerId:reviewer.id,image,action});
+  const {verifyNotificationDispatch}=await import("./notification-dispatch.mjs");
+  await verifyNotificationDispatch({db,ownerBrowser:ob,reviewerBrowser:rb,applicantBrowser:other,reviewerId:reviewer.id,action});
+  const {verifyDistinctRoles}=await import("./roles-workflows.mjs");
+  await verifyDistinctRoles({db,ownerBrowser:ob,reviewerBrowser:rb,reviewerId:reviewer.id,memberBrowser:other,
+    newBrowser:()=>new Browser(),verifiedIdentity,verifyMfa,origin});
 }finally{await db.end();}

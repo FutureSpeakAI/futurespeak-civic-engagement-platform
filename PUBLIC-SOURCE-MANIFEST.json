@@ -6,7 +6,7 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "030eb07b3421d8d9dd3a5871cff915c39f7a0fee8a151b9557f47037cb11699a",
+      "sha256": "577f8d8c9a209f3aed029fa8042c2306965a99acc4fdcf75b772b6a2e13b75ef",
       "files": 224
     },
     "dependencies": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "42d77f6389132a9c7b786c5ccc0d79f558abce80d9edd856fa9b1e9b4b034d98",
+  "treeContentSha256": "71479f62329e38e86e23f965d5276500397c4cc3af389af3768ab986d8237df9",
   "files": [
     {
       "path": ".dockerignore",
@@ -11626,8 +11626,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/eligibility.ts",
-      "bytes": 32117,
-      "sha256": "fca4f62b28f37b8973e422d1bd954489a25c1e14fbc84559944ffa2a2a49bdac",
+      "bytes": 33015,
+      "sha256": "1ce5667c565b66d6c8eb9300c5513f986db5d4869c16be196874c54700f55946",
       "mode": "100644"
     },
     {
@@ -11716,8 +11716,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/notification-eligibility.ts",
-      "bytes": 1566,
-      "sha256": "96f7bcf227714407f46d77a439e7b4dddbe7d1f012f6c03dac884536db883a1e",
+      "bytes": 2718,
+      "sha256": "b4a7050ad68653b18907bd685b16f2b9c9f4ce6861c92130efed569eb2c99fb5",
       "mode": "100644"
     },
     {
@@ -11926,8 +11926,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/worker.ts",
-      "bytes": 15269,
-      "sha256": "f2a6f67e8339f2e6cfdb315955829e284cc0ccc2fa64bdfca60cbbb889c2dfac",
+      "bytes": 16237,
+      "sha256": "471df1b8cf8b5fcb29ccdb2856fe7f15cacf7a200f83a5a1a3a7f4b4fd6e6e34",
       "mode": "100644"
     },
     {
@@ -11968,14 +11968,20 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/neutral-policy.mjs",
-      "bytes": 9167,
-      "sha256": "1b54107ca57838bfae504c924836921c572c10d7e39c024ad11a6665ebebf6e8",
+      "bytes": 10393,
+      "sha256": "9d9c21e2fd309b27c964458e0ef67afda252de09210b5558651fd85f97eb50e7",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/integration/notification-dispatch.mjs",
+      "bytes": 9931,
+      "sha256": "f0eaad16c5694b622e991682a55bb5c7d7482bc8e3e44df2a23a4f2590e7def6",
       "mode": "100644"
     },
     {
       "path": "artifacts/api-server/tests/integration/portable-membership.mjs",
-      "bytes": 22858,
-      "sha256": "8085958a55256ee8cc545c933fcd24133867fe122c2ae9e50477863696f05532",
+      "bytes": 23353,
+      "sha256": "5716408cb8bc8dd2d5f94eb6eef0ff18f912eecb550e19ba434a97a46f0cea51",
       "mode": "100644"
     },
     {
@@ -11994,6 +12000,12 @@
       "path": "artifacts/api-server/tests/integration/review-browser.mjs",
       "bytes": 2614,
       "sha256": "e0766f5cf6ea3d1ee807c27576f4677bd89e4aebdbb9aab68edefe34e5db091c",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/integration/roles-workflows.mjs",
+      "bytes": 9937,
+      "sha256": "fc3b53a43b1897305971d0959ed0c89a76c01c7a8b9295d4f1165c26ba8f0f40",
       "mode": "100644"
     },
     {
@@ -12682,8 +12694,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/pages/eligibility-admin.tsx",
-      "bytes": 26872,
-      "sha256": "d3c6cf54333691de64bf9cc01e11682bdb6ef6646f675784bcd8e3f442b2b55c",
+      "bytes": 28036,
+      "sha256": "d842ffbe7a85a981b7fa7455c78a2af54987f6514280ef1ecfa9bde3aa742856",
       "mode": "100644"
     },
     {
@@ -12808,8 +12820,14 @@
     },
     {
       "path": "docs/MEMBERSHIP-POLICY.md",
-      "bytes": 6204,
-      "sha256": "749d00fdea04c6b4aead19c2e1108194b00b61a509b2eea94406f7ea845e3774",
+      "bytes": 6848,
+      "sha256": "f9efd48200357250e1c1c0165fe1097fab1b2a4a2548be569463df6765bcb211",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/NOTIFICATION-DELIVERY.md",
+      "bytes": 3742,
+      "sha256": "de6fa448f00fd2622c1bded674bf2a2fd79577f0bf37e28eeeecc847d2eb86e6",
       "mode": "100644"
     },
     {
@@ -12826,8 +12844,8 @@
     },
     {
       "path": "docs/PORTABLE-MEMBERSHIP-FIXTURE.md",
-      "bytes": 3881,
-      "sha256": "9e65a0e9da5f3128a46215807a70d755fbe4ce08ee38d47d15ddf62dd0b22e20",
+      "bytes": 4875,
+      "sha256": "c863978d7da2109341e58e8658639b0519afbb4102fc7aa93420c9e036ac152b",
       "mode": "100644"
     },
     {

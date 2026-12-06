@@ -8,7 +8,7 @@ import {ReadonlyFields} from '@/components/readonly';
 import { useAct, useReadonly, errMsg, fmtDate } from '@/lib/fs';
 import { useToast } from '@/hooks/use-toast';
 import { ELIG_KEY, useReviewer, useQueue, useInspect, useAssignments, useRefreshEligibility, ACT, evidenceUrl, STATUS_LABEL, statusChip, APPEAL_REASONS, type Appeal, type Policy, type Decision } from '@/lib/eligibility';
-import { RetentionNotice } from '@/pages/eligibility-applicant';
+import { RetentionNotice, RequirementSummary } from '@/pages/eligibility-applicant';
 import { setQueryParam } from '@/lib/fs';
 
 const P_REASONS = ['accepted', 'missing', 'participation', 'mismatch', 'redaction', 'policy'] as const;
@@ -71,6 +71,7 @@ function Inspector({ id, applicantId, policy, reasons, self, onDone, intakeAvail
         <dt>Policy</dt><dd>v{a.policyVersion}{a.policyVersion !== policy.version ? ' (superseded)' : ''}</dd><dt>Revision</dt><dd>{a.revision}</dd>
         {a.expiresAt && <><dt>Expires</dt><dd>{fmtDate(a.expiresAt)}</dd></>}
       </dl>
+      <RequirementSummary policy={policy} />
       {!['draft','submitted'].includes(a.status) || q.data.sources.length === 0 ? <p className="hint">No source evidence remains.</p> : (
         <div className="grid sm:grid-cols-2 gap-4">{q.data.sources.map((s) => (
           <figure key={s.id} className="border border-border rounded-md p-2">
@@ -79,7 +80,7 @@ function Inspector({ id, applicantId, policy, reasons, self, onDone, intakeAvail
           </figure>
         ))}</div>
       )}
-      {a.status === 'submitted' && (self ? <Notice tone="warn">Self-review is not allowed.</Notice> : intakeAvailable && policy.active ? <ReviewForm onDone={onDone} id={id} revision={a.revision} reasons={reasons} /> : <Notice tone="warn">Eligibility decisions are unavailable outside isolated automated fixtures.</Notice>)}
+      {a.status === 'submitted' && (self ? <Notice tone="warn">Self-review is not allowed.</Notice> : a.policyVersion !== policy.version ? <Notice tone="warn">This application belongs to a superseded policy. A new application and review under the current policy are required.</Notice> : intakeAvailable && policy.active ? <ReviewForm onDone={onDone} id={id} revision={a.revision} reasons={reasons} policy={policy} /> : <Notice tone="warn">Eligibility decisions are unavailable outside isolated automated fixtures.</Notice>)}
       {!!q.data.appeals?.length && <AppealReview id={a.id} appeals={q.data.appeals} enabled={intakeAvailable && !self} />}
       {a.status === 'accepted' && applicantId && (a.eligibilityCurrent ? <MemberApproval applicantId={applicantId} /> : <Notice tone="warn">This acceptance no longer satisfies the current policy or review deadline. Admission requires a new application and review.</Notice>)}
     </div>
@@ -149,22 +150,29 @@ function AppealReview({id,appeals,enabled}:{id:string;appeals:Appeal[];enabled:b
   </section>;
 }
 
-function ReviewForm({ id, revision, reasons, onDone }: { onDone: () => void; id: string; revision: number; reasons: Record<string, string> }) {
+function ReviewForm({ id, revision, reasons, policy, onDone }: { onDone: () => void; id: string; revision: number; reasons: Record<string, string>; policy: Policy }) {
   const { run, pending } = useAct();
   const readonly = useReadonly();
   const qc = useQueryClient();
   const refresh = useRefreshEligibility();
   const { toast } = useToast();
-  const [v, setV] = useState({ participation: '' as Decision | '', participationReason: '', residency: '' as Decision | '', residencyReason: '' });
+  const required = (kind: 'participation' | 'residency') => kind === 'participation' ? policy.rules.participationRequired : policy.rules.residencyRequired;
+  const [v, setV] = useState({ participation: (required('participation') ? '' : 'accepted') as Decision | '', participationReason: required('participation') ? '' : 'accepted',
+    residency: (required('residency') ? '' : 'accepted') as Decision | '', residencyReason: required('residency') ? '' : 'accepted' });
   const [open, setOpen] = useState(false);
   const [err, setErr] = useState('');
   const match = (d: string, why: string) => !!d && !!why && (d === 'accepted') === (why === 'accepted');
   function check(e: FormEvent) {
     e.preventDefault();
-    if (!match(v.participation, v.participationReason) || !match(v.residency, v.residencyReason)) { setErr('Choose a decision and a matching reason for both requirements.'); return; }
+    if ((required('participation') && !match(v.participation, v.participationReason)) || (required('residency') && !match(v.residency, v.residencyReason))) { setErr('Choose a decision and a matching reason for each requirement that applies.'); return; }
     setErr(''); setOpen(true);
   }
-  const block = (k: 'participation' | 'residency', list: readonly string[]) => (
+  const block = (k: 'participation' | 'residency', list: readonly string[]) => !required(k) ? (
+    <section className="border border-border rounded-md p-4 space-y-2" aria-label={`${k} requirement`} data-testid={`review-${k}-not-required`}>
+      <h4 className="label capitalize">{k}</h4><p className="font-medium">Not required by this policy</p>
+      <p className="hint">No evidence or separate decision is needed for this category. You must still save the human review below.</p>
+    </section>
+  ) : (
     <fieldset disabled={readonly} className="border border-border rounded-md p-4 space-y-3"><legend className="label px-1 capitalize">{k}</legend>
       <div className="flex flex-wrap gap-3">{(['accepted', 'correction', 'denied'] as const).map((d) => (
         <label key={d} className="flex gap-2 items-center text-sm"><input type="radio" name={`d-${k}`} checked={v[k] === d} onChange={() => setV({ ...v, [k]: d, [`${k}Reason`]: d === 'accepted' ? 'accepted' : v[`${k}Reason`] === 'accepted' ? '' : v[`${k}Reason`] })} data-testid={`radio-${k}-${d}`} />{d}</label>
@@ -181,7 +189,7 @@ function ReviewForm({ id, revision, reasons, onDone }: { onDone: () => void; id:
       {block('participation', P_REASONS)}{block('residency', R_REASONS)}
       {err && <Notice tone="bad">{err}</Notice>}
       <button className="btn btn-ink" disabled={pending || readonly} data-testid="button-review-save">Save decisions</button>
-      <ConfirmDialog open={open} onOpenChange={setOpen} title="Save both decisions?" body="Source evidence is deleted immediately, including for correction or denial. Membership stays pending until a separate approval." confirmLabel="Save and delete evidence"
+      <ConfirmDialog open={open} onOpenChange={setOpen} title="Save this human review?" body="Only requirements in this policy determine the outcome. Source evidence is deleted immediately, including for correction or denial. Membership stays pending until a separate approval." confirmLabel="Save and delete evidence"
         onConfirm={async () => { try { const r = await run(ACT('review'), id, { revision, ...v }); if (!r.ok) throw new Error(r.message); onDone(); qc.removeQueries({ queryKey: [...ELIG_KEY, 'inspect', id] }); toast({ title: r.message }); } catch (x) { throw new Error(errMsg(x)); } finally { refresh(); } }} />
     </form>
   );

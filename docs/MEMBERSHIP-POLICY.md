@@ -25,6 +25,13 @@ rules. A disabled evidence requirement refuses uploads for that category.
 Participation claims are also refused when participation is not required, to
 avoid collecting unnecessary details.
 
+Reviewers see the current requirements beside the application. Disabled
+categories are shown as **Not required by this policy**, without decision
+controls. The server records those categories as satisfied with the explicit
+`not-required` reason; a stale client cannot turn a disabled category into a
+denial or correction criterion. This does not bypass the assigned reviewer's
+manual save, including when the policy requires no evidence images.
+
 The owner editor supports named events, optional cycles and issuing jurisdictions,
 evidence instructions, effective dates and review intervals. It requires a reason
 and explicit acknowledgement that earlier eligibility is invalidated. Owner-only
@@ -101,5 +108,8 @@ event application, unnecessary-category rejection, actual encrypted participatio
 evidence, assigned review, separate membership approval, request-time renewal,
 malformed stored-policy denial, version invalidation and inactive-policy refusal.
 Its local-browser branch drives the owner policy editor and applicant event
-selection through the actual authorized API. These synthetic scenarios do not
+selection through the actual authorized API, and checks that reviewers see the
+policy instructions and disabled-category explanation. An actual API request
+attempts to deny a disabled category and verifies the recorded `not-required`
+outcome. These synthetic scenarios do not
 approve an operator's real policy, prove provider retention or unlock real intake.
