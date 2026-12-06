@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "71479f62329e38e86e23f965d5276500397c4cc3af389af3768ab986d8237df9",
+  "treeContentSha256": "d31a5eb80cb9351768dcbbb88dcae51ed0163f79134561ec9025d705e55bf1cf",
   "files": [
     {
       "path": ".dockerignore",
@@ -11980,8 +11980,8 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/portable-membership.mjs",
-      "bytes": 23353,
-      "sha256": "5716408cb8bc8dd2d5f94eb6eef0ff18f912eecb550e19ba434a97a46f0cea51",
+      "bytes": 23931,
+      "sha256": "2c05f8529c11b8cc0c7048da93ec61ab90c08878d5898876321a2c1872bfe607",
       "mode": "100644"
     },
     {
@@ -12004,8 +12004,8 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/roles-workflows.mjs",
-      "bytes": 9937,
-      "sha256": "fc3b53a43b1897305971d0959ed0c89a76c01c7a8b9295d4f1165c26ba8f0f40",
+      "bytes": 10170,
+      "sha256": "341dc673bf29e3f7f262733b6c1b6371faca36a9b5414c5663e5e024a79650f2",
       "mode": "100644"
     },
     {

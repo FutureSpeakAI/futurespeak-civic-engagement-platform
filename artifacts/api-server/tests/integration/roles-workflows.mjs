@@ -1,7 +1,7 @@
 /** Representative distinct-role workflows in the disposable isolated fixture. */
 import assert from "node:assert/strict";
 
-export async function verifyDistinctRoles({db,ownerBrowser,reviewerBrowser,reviewerId,memberBrowser,newBrowser,verifiedIdentity,verifyMfa,origin}){
+export async function verifyDistinctRoles({db,ownerBrowser,reviewerBrowser,reviewerId,memberBrowser,newBrowser,verifiedIdentity,verifyMfa,reuseActors={}}){
   assert.equal(process.env.GITHUB_ACTIONS,"true");
   assert.equal(process.env.ELIGIBILITY_SYNTHETIC_FIXTURE,"disposable-unix");
   assert.equal(process.env.ALLOW_EXTERNAL_DELIVERY,"false");
@@ -29,12 +29,14 @@ export async function verifyDistinctRoles({db,ownerBrowser,reviewerBrowser,revie
   }
   const member=await approve(memberBrowser),people={};
   for(const role of ["editor","moderator","organizer"]){
-    const browser=newBrowser(),person=await verifiedIdentity(browser,"Synthetic "+role);
+    const existing=reuseActors[role];
+    const browser=existing?.browser??newBrowser(),person=existing?.person??await verifiedIdentity(browser,"Synthetic "+role);
     await approve(browser);
     await ownerBrowser.action("role",{role},person.id);
     const session=await browser.session();
-    assert.deepEqual(session.roles,[role,"member"]);assert.equal(session.mfaVerified,false);
-    people[role]={browser,person};
+    assert.deepEqual(session.roles,[role,"member"]);
+    if(!existing)assert.equal(session.mfaVerified,false);
+    people[role]={browser,person,needsMfa:!session.twoFactorEnabled};
   }
   const guest=newBrowser();
   // Operational readiness and real launch approval are separate gates. This
@@ -48,7 +50,8 @@ export async function verifyDistinctRoles({db,ownerBrowser,reviewerBrowser,revie
     const published={...articleBody,status:"published",version:article.version,data:{reviewFeedback:"Synthetic review completed."}};
     await memberBrowser.request("/api/records/article/"+article.id,{method:"PATCH",body:published,status:403});
     await people.editor.browser.request("/api/records/article/"+article.id,{method:"PATCH",body:published,status:403,label:"editor must prove current-session MFA"});
-    for(const {browser,person} of Object.values(people)){
+    for(const {browser,person,needsMfa} of Object.values(people)){
+      if(!needsMfa){assert.equal((await browser.session()).mfaVerified,true);continue;}
       const factor=await browser.request("/api/auth/two-factor/enable",{method:"POST",body:{password:person.identity.password}});
       await verifyMfa(browser,factor.totpURI);
     }

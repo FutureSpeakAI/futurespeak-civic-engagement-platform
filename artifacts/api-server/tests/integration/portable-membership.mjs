@@ -272,21 +272,28 @@ try{
   await db.query("UPDATE eligibility_sources SET upload_expires_at=now()-interval '1 second' WHERE id=$1",[pending]);
   await action(ab,"mine");
   assert.equal((await db.query("SELECT count(*)::int AS n FROM eligibility_sources WHERE id=$1",[pending])).rows[0].n,0);
-  const beforeDelete=await checkpointPortableLedger(db,namespace,ledgerKey);
-  await ab.action("delete-account",{confirmation:"DELETE",newsletter:"withdraw"});
-  const afterDelete=await checkpointPortableLedger(db,namespace,ledgerKey);
-  const final=verifyEvidenceLedger(afterDelete,ledgerKey);
-  assert.equal(final.entries.length,4);
-  assert.ok(final.entries.every(e=>e.state==="deleted"&&e.bytes===undefined&&e.sha256===undefined));
-  assert.ok(afterDelete.ledger.revision>=beforeDelete.ledger.revision);
-  assert.equal((await db.query("SELECT count(*)::int AS n FROM eligibility_applications WHERE user_id=$1",[applicant.id])).rows[0].n,0);
-  console.log("PASS durable ledger: immutable refs/digests, shortening only, expiry, pending cleanup, account deletion and signed checkpoint retention");
-  console.log("PASS "+process.env.RESTRICTED_EVIDENCE_BACKEND+": real HTTP + PostgreSQL membership lifecycle, scoped assignment/revocation, immutable retries, source digest, denied/accepted decisions, independent appeal, evidence deletion, explicit approval and continued community closure");
+  // Reuse the distinct registered identities for role checks before deleting
+  // the original applicant. Registration permits only five accounts per hour
+  // per IP; the fixture must respect that limit without resetting its counters.
+  await action(ab,"withdraw",{},fourth);
   const {verifyNeutralPolicy}=await import("./neutral-policy.mjs");
   await verifyNeutralPolicy({db,ownerBrowser:ob,reviewerBrowser:rb,applicantBrowser:other,reviewerId:reviewer.id,image,action});
   const {verifyNotificationDispatch}=await import("./notification-dispatch.mjs");
   await verifyNotificationDispatch({db,ownerBrowser:ob,reviewerBrowser:rb,applicantBrowser:other,reviewerId:reviewer.id,action});
   const {verifyDistinctRoles}=await import("./roles-workflows.mjs");
-  await verifyDistinctRoles({db,ownerBrowser:ob,reviewerBrowser:rb,reviewerId:reviewer.id,memberBrowser:other,
-    newBrowser:()=>new Browser(),verifiedIdentity,verifyMfa,origin});
+  await verifyDistinctRoles({db,ownerBrowser:ob,reviewerBrowser:ob,reviewerId:owner.id,memberBrowser:other,
+    newBrowser:()=>new Browser(),verifiedIdentity,verifyMfa,
+    reuseActors:{moderator:{browser:rb,person:reviewer},organizer:{browser:ab,person:applicant}}});
+  const beforeDelete=await checkpointPortableLedger(db,namespace,ledgerKey);
+  await ab.action("delete-account",{confirmation:"DELETE",newsletter:"withdraw"});
+  const afterDelete=await checkpointPortableLedger(db,namespace,ledgerKey);
+  const final=verifyEvidenceLedger(afterDelete,ledgerKey);
+  assert.equal(final.entries.length,beforeDelete.ledger.entries.length);
+  const originalSources=new Set([first.sourceId,second.sourceId,third.sourceId,pending]);
+  assert.equal(final.entries.filter(e=>originalSources.has(e.ref.evidenceId)).length,4);
+  assert.ok(final.entries.every(e=>e.state==="deleted"&&e.bytes===undefined&&e.sha256===undefined));
+  assert.ok(afterDelete.ledger.revision>=beforeDelete.ledger.revision);
+  assert.equal((await db.query("SELECT count(*)::int AS n FROM eligibility_applications WHERE user_id=$1",[applicant.id])).rows[0].n,0);
+  console.log("PASS durable ledger: immutable refs/digests, shortening only, expiry, pending cleanup, account deletion and signed checkpoint retention");
+  console.log("PASS "+process.env.RESTRICTED_EVIDENCE_BACKEND+": real HTTP + PostgreSQL membership lifecycle, scoped assignment/revocation, immutable retries, source digest, denied/accepted decisions, independent appeal, evidence deletion, explicit approval and continued community closure");
 }finally{await db.end();}
