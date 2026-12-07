@@ -31,6 +31,16 @@ export async function verifyDistinctRoles({db,ownerBrowser,reviewerBrowser,revie
   for(const role of ["editor","moderator","organizer"]){
     const existing=reuseActors[role];
     const browser=existing?.browser??newBrowser(),person=existing?.person??await verifiedIdentity(browser,"Synthetic "+role);
+    // Ordinary membership approval intentionally refuses administrator targets.
+    // Reused reviewers return to member through the real owner action first.
+    if(existing){
+      const prior=await browser.session();
+      if(prior.roles.includes("administrator")){
+        await ownerBrowser.action("prelaunch-membership",{approval:"approved"},person.id,403);
+      }
+      await ownerBrowser.action("role",{role:"member"},person.id);
+      assert.deepEqual((await browser.session()).roles,["member"]);
+    }
     await approve(browser);
     await ownerBrowser.action("role",{role},person.id);
     const session=await browser.session();
@@ -38,6 +48,7 @@ export async function verifyDistinctRoles({db,ownerBrowser,reviewerBrowser,revie
     if(!existing)assert.equal(session.mfaVerified,false);
     people[role]={browser,person,needsMfa:!session.twoFactorEnabled};
   }
+  await people.moderator.browser.action("prelaunch-membership",{approval:"pending"},member.id,403);
   const guest=newBrowser();
   // Operational readiness and real launch approval are separate gates. This
   // deliberate SQL prerequisite opens only the network-isolated test DB; every

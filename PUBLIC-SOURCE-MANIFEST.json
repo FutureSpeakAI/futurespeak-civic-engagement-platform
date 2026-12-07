@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "d31a5eb80cb9351768dcbbb88dcae51ed0163f79134561ec9025d705e55bf1cf",
+  "treeContentSha256": "8e1758fcc8e988c14d9c7ace054e5fa430103cc262211b0516452f4b9e77373f",
   "files": [
     {
       "path": ".dockerignore",
@@ -12004,8 +12004,8 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/roles-workflows.mjs",
-      "bytes": 10170,
-      "sha256": "341dc673bf29e3f7f262733b6c1b6371faca36a9b5414c5663e5e024a79650f2",
+      "bytes": 10783,
+      "sha256": "362229e819d9742fc72c54a6b6f7892769ef6f2249ebb634e3a315e83a904914",
       "mode": "100644"
     },
     {
