@@ -51,6 +51,7 @@ try{
   // well as the HTTP authorization fixture. Only fictional blocked notes are
   // saved here; no readiness approval or opening is performed by this browser.
   const saved=JSON.parse(await readFile(`${dir}/synthetic-session.json`,"utf8"));
+  const nextActionNote="Complete actual operator checks before considering a real opening.";
   for(const width of [1280,320]){
     const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",timezoneId:"UTC"});
     await context.route("**/*",route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
@@ -72,7 +73,10 @@ try{
       await page.getByTestId("input-readiness-time").fill(new Date(Date.now()-60000).toISOString().slice(0,16));
       await page.getByTestId("input-readiness-evidence").fill("Fictional browser-form test only. Actual production security and human accessibility have not been checked by this synthetic fixture.");
       await page.getByTestId("input-readiness-reference").fill("synthetic-ci://owner-readiness/browser");
-      await form.getByLabel("Next action",{exact:true}).fill("Complete actual operator checks before considering a real opening.");
+      const nextAction=form.getByLabel("Next action",{exact:true});
+      if(width===320)assert.equal(await nextAction.inputValue(),nextActionNote,"persisted next action must keep its stable label");
+      await nextAction.fill(nextActionNote);
+      assert.equal(await form.getByRole("textbox",{name:"Next action",exact:true}).count(),1);
       assert.equal(await page.getByTestId("button-save-readiness").isDisabled(),true);
       await page.getByTestId("checkbox-readiness-attestation").check();
       const result=await new AxeBuilder({page}).include('[data-testid="form-readiness-record"]').withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();

@@ -6,7 +6,7 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "b27fa9e56d9c9e7ce1f2aa26a5a84021e85b03fde41c16a6d20a2f6a8dca5ea9",
+      "sha256": "1d02c62983843a8f3bf25e821905a812a284d8180ff11aa8d3bec050e11cd5f0",
       "files": 230
     },
     "dependencies": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "66e897195da171c09ce317edd8a0a018aba407bf0a54da8113ba52b1ad18673f",
+  "treeContentSha256": "dde6adfa05087d81fd48e5328e72b26a442f3df7c30a7b39dd49a1bed4993336",
   "files": [
     {
       "path": ".dockerignore",
@@ -12052,8 +12052,8 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/public-browser-a11y.mjs",
-      "bytes": 6628,
-      "sha256": "6f7e9247c2bde10a8969896007aa122630a8e7ccbf3c8ed6c66550c01b8d7bac",
+      "bytes": 6929,
+      "sha256": "d7cea8dcb61847f7f4eb21b5f47f08848d52f79fe24c94c68d4be6596a904b20",
       "mode": "100644"
     },
     {
@@ -12256,8 +12256,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/components/owner-readiness.tsx",
-      "bytes": 10111,
-      "sha256": "c22ef961a390349aa7fdcd12e5bc9cc1d459f1cf28fccace4cf5a090e9d6bd59",
+      "bytes": 10181,
+      "sha256": "65efa092ce92ff0c38b053819cfaf14392605c9fe1af62e7d0c1113144cc48fe",
       "mode": "100644"
     },
     {
