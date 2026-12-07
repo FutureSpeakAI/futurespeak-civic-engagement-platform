@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {eligibilityRules,normalizeEligibilityRules,qualifyingEventForClaim,applicationMeetsPolicy,
-  policyIsEffective,eligibilityValidUntil} from "../src/platform/eligibility-policy-rules";
+  policyIsEffective,eligibilityValidUntil,evidenceFreePolicy} from "../src/platform/eligibility-policy-rules";
 
 const rules={schemaVersion:2,participationRequired:true,residencyRequired:true,
   groupLabel:"Fictional cooperative",residencyJurisdiction:"Fictional district",
@@ -67,6 +67,17 @@ test("no-evidence policy still needs human review, and rejects unnecessary parti
   assert.throws(()=>qualifyingEventForClaim(optional,claim),/unnecessary/);
   assert.equal(applicationMeetsPolicy({...reviewed,qualifying_event_id:null},5,optional,now),true);
   assert.equal(applicationMeetsPolicy({...reviewed,qualifying_event_id:null,reviewer:null},5,optional,now),false);
+});
+test("ordinary document-free applications require both explicit opt-outs and an effective policy",()=>{
+  const optional=normalizeEligibilityRules({...rules,participationRequired:false,residencyRequired:false,qualifyingEvents:[]});
+  assert.equal(evidenceFreePolicy(optional,now),true);
+  assert.equal(evidenceFreePolicy(optional,Date.parse(rules.effectiveFrom)-1),false);
+  assert.equal(evidenceFreePolicy(optional,Date.parse(rules.effectiveUntil)),false);
+  assert.equal(evidenceFreePolicy({...optional,residencyRequired:true},now),false);
+  assert.equal(evidenceFreePolicy({...optional,participationRequired:true},now),false);
+  assert.equal(evidenceFreePolicy({...optional,residencyRequired:undefined} as any,now),false);
+  assert.equal(applicationMeetsPolicy({...reviewed,qualifying_event_id:null},6,optional,now),false);
+  assert.equal(applicationMeetsPolicy({...reviewed,qualifying_event_id:null,status:"submitted"},5,optional,now),false);
 });
 test("legacy rules retain every configured year, primary/runoff semantics and residency boundary",()=>{
   const legacy=normalizeEligibilityRules({years:[2020,2022],participationRequired:true,residencyRequired:true,

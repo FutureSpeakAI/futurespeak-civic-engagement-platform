@@ -28,7 +28,7 @@ export function EligibilityAdmin() {
   );
   return (
     <Page>
-      <PageHead kicker="Dedicated reviewer workspace" title="Eligibility review" lede="Separate decisions for participation and residency. Every review deletes source evidence. Member approval is its own step." />
+      <PageHead kicker="Dedicated reviewer workspace" title="Eligibility review" lede="Review each application under the current policy. Requirements marked not required need no source documents. Member approval is its own step." />
       <div className="flex flex-wrap gap-2 mb-6"><Link href="/admin/prelaunch" className="btn btn-ghost btn-sm">Back to prelaunch administration</Link></div>
       {q.isLoading ? <Skeleton lines={8} /> : q.error ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : q.data && (
         <div className="space-y-10">
@@ -80,7 +80,7 @@ function Inspector({ id, applicantId, policy, reasons, self, onDone, intakeAvail
           </figure>
         ))}</div>
       )}
-      {a.status === 'submitted' && (self ? <Notice tone="warn">Self-review is not allowed.</Notice> : a.policyVersion !== policy.version ? <Notice tone="warn">This application belongs to a superseded policy. A new application and review under the current policy are required.</Notice> : intakeAvailable && policy.active ? <ReviewForm onDone={onDone} id={id} revision={a.revision} reasons={reasons} policy={policy} /> : <Notice tone="warn">Eligibility decisions are unavailable outside isolated automated fixtures.</Notice>)}
+      {a.status === 'submitted' && (self ? <Notice tone="warn">Self-review is not allowed.</Notice> : a.policyVersion !== policy.version ? <Notice tone="warn">This application belongs to a superseded policy. A new application and review under the current policy are required.</Notice> : intakeAvailable && policy.active ? <ReviewForm onDone={onDone} id={id} revision={a.revision} reasons={reasons} policy={policy} /> : <Notice tone="warn">Review is unavailable under the current policy. Ordinary applications must require no source documents.</Notice>)}
       {!!q.data.appeals?.length && <AppealReview id={a.id} appeals={q.data.appeals} enabled={intakeAvailable && !self} />}
       {a.status === 'accepted' && applicantId && (a.eligibilityCurrent ? <MemberApproval applicantId={applicantId} /> : <Notice tone="warn">This acceptance no longer satisfies the current policy or review deadline. Admission requires a new application and review.</Notice>)}
     </div>
@@ -88,7 +88,7 @@ function Inspector({ id, applicantId, policy, reasons, self, onDone, intakeAvail
 }
 
 
-/** These controls are available only in the guarded synthetic workflow. */
+/** Case assignment never grants evidence-intake or membership permissions. */
 function AssignmentPanel() {
   const q = useAssignments(true);
   const {run,pending}=useAct();
@@ -110,7 +110,7 @@ function AssignmentPanel() {
   }
   return <section className="panel p-5 space-y-4" aria-labelledby="assignment-heading">
     <h2 id="assignment-heading" className="font-display text-2xl">Case reviewer assignments</h2>
-    <p className="hint">Assign only active MFA-enrolled staff. Assignment is case-specific and never grants membership or opens the community. Synthetic fixture only.</p>
+    <p className="hint">Assign only active MFA-enrolled staff to another person's case. Assignment is case-specific and never grants membership or opens the community.</p>
     {q.isLoading?<Skeleton lines={3}/>:q.error?<ErrorState error={q.error} onRetry={()=>q.refetch()}/>:<>
       <div className="field"><label className="label" htmlFor="assignment-case">Case</label>
         <select id="assignment-case" className="input" data-testid="assignment-case" value={caseId} onChange={e=>{setCaseId(e.target.value);setReviewer('');setMessage('');}}>
@@ -189,7 +189,7 @@ function ReviewForm({ id, revision, reasons, policy, onDone }: { onDone: () => v
       {block('participation', P_REASONS)}{block('residency', R_REASONS)}
       {err && <Notice tone="bad">{err}</Notice>}
       <button className="btn btn-ink" disabled={pending || readonly} data-testid="button-review-save">Save decisions</button>
-      <ConfirmDialog open={open} onOpenChange={setOpen} title="Save this human review?" body="Only requirements in this policy determine the outcome. Source evidence is deleted immediately, including for correction or denial. Membership stays pending until a separate approval." confirmLabel="Save and delete evidence"
+      <ConfirmDialog open={open} onOpenChange={setOpen} title="Save this human review?" body={policy.rules.participationRequired || policy.rules.residencyRequired ? "Only requirements in this policy determine the outcome. Source evidence is deleted immediately, including for correction or denial. Membership stays pending until a separate approval." : "This policy requires no source documents. Record that you have reviewed this application under the current policy. Membership stays pending until a separate administrator approval."} confirmLabel={policy.rules.participationRequired || policy.rules.residencyRequired ? "Save and delete evidence" : "Save human review"}
         onConfirm={async () => { try { const r = await run(ACT('review'), id, { revision, ...v }); if (!r.ok) throw new Error(r.message); onDone(); qc.removeQueries({ queryKey: [...ELIG_KEY, 'inspect', id] }); toast({ title: r.message }); } catch (x) { throw new Error(errMsg(x)); } finally { refresh(); } }} />
     </form>
   );
@@ -205,7 +205,7 @@ function MemberApproval({ applicantId }: { applicantId: string }) {
     <div className="border-t border-border pt-4 space-y-2">
       <p className="hint">Eligibility accepted. Approval records "Member approved" only; the community stays closed.</p>
       <button className="btn btn-outline btn-sm" disabled={readonly} onClick={() => setOpen(true)} data-testid="button-member-approve">Approve membership</button>
-      <ConfirmDialog open={open} onOpenChange={setOpen} title="Mark Member approved?" body="Requires current-policy accepted evidence and verified email. Roles and community closure are unchanged." confirmLabel="Approve"
+      <ConfirmDialog open={open} onOpenChange={setOpen} title="Mark Member approved?" body="Requires an accepted human review under the current policy and verified email. Roles and community closure are unchanged." confirmLabel="Approve"
         onConfirm={async () => { try { const r = await run('prelaunch-membership', applicantId, { approval: 'approved' }); if (!r.ok) throw new Error(r.message); toast({ title: r.message }); } finally { refresh(); } }} />
     </div>
   );
@@ -248,7 +248,7 @@ function PolicyEditor({ policy }: { policy: Policy }) {
   return (
     <ReadonlyFields><form onSubmit={check} className="panel p-6 space-y-4" noValidate aria-labelledby="pe-h">
       <h2 id="pe-h" className="font-display text-2xl flex gap-2 items-center"><Lock size={18} />Eligibility policy <span className="meta">v{policy.version} · owner only</span></h2>
-      <p className="hint">Define your organization's requirements. This changes eligibility rules; it does not open intake, approve members or open the community. One listed event is sufficient when participation is required.</p>
+      <p className="hint">Define your organization's requirements. Disabling both evidence requirements permits applications without source documents once the policy is effective. This never enables document uploads, approves members or opens the community. One listed event is sufficient when participation is required.</p>
       <div className="field"><label className="label" htmlFor="pe-group">Participation group</label><input id="pe-group" className="input" maxLength={100} value={f.groupLabel} onChange={e => setF({ ...f, groupLabel: e.target.value })} data-testid="input-policy-group" /></div>
       <label className="flex gap-2 text-sm"><input type="checkbox" checked={f.participationRequired} onChange={e => setF({ ...f, participationRequired: e.target.checked })} data-testid="checkbox-policy-participation" />Participation evidence required</label>
       <div className="field"><label className="label" htmlFor="pe-participation-instructions">Participation evidence instructions</label><textarea id="pe-participation-instructions" className="input" maxLength={1000} value={f.participationInstructions} onChange={e => setF({ ...f, participationInstructions: e.target.value })} /></div>

@@ -11,7 +11,7 @@ import { useEligibilityPolicy, useMine, useRefreshEligibility, ACT, FILE_TYPES, 
 export function RetentionNotice({ retention }: { retention: Retention }) {
   return (
     <div className="space-y-2" data-testid="text-eligibility-retention">
-      {!retention.intakeAvailable ? <Notice tone="warn"><strong>Applications and evidence uploads are unavailable.</strong> {retention.unavailableReason}</Notice> : <Notice tone="warn"><strong>Isolated automated fixture.</strong> Fictional test images only. Do not upload real records.</Notice>}
+      {!retention.intakeAvailable ? <Notice tone="warn"><strong>Applications and evidence uploads are unavailable.</strong> {retention.unavailableReason}</Notice> : retention.evidenceIntakeAvailable ? <Notice tone="warn"><strong>Isolated automated fixture.</strong> Fictional test images only. Do not upload real records.</Notice> : <Notice tone="info"><strong>No source documents required.</strong> You can request membership review under the current policy. Do not supply personal records; document uploads and reads remain unavailable.</Notice>}
       <p className="hint">{retention.text}</p>
     </div>
   );
@@ -46,7 +46,7 @@ export function LiveRequirements() {
     <div className="space-y-3" data-testid="live-requirements">
       {q.isLoading ? <Skeleton lines={3} /> : q.error ? <Notice tone="warn">The current eligibility policy could not be loaded. Admission is unavailable until it is configured.</Notice> : <RequirementSummary policy={q.data?.policy} />}
       <PathNotice policy={q.data?.policy} />
-      <Link href="/account/eligibility" className="btn btn-outline btn-sm" data-testid="link-eligibility">Eligibility evidence</Link>
+      <Link href="/account/eligibility" className="btn btn-outline btn-sm" data-testid="link-eligibility">Membership application</Link>
     </div>
   );
 }
@@ -65,7 +65,7 @@ export function EligibilityApplicant() {
   if (!me.authenticated) return null;
   return (
     <Page narrow>
-      <PageHead kicker="Private membership review" title="Eligibility evidence" lede="Voluntary, private and reviewed by a person. Nothing here appears on your public profile." />
+      <PageHead kicker="Private membership review" title="Membership application" lede="Voluntary, private and reviewed by a person under the current policy. Nothing here appears on your public profile." />
       <div className="mb-6"><Link href="/account" className="btn btn-ghost btn-sm">Back to your account</Link></div>
       {q.isLoading ? <div aria-busy="true"><Skeleton lines={8} /></div> : q.error ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : q.data ? <Body d={q.data} /> : null}
     </Page>
@@ -80,10 +80,10 @@ function Body({ d }: { d: Mine }) {
       <RetentionNotice retention={d.retention} />
       <RequirementSummary policy={d.policy} />
       <PathNotice policy={d.policy} />
-      {!d.emailVerified && <Notice tone="warn">Verify your email before providing evidence. <Link href="/account/security" className="underline">Go to security</Link>.</Notice>}
+      {!d.emailVerified && <Notice tone="warn">Verify your email before applying for membership. <Link href="/account/security" className="underline">Go to security</Link>.</Notice>}
       {a && <StatusPanel d={d} />}
       {a && (a.status === 'denied' || !!d.appeals?.length) && <ApplicantAppeal d={d} />}
-      {d.retention.intakeAvailable && d.policy.active && a && live && a.status === 'draft' && <Evidence d={d} />}
+      {d.retention.evidenceIntakeAvailable && (d.policy.rules.participationRequired || d.policy.rules.residencyRequired) && d.policy.active && a && live && a.status === 'draft' && <Evidence d={d} />}
       {d.retention.intakeAvailable && d.policy.active && (!a || !live) && !d.appeals?.some(a=>a.state==='pending') && d.emailVerified && <StartForm key={d.policy.version} policy={d.policy} again={!!a} />}
     </div>
   );
@@ -106,11 +106,11 @@ function ApplicantAppeal({d}:{d:Mine}) {
     {!!d.appeals?.length?d.appeals.map(a=><div key={a.id}><p>{APPEAL_REASONS[a.reason]??'Review concern'} · <strong className="capitalize" data-testid="appeal-status">{a.state}</strong></p>
       <p className="hint">An appeal is not membership approval. Deleted evidence is not restored.</p></div>):
       d.retention.intakeAvailable&&d.emailVerified&&d.application?.status==='denied'?<form className="space-y-3" onSubmit={submit}>
-        <p className="hint">Request an independent review using a structured reason. Do not submit real personal information in this test environment.</p>
+        <p className="hint">Request an independent review using a structured reason. Do not include personal records.</p>
         <label className="label" htmlFor="appeal-reason">Reason for appeal</label>
         <select className="input" id="appeal-reason" value={reason} onChange={e=>setReason(e.target.value as keyof typeof APPEAL_REASONS)}>{Object.entries(APPEAL_REASONS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
         <button className="btn btn-ink" type="submit" disabled={pending||readonly} data-testid="appeal-submit">Request independent review</button>
-      </form>:<Notice tone="warn">New appeal requests are unavailable in ordinary operation.</Notice>}
+      </form>:<Notice tone="warn">A new appeal is unavailable under the current policy or application state.</Notice>}
     <div aria-live="polite">{message&&<Notice tone={error?'bad':'ok'}>{message}</Notice>}</div>
   </section>;
 }
@@ -139,7 +139,7 @@ function StatusPanel({ d }: { d: Mine }) {
       <dl className="meta grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
         {(a.qualifyingEventId || a.electionYear != null) && <><dt>Event</dt><dd>{a.qualifyingEventLabel ?? a.qualifyingEventId ?? `${a.electionYear} ${a.electionType ?? ''}`}</dd></>}
         <dt>Policy</dt><dd>v{a.policyVersion}{stale ? ' (superseded)' : ''}</dd>
-        {a.expiresAt && live && <><dt>Evidence access ends</dt><dd>{fmtDate(a.expiresAt)}</dd></>}
+        {a.expiresAt && live && <><dt>Application expires</dt><dd>{fmtDate(a.expiresAt)}</dd></>}
         {a.reviewedAt && <><dt>Reviewed</dt><dd>{fmtDate(a.reviewedAt)}</dd></>}
         {a.status === 'accepted' && a.validUntil && <><dt>Eligibility ends</dt><dd>{fmtDate(a.validUntil)}</dd></>}
       </dl>
@@ -153,14 +153,14 @@ function StatusPanel({ d }: { d: Mine }) {
         </div>
       )}
       {a.status === 'accepted' && (a.eligibilityCurrent ? <Notice tone="ok">Eligibility is current. Member approval is a separate step by an administrator, and the community stays closed until it opens. Policy changes and any review deadline require a new application.</Notice> : <Notice tone="warn">This acceptance no longer establishes current eligibility. A new application and review are required before admission.</Notice>)}
-      {a.status === 'correction' && <Notice tone="warn">Your earlier images were deleted after review. {d.retention.intakeAvailable ? 'Start a corrected fictional application below.' : 'New applications and replacement uploads are currently unavailable.'}</Notice>}
-      {(a.status === 'denied' || a.status === 'expired' || a.status === 'withdrawn') && <p className="hint">Source evidence for this application has been deleted. {d.retention.intakeAvailable ? 'You can start a new fictional application below.' : 'New applications and replacement uploads are currently unavailable.'}</p>}
+      {a.status === 'correction' && <Notice tone="warn">Review requested a new application. {d.retention.intakeAvailable ? 'Start a corrected application below.' : 'New applications and replacement uploads are currently unavailable.'}</Notice>}
+      {(a.status === 'denied' || a.status === 'expired' || a.status === 'withdrawn') && <p className="hint">Any active source evidence was deleted when this application ended. {d.retention.intakeAvailable ? 'You can start a new application below.' : 'New applications and replacement uploads are currently unavailable.'}</p>}
       {stale && live && <Notice tone="warn">The policy changed. Withdraw this application and apply under the current policy.</Notice>}
       {a.status === 'submitted' && <p className="hint">Awaiting private human review. This page refreshes every 15 seconds.</p>}
       {(live || a.status === 'accepted') && (
         <div className="flex flex-wrap gap-2">
           {d.retention.intakeAvailable && a.status === 'draft' && <button className="btn btn-ink" disabled={pending || !ready || stale || !d.policy.active} onClick={submit} data-testid="button-eligibility-submit"><FileCheck2 size={15} />Submit for review</button>}
-          <button className="btn btn-outline" disabled={pending} onClick={() => setWithdraw(true)} data-testid="button-eligibility-withdraw">{a.status === 'accepted' ? 'Withdraw accepted eligibility' : 'Withdraw and delete evidence'}</button>
+          <button className="btn btn-outline" disabled={pending} onClick={() => setWithdraw(true)} data-testid="button-eligibility-withdraw">{a.status === 'accepted' ? 'Withdraw accepted eligibility' : 'Withdraw application'}</button>
         </div>
       )}
       {a.status === 'draft' && !ready && <p className="hint">Submission needs a confirmed image for each required item. To replace an image, withdraw this draft and start again.</p>}
@@ -233,16 +233,17 @@ function StartForm({ policy, again }: { policy: Policy; again: boolean }) {
   const refresh = useRefreshEligibility();
   const { toast } = useToast();
   const needP = policy.rules.participationRequired;
+  const needEvidence = needP || policy.rules.residencyRequired;
   const [f, setF] = useState({ qualifyingEventId: '', jurisdiction: '', actualParticipation: false, ownRecords: false, redacted: false, consent: false });
   const [err, setErr] = useState('');
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (needP && !f.qualifyingEventId) { setErr('Choose your one qualifying event.'); return; }
     if (needP && f.jurisdiction.trim().length < 2) { setErr('Name the jurisdiction or organization that issued your record.'); return; }
-    if ((needP && !f.actualParticipation) || !f.ownRecords || !f.redacted || !f.consent) { setErr('All confirmations are required.'); return; }
+    if ((needP && !f.actualParticipation) || (needEvidence && (!f.ownRecords || !f.redacted)) || !f.consent) { setErr('All displayed confirmations are required.'); return; }
     setErr('');
     try {
-      const r = await run(ACT('start'), undefined, { policyVersion: policy.version, consent: true, ownRecords: true, redacted: true, ...(needP ? { qualifyingEventId: f.qualifyingEventId, actualParticipation: true, jurisdiction: f.jurisdiction.trim() } : {}) });
+      const r = await run(ACT('start'), undefined, { policyVersion: policy.version, consent: true, ...(needEvidence ? { ownRecords: true, redacted: true } : {}), ...(needP ? { qualifyingEventId: f.qualifyingEventId, actualParticipation: true, jurisdiction: f.jurisdiction.trim() } : {}) });
       if (!r.ok) { setErr(r.message); return; }
       toast({ title: r.message });
     } catch (x) { setErr(errMsg(x)); } finally { refresh(); }
@@ -253,7 +254,7 @@ function StartForm({ policy, again }: { policy: Policy; again: boolean }) {
   return (
     <form onSubmit={submit} className="panel p-6 space-y-4" noValidate aria-labelledby="el-start">
       <h2 id="el-start" className="font-display text-2xl">{again ? 'Start a new application' : 'Start an application'}</h2>
-      <p className="hint">Optional. Starting records your consent under policy v{policy.version}. You can withdraw at any time, which deletes uploaded evidence.</p>
+      <p className="hint">Optional. Starting records your consent under policy v{policy.version}. You can withdraw at any time. {!needEvidence && 'This application asks for no source documents, home address or participation history.'}</p>
       {needP && <><div className="field"><label className="label" htmlFor="el-event">Qualifying event</label>
         <select id="el-event" className="input" value={f.qualifyingEventId} onChange={(e) => { const selected = policy.rules.qualifyingEvents.find(event => event.id === e.target.value); setF({ ...f, qualifyingEventId: e.target.value, jurisdiction: selected?.jurisdiction ?? '' }); }} data-testid="select-qualifying-event">
           <option value="">Choose</option>{policy.rules.qualifyingEvents.map(event => <option key={event.id} value={event.id}>{[event.label, event.cycle, event.jurisdiction].filter(Boolean).join(' · ')}</option>)}</select></div>
@@ -262,9 +263,9 @@ function StartForm({ policy, again }: { policy: Policy; again: boolean }) {
         <p className="hint">Identify the record's issuer. Do not enter your home address or personal identifiers.</p></div></>}
       <fieldset className="space-y-2"><legend className="label mb-1">Confirmations</legend>
         {needP && box('actualParticipation', 'The record shows my own participation in the selected event under the requirements above.')}
-        {box('ownRecords', 'The records are my own.')}
-        {box('redacted', 'I will redact unrelated history, personal identifiers and sensitive details that this policy does not require.')}
-        {box('consent', 'I opt in to private human review of these records under the retention terms above.')}
+        {needEvidence && box('ownRecords', 'The records are my own.')}
+        {needEvidence && box('redacted', 'I will redact unrelated history, personal identifiers and sensitive details that this policy does not require.')}
+        {box('consent', needEvidence ? 'I opt in to private human review of these records under the retention terms above.' : 'I request private human review of my membership application under the current policy, without source documents.')}
       </fieldset>
       {err && <Notice tone="bad">{err}</Notice>}
       <button className="btn btn-ink" disabled={pending} data-testid="button-eligibility-start"><ShieldAlert size={15} />{pending ? 'Starting...' : 'Start private application'}</button>

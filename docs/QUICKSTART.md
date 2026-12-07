@@ -55,6 +55,10 @@ for a long-running service configuration.
    after successful activation and restart services.
 7. Ownership does not establish reviewed legal policies, provider configuration
    or an open community. Complete [owner review](ADMIN-GUIDE.md) before any opening.
+   For membership that needs no source documents, deliberately configure both
+   evidence requirements off and follow the
+   [ordinary membership procedure](MEMBERSHIP-POLICY.md#ordinary-membership-without-source-documents).
+   Verified identity, assigned human review and separate approval remain required.
 
 No default accounts or automatic civic imports exist. Optional `seed` creates
 explicitly labeled generic examples; it does not bypass closure.

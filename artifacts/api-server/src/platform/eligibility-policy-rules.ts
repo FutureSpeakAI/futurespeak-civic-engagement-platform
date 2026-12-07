@@ -60,6 +60,11 @@ export function policyIsEffective(rules:PolicyRules,now:Date|number=Date.now()){
     (!rules.effectiveUntil||time<Date.parse(rules.effectiveUntil));
 }
 
+/** Explicit policy choice only; this never enables any source-evidence route. */
+export function evidenceFreePolicy(rules:PolicyRules,now:Date|number=Date.now()){
+  return rules.participationRequired===false&&rules.residencyRequired===false&&policyIsEffective(rules,now);
+}
+
 export function eligibilityValidUntil(rules:PolicyRules,reviewedAt:Date|string|null){
   const reviewed=reviewedAt===null?NaN:new Date(reviewedAt).getTime();
   if(!Number.isFinite(reviewed))return null;

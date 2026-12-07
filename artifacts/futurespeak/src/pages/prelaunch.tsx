@@ -55,7 +55,7 @@ export function Landing() {
         <div className="panel p-6 md:p-8 flex flex-col gap-4">
           <p className="kicker">Separate choice</p>
           <h2 className="font-display text-3xl">Register for future access</h2>
-          <p className="text-muted-foreground">Choose a display name and create an account. A pseudonym is fine. Signing up needs no home address or proof. Membership review later asks for private, redacted evidence under the current eligibility policy; see <Link href="/membership" className="underline">membership</Link>.</p>
+          <p className="text-muted-foreground">Choose a display name and create an account. A pseudonym is fine. Signing up needs no home address or proof. Membership review follows the current eligibility policy; see <Link href="/membership" className="underline">membership</Link>.</p>
           <p className="text-muted-foreground">Your account stays pending while we finish the site and review registrations. Verifying your email doesn't approve membership. Even approved accounts wait until the community opens. Registration doesn't sign you up for email updates.</p>
           <div className="flex flex-wrap gap-2 mt-auto">
             <Link href="/account/register" className="btn btn-ink" data-testid="link-landing-register">Register for future access</Link>

@@ -9,7 +9,7 @@ export type Rules = { schemaVersion: 2; legacy: boolean; participationRequired: 
   groupLabel: string; residencyJurisdiction: string; participationInstructions: string; residencyInstructions: string;
   qualifyingEvents: QualifyingEvent[]; effectiveFrom: string | null; effectiveUntil: string | null; renewAfterDays: number | null };
 export type Policy = { version: number; rules: Rules; active: boolean };
-export type Retention = { accessDays: number; text: string; syntheticOnly: boolean; intakeAvailable: boolean; unavailableReason: string };
+export type Retention = { accessDays: number; text: string; syntheticOnly: boolean; intakeAvailable: boolean; evidenceIntakeAvailable: boolean; unavailableReason: string };
 export type Application = {
   id: string; policyVersion: number; electionYear: number | null; electionType: 'primary' | 'runoff' | null; jurisdiction: string;
   qualifyingEventId: string | null; qualifyingEventLabel: string | null; validUntil: string | null; eligibilityCurrent: boolean;
@@ -33,7 +33,7 @@ export const MAX_BYTES = 3145728;
 export const LIVE = ['draft', 'submitted'];
 export const evidenceUrl = (id: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/eligibility/evidence/${encodeURIComponent(id)}`;
 export const STATUS_LABEL: Record<string, string> = {
-  draft: 'Draft, evidence needed', submitted: 'Submitted for private review', accepted: 'Eligibility accepted', denied: 'Not accepted',
+  draft: 'Draft, not submitted', submitted: 'Submitted for private review', accepted: 'Eligibility accepted', denied: 'Not accepted',
   correction: 'Correction requested', withdrawn: 'Withdrawn', expired: 'Expired',
 };
 export const statusChip = (s: string) => s === 'accepted' ? 'chip-accent' : s === 'denied' ? 'chip-bad' : s === 'withdrawn' || s === 'expired' ? '' : 'chip-warn';

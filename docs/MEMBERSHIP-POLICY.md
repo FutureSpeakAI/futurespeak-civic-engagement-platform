@@ -3,7 +3,46 @@
 Membership policy is versioned operator configuration. The public distribution
 has no adopted group, jurisdiction or eligibility event list. Source-evidence
 intake remains locked outside the existing disposable synthetic fixture; policy
-configuration does not enable it.
+configuration does not enable source uploads or source reads.
+
+## Ordinary membership without source documents
+
+An ordinary installation can accept applications under an explicitly configured,
+currently effective policy with both `participationRequired` and
+`residencyRequired` set to `false`. No such policy is automatically adopted for an
+installation. The operator remains responsible for whether this policy is
+appropriate for their community.
+
+1. Configure the initial policy using the protected operator procedure in
+   [Configuration](CONFIGURATION.md), or version it through the authorized owner
+   interface. Disable both evidence requirements intentionally; explain the
+   membership policy in the instructions. New versions invalidate earlier reviews.
+2. The applicant registers and verifies control of their email, then opens
+   `/account/eligibility`. This form requests membership-review consent only. It
+   does not ask for an address, participation history, record ownership, redaction
+   attestation or document uploads.
+3. The applicant submits the draft. The owner assigns an eligible reviewer; the
+   applicant cannot review their own application. The reviewer must be an active,
+   authorized account with enrolled MFA and current-session proof.
+4. The assigned reviewer inspects and accepts the submitted application. Both
+   evidence categories are recorded as not required by this policy. A stale
+   revision, stale policy, future/expired policy or unassigned review is refused.
+5. An administrator separately approves membership. Approval alone does not open
+   a closed community. The owner controls opening through the existing reviewed
+   launch procedure.
+
+A real member still needs a working email-verification path or a supported
+provider that establishes verified identity. Turning off a registration setting
+does not manufacture verified identity. Automated tests set this prerequisite
+only for exact fictional accounts in a disposable database; they do not prove
+real delivery or provide an operator shortcut around identity verification.
+
+All ordinary source-document endpoints remain unavailable. An application with
+any source row, including a deleted row, or stored participation-record details
+cannot enter this document-free review path. Reviewer queues and assignment lists
+exclude such cases. A new policy requiring evidence immediately stops ordinary
+applications and invalidates prior eligibility; changing it back does not revive
+an old acceptance. Withdrawal remains available and returns membership to pending.
 
 ## Supported requirements
 
@@ -102,6 +141,13 @@ The pure policy tests exercise legacy compatibility, named non-election events,
 issuer restrictions, malformed/downgraded schemas, no-evidence policies,
 effective-date boundaries, renewal expiry, required outcomes and superseded
 versions without accessing an installation.
+
+The native runtime/upgrade harness also exercises this ordinary document-free
+workflow in production mode **without** the synthetic-intake flag: real API
+application, assigned MFA review, separate approval, a member contribution after
+the disposable installation's opening prerequisite, policy invalidation and
+source-linked-case refusal. The helper asserts that source upload/download stay
+locked. Refer to the exact commit's CI result before claiming this scenario passed.
 
 The existing isolated local/S3 HTTP/PostgreSQL fixture now also includes a neutral
 event application, unnecessary-category rejection, actual encrypted participation

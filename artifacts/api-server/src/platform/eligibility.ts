@@ -4,7 +4,7 @@ import type {PoolClient} from "pg";
 import {actor,requireActor,privileged,type Actor} from "./auth";
 import {query,transaction,assert,audit,uid,throttle} from "./database";
 import {currentEligibilityPolicy,eligibilityRules} from "./eligibility-policy";
-import {qualifyingEventForClaim,applicationMeetsPolicy,eligibilityValidUntil} from "./eligibility-policy-rules";
+import {qualifyingEventForClaim,applicationMeetsPolicy,eligibilityValidUntil,evidenceFreePolicy} from "./eligibility-policy-rules";
 import {eligibilityStore} from "./eligibility-storage";
 import {assertEligibilityIntake, isolatedEligibilityFixture, intakeUnavailable} from "./eligibility-intake";
 import {GetEligibilityEvidenceParams} from "@workspace/api-zod";
@@ -37,6 +37,20 @@ const mutable=(a:any)=>["draft","submitted"].includes(a.status);
 function activePolicy(policy:Awaited<ReturnType<typeof currentEligibilityPolicy>>){
   assert(policy.active,409,"This eligibility policy is not currently effective. Intake and admission are unavailable.");
 }
+function assertEvidenceFreePolicy(policy:Awaited<ReturnType<typeof currentEligibilityPolicy>>){
+  assert(evidenceFreePolicy(policy.rules,policy.checked_at),503,intakeUnavailable);
+}
+/** Use after locking the current policy and application, before any mutation. */
+async function assertEvidenceFreeApplication(a:any,policy:Awaited<ReturnType<typeof currentEligibilityPolicy>>,c:PoolClient){
+  assertEvidenceFreePolicy(policy);
+  assert(a.policy_version===policy.version,409,"The policy changed. Withdraw and apply under the current policy.");
+  assert(a.election_year===null&&a.election_type===null&&!a.qualifying_event_id&&!a.jurisdiction,
+    503,"Applications containing source-record details remain unavailable for ordinary review.");
+  const sourceRows=await query("SELECT 1 FROM eligibility_sources WHERE application_id=$1 LIMIT 1",[a.id],c);
+  assert(!sourceRows.length,503,"Applications with source-evidence records remain unavailable for ordinary review.");
+}
+const evidenceFreeCaseSql=`a.election_year IS NULL AND a.election_type IS NULL AND a.qualifying_event_id IS NULL
+  AND a.jurisdiction='' AND NOT EXISTS(SELECT 1 FROM eligibility_sources s WHERE s.application_id=a.id)`;
 async function application(id:string,c?:PoolClient){
   const [a]=await query("SELECT * FROM eligibility_applications WHERE id=$1 FOR UPDATE",[id],c);
   assert(a,404,"Application not found.");return a;
@@ -126,11 +140,13 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
   if(!action.startsWith(base))return null;
   const operation=action.slice(base.length);
   const policy=await currentEligibilityPolicy();
+  const fixture=await isolatedEligibilityFixture(),noEvidence=evidenceFreePolicy(policy.rules,policy.checked_at);
   const retention={
     accessDays:30,
-    text:"Ordinary application and source-evidence intake is closed. Only isolated disposable automated fixtures may exercise fictional evidence workflows. Source access expires within 30 days. Final decisions and withdrawal delete active source evidence before completion; expiration cleanup retries while awake and at startup. This does not guarantee physical deletion from all provider copies or backups during prolonged outages. Operational privacy and retention requirements remain unresolved.",
-    syntheticOnly:process.env.NODE_ENV!=="production",
-    intakeAvailable:await isolatedEligibilityFixture(),
+    text:noEvidence&&!fixture?"This policy requires no source documents. The application records your consent and review outcome only. A verified email, assigned human review and separate administrator approval remain required. Draft applications expire after 30 days; withdrawal ends eligibility and returns membership to pending. Source-document uploads and reads remain unavailable.":"Ordinary source-evidence intake is closed. Only isolated disposable automated fixtures may exercise fictional evidence workflows. Source access expires within 30 days. Final decisions and withdrawal delete active source evidence before completion; expiration cleanup retries while awake and at startup. This does not guarantee physical deletion from all provider copies or backups during prolonged outages. Operational privacy and retention requirements remain unresolved.",
+    syntheticOnly:fixture,
+    intakeAvailable:fixture||noEvidence,
+    evidenceIntakeAvailable:fixture,
     unavailableReason:intakeUnavailable,
   };
   if(operation==="policy")return {ok:true,data:{policy,retention,reasons}};
@@ -138,7 +154,8 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
   if(!["mine","withdraw"].includes(operation))assert(who.status==="active",403,"This account is restricted.");
   // Reject before parsing/storing applicant details, authorizing uploads or
   // running any source-storage operation. Withdrawal/cleanup are not intake.
-  if(["start","upload","confirm","submit","review","assign","appeal","appeal-review"].includes(operation))await assertEligibilityIntake();
+  if(["upload","confirm"].includes(operation))await assertEligibilityIntake();
+  if(!fixture&&["start","submit","review","assign","appeal","appeal-review"].includes(operation))assertEvidenceFreePolicy(policy);
   await expireEligibilitySources();
   if(operation==="mine"){
     const [a]=await query("SELECT * FROM eligibility_applications WHERE user_id=$1 ORDER BY created_at DESC LIMIT 1",[who.id]);
@@ -149,9 +166,12 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
     await applicant(who);
     const input=z.object({policyVersion:z.number().int(),qualifyingEventId:z.string().min(1).max(64).optional(),electionYear:z.number().int().optional(),electionType:z.enum(["primary","runoff"]).optional(),
       party:z.string().trim().min(2).max(100).optional(),actualParticipation:z.literal(true).optional(),consent:z.literal(true),
-      ownRecords:z.literal(true),redacted:z.literal(true),jurisdiction:z.string().trim().min(2).max(100).optional()}).strict().parse(value);
+      ownRecords:z.literal(true).optional(),redacted:z.literal(true).optional(),jurisdiction:z.string().trim().min(2).max(100).optional()}).strict().parse(value);
     assert(input.policyVersion===policy.version,409,"The eligibility policy changed. Read it before applying.");
     activePolicy(policy);
+    if(policy.rules.participationRequired||policy.rules.residencyRequired)
+      assert(input.ownRecords&&input.redacted,400,"Confirm ownership and redaction of the required records.");
+    else if(!fixture)assert(input.ownRecords===undefined&&input.redacted===undefined,400,"This policy requires no records. Submit only membership-review consent.");
     let event:ReturnType<typeof qualifyingEventForClaim>=null;
     try{event=qualifyingEventForClaim(policy.rules,input);}catch(error){assert(false,400,(error as Error).message);}
     await throttle(`eligibility-start:${who.id}`,8,86400);
@@ -160,6 +180,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
       const lockedPolicy=await currentEligibilityPolicy(c,true);
       assert(lockedPolicy.version===input.policyVersion,409,"Policy changed. Read the current requirements.");
       activePolicy(lockedPolicy);
+      if(!fixture)assertEvidenceFreePolicy(lockedPolicy);
       // A membership-row lock serializes starts, review, withdrawal and approval.
       await query("SELECT user_id FROM membership WHERE user_id=$1 FOR UPDATE",[who.id],c);
       const live=await query("SELECT id FROM eligibility_applications WHERE user_id=$1 AND status IN('draft','submitted')",[who.id],c);
@@ -169,7 +190,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
       await query("UPDATE membership SET access_approval='pending' WHERE user_id=$1",[who.id],c);
       await audit(who.id,"eligibility-consented",applicationId,{policyVersion:policy.version},c);
     });
-    return {ok:true,message:"Private application started. Evidence and human review are still required.",data:{id:applicationId}};
+    return {ok:true,message:noEvidence?"Membership application started without source documents. Assigned human review and separate administrator approval are still required.":"Private application started. Evidence and human review are still required.",data:{id:applicationId}};
   }
   if(operation==="upload"){
     await applicant(who);
@@ -227,6 +248,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
         await query("UPDATE eligibility_applications SET status='withdrawn',revision=revision+1 WHERE id=$1",[id],c);
         await query("UPDATE membership SET access_approval='pending' WHERE user_id=$1",[who.id],c);
       }else{
+        if(!fixture)await assertEvidenceFreeApplication(a,lockedPolicy,c);
         activePolicy(lockedPolicy);
         assert(a.status==="draft"&&a.policy_version===lockedPolicy.version&&new Date(a.expires_at)>new Date(),409,"Application is expired or the policy changed. Withdraw and apply under the current policy.");
         const files=await sources(id,c);
@@ -243,7 +265,9 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
     await applicant(who);
     const v=z.object({reason:z.enum(["record-error","procedure","other"])}).strict().parse(value);
     await transaction(async c=>{
+      const lockedPolicy=await currentEligibilityPolicy(c,true);
       const a=await application(id,c);assert(a.user_id===who.id,404,"Application not found.");
+      if(!fixture)await assertEvidenceFreeApplication(a,lockedPolicy,c);
       assert(a.status==="denied",409,"Only a denied decision can be appealed.");
       const [decision]=await query("SELECT id FROM eligibility_review_decisions WHERE application_id=$1 AND decision='denied' ORDER BY application_revision DESC LIMIT 1",[id],c);
       assert(decision,409,"A recorded decision is required.");
@@ -256,20 +280,26 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
   privileged(who,"owner","administrator");
   if(operation==="assignments"){
     privileged(who,"owner");
-    await assertEligibilityIntake();
+    return transaction(async c=>{
+    const lockedPolicy=await currentEligibilityPolicy(c,true);
+    if(!fixture)assertEvidenceFreePolicy(lockedPolicy);
     const items=await query(`SELECT a.id,a.status,coalesce((SELECT jsonb_agg(r.reviewer_id ORDER BY r.reviewer_id)
       FROM eligibility_review_assignments r WHERE r.application_id=a.id AND r.revoked_at IS NULL),'[]'::jsonb) AS reviewers
       FROM eligibility_applications a
-      WHERE a.status IN('draft','submitted','denied') OR EXISTS(SELECT 1 FROM eligibility_review_assignments r WHERE r.application_id=a.id AND r.revoked_at IS NULL)
-      ORDER BY a.created_at DESC LIMIT 100`);
-    const reviewers=await query('SELECT u.id,u.name FROM membership m JOIN "user" u ON u.id=m.user_id WHERE m.status=\'active\' AND u."twoFactorEnabled" IS TRUE AND m.roles && ARRAY[\'owner\',\'administrator\']::text[] ORDER BY u.name,u.id LIMIT 100');
+      WHERE (a.status IN('draft','submitted','denied') OR EXISTS(SELECT 1 FROM eligibility_review_assignments r WHERE r.application_id=a.id AND r.revoked_at IS NULL))
+      AND ($1::boolean OR (a.policy_version=$2 AND ${evidenceFreeCaseSql}))
+      ORDER BY a.created_at DESC LIMIT 100`,[fixture,lockedPolicy.version],c);
+    const reviewers=await query('SELECT u.id,u.name FROM membership m JOIN "user" u ON u.id=m.user_id WHERE m.status=\'active\' AND u."twoFactorEnabled" IS TRUE AND m.roles && ARRAY[\'owner\',\'administrator\']::text[] ORDER BY u.name,u.id LIMIT 100',[],c);
     return {ok:true,data:{items,reviewers}};
+    });
   }
   if(operation==="assign"){
     privileged(who,"owner");
     const v=z.object({reviewerId:z.string().min(1).max(128),assigned:z.boolean()}).strict().parse(value);
     await transaction(async c=>{
+      const lockedPolicy=await currentEligibilityPolicy(c,true);
       const a=await application(id,c);
+      if(!fixture)await assertEvidenceFreeApplication(a,lockedPolicy,c);
       assert(a.user_id!==v.reviewerId,403,"Self-review is not allowed.");
       if(v.assigned){
         const [target]=await query('SELECT m.roles,m.status,u."twoFactorEnabled" FROM membership m JOIN "user" u ON u.id=m.user_id WHERE m.user_id=$1',[v.reviewerId],c);
@@ -286,7 +316,9 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
   if(operation==="appeal-review"){
     const v=z.object({resolution:z.enum(["upheld","reopened"])}).strict().parse(value);
     await transaction(async c=>{
+      const lockedPolicy=await currentEligibilityPolicy(c,true);
       const a=await application(id,c);await assigned(who,id,c);
+      if(!fixture)await assertEvidenceFreeApplication(a,lockedPolicy,c);
       const [appeal]=await query(`SELECT r.*,d.reviewer_id AS original_reviewer FROM eligibility_review_appeals r
         JOIN eligibility_review_decisions d ON d.id=r.decision_id WHERE r.application_id=$1 AND r.state='pending' FOR UPDATE OF r`,[id],c);
       assert(appeal&&a.status==="denied"&&a.user_id!==who.id&&appeal.original_reviewer!==who.id,403,"An independent assigned reviewer must resolve a pending appeal.");
@@ -301,12 +333,15 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
     const items=await query(`SELECT a.* FROM eligibility_applications a
       WHERE EXISTS(SELECT 1 FROM eligibility_review_assignments r WHERE r.application_id=a.id AND r.reviewer_id=$1 AND r.revoked_at IS NULL)
       AND NOT EXISTS(SELECT 1 FROM eligibility_applications newer WHERE newer.user_id=a.user_id AND newer.created_at>a.created_at)
-      ORDER BY a.created_at DESC LIMIT 100`,[who.id]);
+      AND ($2::boolean OR ($3::boolean AND a.policy_version=$4 AND ${evidenceFreeCaseSql}))
+      ORDER BY a.created_at DESC LIMIT 100`,[who.id,fixture,noEvidence,policy.version]);
     return {ok:true,data:{policy,retention,reasons,items:items.map(a=>({...safeApplication(a,policy),applicantId:a.user_id}))}};
   }
   if(operation==="inspect"){
     return transaction(async c=>{
+      const lockedPolicy=await currentEligibilityPolicy(c,true);
       const a=await application(id,c);await assigned(who,id,c);
+      if(!fixture)await assertEvidenceFreeApplication(a,lockedPolicy,c);
       const appeals=await query(`SELECT r.id,r.reason,r.state,r.requested_at,r.resolved_at,
         (r.state='pending' AND d.reviewer_id<>$2 AND a.user_id<>$2 AND a.status='denied') AS "canResolve"
         FROM eligibility_review_appeals r JOIN eligibility_review_decisions d ON d.id=r.decision_id
@@ -325,6 +360,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
       assert(target&&target.user_id!==who.id,403,"Review another applicant's records; self-review is not allowed.");
       const [member]=await query('SELECT m.*,u."emailVerified" FROM membership m JOIN "user" u ON u.id=m.user_id WHERE m.user_id=$1 FOR UPDATE OF m',[target.user_id],c);
       const a=await application(id,c);await assigned(who,id,c);
+      if(!fixture)await assertEvidenceFreeApplication(a,lockedPolicy,c);
       assert(a.status==="submitted"&&a.revision===v.revision&&a.policy_version===lockedPolicy.version&&new Date(a.expires_at)>new Date(),409,"Application changed, expired or belongs to an earlier policy. Ask for a new application.");
       assert(member.emailVerified&&member.status==="active",409,"The applicant must have verified email and an unrestricted account.");
       const files=await sources(id,c);
@@ -357,7 +393,7 @@ export async function eligibilityAction(who:Actor|null,action:string,id:string,v
       await query("UPDATE membership SET access_approval='pending' WHERE user_id=$1",[a.user_id],c);
       await audit(who.id,"eligibility-reviewed",id,{policyVersion:a.policy_version,participation:outcomes.participation,residency:outcomes.residency},c);
     });
-    return {ok:true,message:"Human review saved and source evidence deleted. Membership approval is a separate administrator action; the community stays closed."};
+    return {ok:true,message:noEvidence?"Human review saved. No source documents were collected. Membership approval is a separate administrator action; the community stays closed.":"Human review saved and source evidence deleted. Membership approval is a separate administrator action; the community stays closed."};
   }
   if(operation==="policy-update"){
     privileged(who,"owner");
@@ -409,6 +445,7 @@ eligibilityRouter.put("/eligibility/evidence-upload/:id",async(req,res)=>{
   res.status(204).end();
 });
 eligibilityRouter.get("/eligibility/evidence/:id",async(req,res)=>{
+  await assertEligibilityIntake();
   const params=GetEligibilityEvidenceParams.parse(req.params);
   const who=await actor(req);requireActor(who);assert(who.status==="active",403,"This account is restricted.");
   await expireEligibilitySources();

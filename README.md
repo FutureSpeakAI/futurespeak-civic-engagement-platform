@@ -48,7 +48,16 @@ Optional generic demonstration seeding is explicit, not automatic.
 These capabilities have different operational gates. Provider credentials,
 real-world policies and opening a community are installation-specific decisions.
 
-## Membership and restricted evidence
+## Membership with or without documents
+
+An operator can explicitly configure a currently effective policy that requires
+**no participation or residency evidence**. Ordinary members can then consent,
+apply and receive an assigned human review without uploading documents. Verified
+email, current-session MFA for the reviewer, separate administrator approval and
+the owner's community-opening decision still apply. Policy changes invalidate
+old eligibility. See the [ordinary membership procedure](docs/MEMBERSHIP-POLICY.md#ordinary-membership-without-source-documents).
+
+Policies requiring private source records have a separate boundary:
 
 Local filesystem and S3-compatible storage support general media and a separate
 portable encrypted restricted-evidence adapter. Restricted-evidence HTTP intake

@@ -2,6 +2,9 @@
 
 ## Unreleased developer preview
 
+- Ordinary document-free membership under an explicit active no-evidence policy,
+  with verified identity, assigned current-MFA review, separate approval and
+  policy invalidation. Source-record intake and reads remain locked.
 - Independent encrypted local/S3 restricted-evidence adapters, durable ledger,
   scoped reviewer access, deletion markers and synthetic HTTP lifecycle checks.
 - Operator-versioned generic membership events, issuer/jurisdiction constraints,

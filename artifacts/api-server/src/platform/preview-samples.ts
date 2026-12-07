@@ -14,7 +14,7 @@ export const sampleRules={schemaVersion:2,legacy:false,participationRequired:tru
   qualifyingEvents:[{id:"fictional-orientation",label:"Fictional orientation session",cycle:"2099",jurisdiction:null}],
   effectiveFrom:null,effectiveUntil:null,renewAfterDays:365};
 export const samplePolicy={version:1,rules:sampleRules,active:true};
-export const sampleRetention={accessDays:30,syntheticOnly:true,intakeAvailable:true,
+export const sampleRetention={accessDays:30,syntheticOnly:true,intakeAvailable:true,evidenceIntakeAvailable:true,
   text:"Fictional interface sample only; no real evidence or intake. Ordinary intake remains closed. Source access and retryable active-source cleanup do not certify erasure of every provider backup.",
   unavailableReason:"Ordinary evidence intake remains closed."};
 export const sampleReasons={accepted:"Documented requirement accepted",missing:"Required source missing",participation:"Participation event not documented",residency:"Current municipal residency not documented",mismatch:"Record details do not match",redaction:"Provide only minimal redacted evidence",policy:"Policy no longer current"};

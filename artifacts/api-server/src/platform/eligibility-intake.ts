@@ -2,7 +2,7 @@ import {realpath, stat} from "node:fs/promises";
 import {assert, query} from "./database";
 import {externalDeliveryEnabled, externalPaymentsEnabled} from "./external-effects";
 
-export const intakeUnavailable = "Eligibility applications, submissions and evidence uploads are unavailable. Do not enter or upload personal records. The operational privacy and source-retention requirements must be resolved before real intake opens. Existing withdrawal and deletion remain available.";
+export const intakeUnavailable = "Evidence uploads and applications requiring source records are unavailable. Do not enter or upload personal records. Only an explicitly configured, currently effective policy requiring no participation or residency evidence permits ordinary membership applications. Existing withdrawal and deletion remain available.";
 
 /**
  * There is deliberately no ordinary-runtime intake enable switch.

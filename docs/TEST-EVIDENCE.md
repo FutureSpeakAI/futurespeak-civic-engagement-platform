@@ -29,9 +29,9 @@ installation procedure.
 | Safe source verification | Exact source manifest, read-only smoke-checker tests, API unit tests, workspace typecheck/build | Live operation or provider exchange |
 | Distribution verification | Source/privacy-pattern check, reproducible archive, dependency notices/SBOM consistency, registry advisory report | Exhaustive source audit or absence of unknown vulnerabilities |
 | Isolated storage conformance | Synthetic local/S3 storage and database contracts inside disposable isolation | A specific operator's production storage configuration |
-| Independent runtime and upgrade | Native Linux/PostgreSQL runtime, actual v0.1.0 baseline upgrade, source serving, browser checks and populated recovery | Destructive migration-interruption testing or manual screen-reader acceptance |
+| Independent runtime and upgrade | Native Linux/PostgreSQL runtime, actual v0.1.0 baseline upgrade, ordinary document-free membership without fixture intake flags, source serving, browser checks and populated recovery | Live identity delivery, destructive migration-interruption testing or manual screen-reader acceptance |
 | Isolated Compose runtime | Container build, non-root permissions, explicit migration, closed startup, registration, worker processing, restart and populated recovery | Host TLS/DNS or production availability |
-| Portable membership lifecycle | Local/S3 HTTP evidence review, named-event policies, invalidation, recovery, notification guards and distinct staff workflows | Authorization to collect real records; exhaustive operational coverage |
+| Portable membership lifecycle | Local/S3 HTTP evidence review, named-event policies, invalidation, recovery, notification guards, distinct staff workflows and stopped-services local pg_dump capture/verification | Authorization to collect real records; exhaustive operational coverage |
 
 Integration fixtures use fictional identities and content, empty disposable
 databases and isolated network/storage resources. Their privileged setup helpers

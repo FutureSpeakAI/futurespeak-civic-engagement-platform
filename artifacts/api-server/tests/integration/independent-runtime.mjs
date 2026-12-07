@@ -31,7 +31,17 @@ class Browser {
     const headers={origin};
     if(this.jar.size)headers.cookie=[...this.jar].map(([k,v])=>k+"="+v).join("; ");
     if(body!==undefined||raw!==undefined)headers["content-type"]=type;
-    const response=await fetch(origin+path,{method,headers,body:raw??(body===undefined?undefined:JSON.stringify(body)),redirect:"error",signal:AbortSignal.timeout(10000)});
+    const send=()=>fetch(origin+path,{method,headers,body:raw??(body===undefined?undefined:JSON.stringify(body)),redirect:"error",signal:AbortSignal.timeout(10000)});
+    let response=await send();
+    if(response.status===429&&!(Array.isArray(status)?status:[status]).includes(429)){
+      const seconds=Number(response.headers.get("retry-after")||"60");
+      assert.ok(Number.isFinite(seconds)&&seconds>=0&&seconds<=120,"unexpected fixture cooldown");
+      await response.body?.cancel();
+      console.log("Synthetic request rate limit observed; honoring cooldown.");
+      await new Promise(r=>setTimeout(r,Math.max(seconds+1,12)*1000));
+      await ownsListener(pid,port);
+      response=await send();
+    }
     for(const line of response.headers.getSetCookie()){
       const first=line.split(";")[0],at=first.indexOf("=");
       if(at<1)continue;
@@ -79,7 +89,8 @@ assert.equal((await guest.session()).authenticated,false);
 await guest.request("/api/records?kind=article",{status:403,label:"closed guest records"});
 await guest.request("/api/auth/request-password-reset",{method:"POST",body:{email:"fictional@example.invalid"},status:503,label:"disabled external recovery"});
 const policy=await guest.action("prelaunch-eligibility-policy");
-assert.equal(policy.data.retention.intakeAvailable,false);
+assert.equal(policy.data.retention.intakeAvailable,stage!=="baseline");
+if(stage!=="baseline")assert.equal(policy.data.retention.evidenceIntakeAvailable,false);
 if(stage==="baseline"){
   assert.equal(site.setupRequired,true);
   const owner=newIdentity("Synthetic owner"),member=newIdentity("Synthetic member");
@@ -127,6 +138,10 @@ if(stage==="baseline"){
   assert.equal(hash(await ob.request(saved.mediaPath)),saved.mediaDigest);
   await guest.request(saved.mediaPath,{status:[403,404],label:"retained private media denied"});
   await mb.request(saved.mediaPath,{status:[403,404],label:"retained member media denial"});
-  await ob.action("prelaunch-eligibility-start",{},undefined,503);
+  await ob.action("prelaunch-eligibility-upload",{},undefined,503);
+  if(stage==="upgrade"){
+    const {verifyOrdinaryMembership}=await import("./ordinary-membership.mjs");
+    await verifyOrdinaryMembership({dir,guest,ob,mb,saved,newBrowser:()=>new Browser()});
+  }
   console.log(stage.toUpperCase()+": retained roles, draft, exact private-media hash, membership closure and evidence lock verified"+(stage==="restore"?"; old sessions revoked and fresh MFA verified":""));
 }

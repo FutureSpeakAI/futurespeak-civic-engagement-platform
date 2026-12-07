@@ -139,7 +139,7 @@ export function Register() {
     } catch (x) { setErrs({ form: errMsg(x) }); } finally { setBusy(false); }
   }
   return (
-    <AuthFrame title={closed ? "Register for future access" : "Join the conversation"} lede={closed ? "Choose a display name and create an account. A pseudonym is fine; signing up needs no home address or proof. Membership review later asks for private, redacted evidence." : "One account to read, reply, RSVP and pitch in."}>
+    <AuthFrame title={closed ? "Register for future access" : "Join the conversation"} lede={closed ? "Choose a display name and create an account. A pseudonym is fine; signing up needs no home address or proof. Membership review follows the operator's current published policy." : "One account to read, reply, RSVP and pitch in."}>
       <form onSubmit={submit} className="space-y-4" noValidate>
         <F id="name" label="Display name" autoComplete="name" value={f.name} onChange={(v) => setF({ ...f, name: v })} error={errs.name} />
         <F id="email" label="Email" type="email" autoComplete="email" value={f.email} onChange={(v) => setF({ ...f, email: v })} error={errs.email} />

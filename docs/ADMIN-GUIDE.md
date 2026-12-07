@@ -51,6 +51,12 @@ Ordinary evidence intake is **locked on all hosts**. Its isolated fixture gate i
 not a production switch. Do not collect real applicant records or treat a native
 storage credential as permission to start intake.
 
+An explicit active policy requiring neither participation nor residency evidence
+supports ordinary document-free applications. The applicant consents and submits,
+the owner assigns an independent authorized reviewer, that reviewer uses current
+MFA to record a decision, and an administrator separately approves membership.
+Source endpoints stay locked. See the [membership procedure](MEMBERSHIP-POLICY.md#ordinary-membership-without-source-documents).
+
 Use the owner launch/reclose controls only after the installation's review gates
 are satisfied. Opening is an explicit current-MFA owner action, not a calendar
 date, registration event, configured provider or software update.

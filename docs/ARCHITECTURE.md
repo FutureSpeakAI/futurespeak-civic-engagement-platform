@@ -107,7 +107,7 @@ different purposes, not one publicly accessible bucket.
 stateDiagram-v2
   [*] --> Registered
   Registered --> EmailVerified: verified control of email
-  EmailVerified --> EligibilityDraft: only supported isolated fixture
+  EmailVerified --> EligibilityDraft: explicit no-document policy or isolated evidence fixture
   EligibilityDraft --> Submitted: evidence and consent checks
   Submitted --> CorrectionRequested
   CorrectionRequested --> EligibilityDraft
@@ -120,8 +120,8 @@ stateDiagram-v2
   Submitted --> Expired
 ```
 
-Ordinary intake is locked: the diagram describes installed lifecycle logic, not
-an available real-evidence service. Ownership, MFA, newsletter consent, eligibility,
+Ordinary source-document intake is locked. An explicit active no-document policy
+can use the ordinary reviewed application path. Ownership, MFA, newsletter consent, eligibility,
 member approval and global opening are separate conditions. Policy changes can
 invalidate prior eligibility. Suspension and deletion remain separate lifecycles.
 

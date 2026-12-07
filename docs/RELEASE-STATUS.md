@@ -20,6 +20,7 @@ The workflow name describes its scope; its existence alone is not a pass.
 | Local identity and staff authorization | Native accounts and TOTP MFA; explicit owner setup; current roles and session proof checked by the server |
 | Independent operation | PostgreSQL and persistent local/S3 media; no mandatory upstream account or hosted license check |
 | Membership policy | Operator-versioned events, residency requirements, instructions, effective dates and review intervals; no installed policy |
+| Ordinary membership without documents | Available only under an explicit active policy requiring no participation or residency evidence; verified identity, assigned MFA review, separate approval and opening remain required |
 | Restricted-evidence adapters | Encrypted local and S3 objects, scoped review, durable ledger and deletion markers; HTTP lifecycle tested with synthetic records |
 | Real restricted-evidence intake | **Locked.** Neither local/S3 configuration nor native storage credentials enable it |
 | Ordinary database/media backup and restore | Operator command; new empty target; restored installation closed, sessions revoked and external work quarantined; portable evidence history causes an explicit hold |
@@ -36,6 +37,7 @@ The workflow name describes its scope; its existence alone is not a pass.
 | Source distribution | Deterministic manifest/archive, credential-pattern screen, installed dependency inventory and usable advisory report | Enforced by Safe source verification and Distribution verification; check exact commit |
 | Evidence adapters | Local/S3 encryption, lifecycle, negative access and recovery scenarios | Enforced by Isolated storage conformance and Portable membership lifecycle; synthetic scope only |
 | Member and staff journeys | Actual authenticated APIs with distinct identities, permissions, editorial, moderation and organizing scenarios | Enforced by Portable membership lifecycle; representative rather than exhaustive |
+| Ordinary document-free admission | Production-mode application/review/approval and a member contribution, with source endpoints locked and policy invalidation enforced | Enforced by Independent runtime and upgrade; identity delivery itself is installation-specific |
 | Complete restricted recovery | All database, media, evidence and private configuration state; independently retained current checkpoints; deletion reconciliation; retained keys and backups | **Open** |
 | Real evidence acceptance | Operational/security/privacy review, operator policy and complete restricted recovery | **Open; intake locked** |
 | Manual accessibility | Spoken screen-reader review and installation-specific mobile/zoom/keyboard acceptance | **Open** |
