@@ -4,20 +4,27 @@ import { useAct, useMe, mfaState } from '@/lib/fs';
 
 /* Contracts mirror api-server/src/platform/eligibility.ts exactly. */
 export type Decision = 'accepted' | 'denied' | 'correction';
-export type Rules = { years: number[]; participationRequired: boolean; residencyRequired: boolean; municipality: string; party: string };
-export type Policy = { version: number; rules: Rules };
-export type Retention = { accessDays: number; text: string; syntheticOnly: boolean; intakeAvailable: boolean; unavailableReason: string };
+export type QualifyingEvent = { id: string; label: string; cycle: string | null; jurisdiction: string | null };
+export type Rules = { schemaVersion: 2; legacy: boolean; participationRequired: boolean; residencyRequired: boolean;
+  groupLabel: string; residencyJurisdiction: string; participationInstructions: string; residencyInstructions: string;
+  qualifyingEvents: QualifyingEvent[]; effectiveFrom: string | null; effectiveUntil: string | null; renewAfterDays: number | null };
+export type Policy = { version: number; rules: Rules; active: boolean };
+export type Retention = { accessDays: number; text: string; syntheticOnly: boolean; intakeAvailable: boolean; evidenceIntakeAvailable: boolean; unavailableReason: string };
 export type Application = {
   id: string; policyVersion: number; electionYear: number | null; electionType: 'primary' | 'runoff' | null; jurisdiction: string;
+  qualifyingEventId: string | null; qualifyingEventLabel: string | null; validUntil: string | null; eligibilityCurrent: boolean;
   status: 'draft' | 'submitted' | 'accepted' | 'denied' | 'correction' | 'withdrawn' | 'expired';
   participation: Decision | 'pending' | null; residency: Decision | 'pending' | null; participationReason: string | null; residencyReason: string | null;
   reviewedAt: string | null; expiresAt: string | null; revision: number;
 };
 export type Source = { id: string; category: 'participation' | 'residency'; contentType: string; state: string; expiresAt: string };
-export type Mine = { policy: Policy; retention: Retention; reasons: Record<string, string>; emailVerified: boolean; application: Application | null; sources: Source[] };
+export type Appeal = { id: string; reason: 'record-error' | 'procedure' | 'other'; state: 'pending' | 'upheld' | 'reopened'; requested_at: string; resolved_at?: string | null; canResolve?: boolean };
+export type Mine = { policy: Policy; retention: Retention; reasons: Record<string, string>; emailVerified: boolean; application: Application | null; sources: Source[]; appeals?: Appeal[] };
 export type QueueItem = Application & { applicantId: string };
 export type Queue = { policy: Policy; retention: Retention; reasons: Record<string, string>; items: QueueItem[] };
-export type Inspect = { application: Application; sources: Source[]; policy: Policy; reasons: Record<string, string> };
+export type Inspect = { application: Application; sources: Source[]; policy: Policy; reasons: Record<string, string>; appeals?: Appeal[] };
+export type AssignmentQueue = { items: { id: string; status: string; reviewers: string[] }[]; reviewers: { id: string; name: string }[] };
+export const APPEAL_REASONS = { 'record-error': 'A record or decision contains an error', procedure: 'The review procedure was not followed', other: 'Another review concern' } as const;
 
 export const ELIG_KEY = ['eligibility'] as const;
 export const ACT = (op: string) => `prelaunch-eligibility-${op}`;
@@ -26,7 +33,7 @@ export const MAX_BYTES = 3145728;
 export const LIVE = ['draft', 'submitted'];
 export const evidenceUrl = (id: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/eligibility/evidence/${encodeURIComponent(id)}`;
 export const STATUS_LABEL: Record<string, string> = {
-  draft: 'Draft, evidence needed', submitted: 'Submitted for private review', accepted: 'Eligibility accepted', denied: 'Not accepted',
+  draft: 'Draft, not submitted', submitted: 'Submitted for private review', accepted: 'Eligibility accepted', denied: 'Not accepted',
   correction: 'Correction requested', withdrawn: 'Withdrawn', expired: 'Expired',
 };
 export const statusChip = (s: string) => s === 'accepted' ? 'chip-accent' : s === 'denied' ? 'chip-bad' : s === 'withdrawn' || s === 'expired' ? '' : 'chip-warn';
@@ -62,11 +69,19 @@ export function useReviewer() {
 }
 export function useQueue(allowed: boolean) {
   const qc = useQueryClient();
-  useEffect(() => { if (!allowed) qc.removeQueries({ queryKey: [...ELIG_KEY, 'queue'] }); qc.removeQueries({ queryKey: [...ELIG_KEY, 'inspect'] }); }, [allowed, qc]);
-  return useCall<Queue>('queue', [...ELIG_KEY, 'queue'], allowed, undefined, true);
+  const { data: me } = useMe();
+  useEffect(() => { if (!allowed) qc.removeQueries({ queryKey: [...ELIG_KEY, 'queue'] }); qc.removeQueries({ queryKey: [...ELIG_KEY, 'inspect'] }); }, [allowed, qc, me?.id]);
+  return useCall<Queue>('queue', [...ELIG_KEY, 'queue', me?.id ?? ''], allowed && !!me?.id, undefined, true);
 }
 export function useInspect(id: string, allowed: boolean) {
-  return useCall<Inspect>('inspect', [...ELIG_KEY, 'inspect', id], allowed && !!id, id, true);
+  const { data: me } = useMe();
+  return useCall<Inspect>('inspect', [...ELIG_KEY, 'inspect', id, me?.id ?? ''], allowed && !!id && !!me?.id, id, true);
+}
+export function useAssignments(allowed: boolean) {
+  const { data: me } = useMe();
+  const qc = useQueryClient();
+  useEffect(() => { if (!allowed) qc.removeQueries({ queryKey: [...ELIG_KEY, 'assignments'] }); }, [allowed, qc, me?.id]);
+  return useCall<AssignmentQueue>('assignments', [...ELIG_KEY, 'assignments', me?.id ?? ''], allowed && !!me?.id, undefined, true);
 }
 export function useRefreshEligibility() {
   const qc = useQueryClient();

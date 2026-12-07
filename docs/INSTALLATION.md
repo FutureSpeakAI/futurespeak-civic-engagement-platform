@@ -73,11 +73,14 @@ Configure startup ordering and an appropriate service dependency on PostgreSQL.
 
 ## Docker Compose
 
-This recipe is experimental/unverified for the final release. Its final build
-attempt completed application build steps but failed during image export because
-of the build environment's storage quota; final container startup, migration,
-worker and backup checks were consequently not run. Use the verified non-container
-installation above, or validate the recipe independently before relying on it.
+The **Isolated Compose runtime** workflow now builds and runs the container stack
+on a disposable GitHub-hosted runner. Its checks cover non-root file access,
+explicit migrations, closed startup, registration, worker processing, persistence
+across restart and populated database recovery. The earlier image-export quota
+failure describes an older attempt; it is not the current verification scope.
+Read the workflow result for your exact commit and [release status](RELEASE-STATUS.md)
+before relying on this recipe. Host ingress, operational backup custody and live
+providers require installation-specific verification.
 
 Compose defines PostgreSQL, a one-shot migrator, web and worker. Web is bound to
 loopback for a host reverse proxy. Database/media/backup/private-config volumes

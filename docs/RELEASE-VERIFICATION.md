@@ -58,7 +58,11 @@ public source. A source hash proves identity, not execution.
 
 ## Explicit limits
 
-Container runtime, live email/social/payment exchanges, legally effective operator
-policies and spoken assistive-technology assessment require separate evidence.
-Independent general-media local/S3 support does not implement independent
-restricted membership-evidence storage. Restricted intake remains locked.
+The separate CI workflows exercise native Linux, Compose, local/S3 evidence,
+distribution integrity, and synthetic membership/recovery scenarios. A passing
+run applies only to its recorded candidate commit; use the current pull request's
+run links to verify the result. Live email/social/payment exchanges, legally
+effective operator policies and spoken assistive-technology assessment still
+require separate evidence. Portable restricted-evidence primitives and fixtures
+are present, but ordinary-runtime intake remains locked pending complete
+operational recovery, independent checkpoint custody and acceptance.

@@ -67,6 +67,8 @@ export async function tick(options:{jobId?:string,publisher?:typeof publishSocia
     }
     if(job.type==="notification-digest"){
       await transaction(async c=>{
+        const [claimed]=await query("SELECT status,attempts FROM jobs WHERE id=$1 FOR UPDATE",[job.id],c);
+        if(claimed?.status!=="publishing"||claimed.attempts!==job.attempts)return;
         const recipient=await notificationRecipient(job.payload.userId,job.payload.cadence,"digest",undefined,undefined,c);
         if(recipient)await queueMail(recipient.email,"Your community activity update",`You have unread community activity. Sign in to review your current, private activity: ${origin}/account\nNo attendance, contact details or private discussion text is included.`,"notification",`digest:${job.id}`,c,{notificationUserId:job.payload.userId,notificationType:"digest",notificationCadence:job.payload.cadence});
         await query("UPDATE jobs SET status=$2,payload='{}',updated_at=now() WHERE id=$1",[job.id,recipient?"completed":"cancelled"],c);
@@ -81,8 +83,15 @@ export async function tick(options:{jobId?:string,publisher?:typeof publishSocia
     let providerId:string;
     if(job.type==="mail"){
       await transaction(async c=>{
+        const memberNotification=job.payload.purpose==="notification"||job.payload.notificationUserId!==undefined;
         const key=mailRecipientKey(job.payload.to);
         await mailRecipientLock(key,c);
+        // Cancellation can commit after the claim. Member-notification dispatch
+        // locks its job before user/membership, matching account deletion.
+        // Other mail keeps its existing lock order (campaign cancellation takes
+        // campaign before jobs, so a new job-first lock would invert that order).
+        const [claimed]=await query("SELECT status,attempts FROM jobs WHERE id=$1"+(memberNotification?" FOR UPDATE":""),[job.id],c);
+        if(claimed?.status!=="publishing"||claimed.attempts!==job.attempts)return;
         await registerMailDispatch(job.id,job.payload.to,job.payload.purpose,c);
         const suppressed=await mailSuppression(key,c);
         if(suppressed){
@@ -103,8 +112,9 @@ export async function tick(options:{jobId?:string,publisher?:typeof publishSocia
             FOR SHARE OF n,c`,[job.payload.newsletterSubscriberId,job.payload.newsletterCampaignId,job.payload.to],c);
           if(!eligible){await query("UPDATE jobs SET status='cancelled',payload='{}',last_error='Subscription consent or campaign changed; no message sent.',updated_at=now() WHERE id=$1",[job.id],c);return;}
         }
-        if(job.payload.notificationUserId&&!await notificationRecipient(job.payload.notificationUserId,job.payload.notificationCadence||"immediate",job.payload.notificationType,job.payload.to,job.payload.notificationId,c)){
-          await query("UPDATE jobs SET status='cancelled',payload='{}',last_error='Notification preference or account changed; no message sent.',updated_at=now() WHERE id=$1",[job.id],c);return;
+        if(memberNotification&&(typeof job.payload.notificationUserId!=="string"||!job.payload.notificationUserId||
+          !await notificationRecipient(job.payload.notificationUserId,job.payload.notificationCadence||"immediate",job.payload.notificationType,job.payload.to,job.payload.notificationId,c))){
+          await query("UPDATE jobs SET status='cancelled',payload='{}',last_error='Community closure, membership eligibility or notification consent prevents dispatch; no message sent.',updated_at=now() WHERE id=$1",[job.id],c);return;
         }
         providerId=await deliverMail({...job.payload,deliveryId:job.id},()=>{externalAttempted=true;});acceptedProviderId=providerId;
         await query("UPDATE jobs SET status='sent',provider_id=$2,payload='{}',updated_at=now() WHERE id=$1",[job.id,providerId],c);

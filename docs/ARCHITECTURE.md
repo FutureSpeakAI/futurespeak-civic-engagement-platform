@@ -43,7 +43,7 @@ flowchart LR
   Worker --> Media
   Worker -. explicitly enabled .-> Providers[SMTP social payment providers]
   Web -. optional configured login .-> IdP[OAuth identity providers]
-  Web -. native backend only; intake locked .-> Evidence[Restricted evidence storage]
+  Web -. ordinary intake locked .-> Evidence["Encrypted local or S3 evidence; native compatibility"]
 ```
 
 ## Long-running deployment
@@ -107,7 +107,7 @@ different purposes, not one publicly accessible bucket.
 stateDiagram-v2
   [*] --> Registered
   Registered --> EmailVerified: verified control of email
-  EmailVerified --> EligibilityDraft: only supported isolated fixture
+  EmailVerified --> EligibilityDraft: explicit no-document policy or isolated evidence fixture
   EligibilityDraft --> Submitted: evidence and consent checks
   Submitted --> CorrectionRequested
   CorrectionRequested --> EligibilityDraft
@@ -120,8 +120,8 @@ stateDiagram-v2
   Submitted --> Expired
 ```
 
-Ordinary intake is locked: the diagram describes installed lifecycle logic, not
-an available real-evidence service. Ownership, MFA, newsletter consent, eligibility,
+Ordinary source-document intake is locked. An explicit active no-document policy
+can use the ordinary reviewed application path. Ownership, MFA, newsletter consent, eligibility,
 member approval and global opening are separate conditions. Policy changes can
 invalidate prior eligibility. Suspension and deletion remain separate lifecycles.
 
@@ -216,7 +216,7 @@ flowchart TD
   Purpose --> General[General media adapter]
   General --> Local[Persistent filesystem]
   General --> S3[S3-compatible object store]
-  Purpose --> Restricted[Restricted native evidence adapter]
+  Purpose --> Restricted[Separate encrypted local or S3 evidence adapter]
   Restricted --> Lock[Ordinary intake locked]
   PG[(Jobs in PostgreSQL)] --> Claim[Transactional SKIP LOCKED claim]
   Claim --> Validate[Approved snapshot and current authority]

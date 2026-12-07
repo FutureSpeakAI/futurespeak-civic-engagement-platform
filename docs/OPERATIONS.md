@@ -43,7 +43,8 @@ environment secrets. Losing keys can make retained encrypted material unusable.
 General media is checksummed through the configured backend. Configured native
 evidence backup includes ready, unexpired sealed sources separately, with their
 hashes/relationships. A database-only dump is not a complete file/evidence backup.
-See [storage](STORAGE.md) for unsupported independent evidence paths.
+Portable evidence uses a separate recovery path; ordinary backup refuses a
+nonempty portable evidence ledger. See the restricted recovery hold below.
 
 The built health status distinguishes backup freshness from successful restoration.
 A verified backup becomes stale after 24 hours; this warns about freshness rather
@@ -125,3 +126,21 @@ database/media/runtime snapshot **together with** matching old binaries.
 | Restore refuses | Empty isolated target, complete manifest/bytes, correct keys and separate namespace |
 
 Record exact release identities and observations without publishing private values.
+
+## Restricted recovery hold
+
+Ordinary backup refuses a nonempty portable evidence ledger, even if its
+entries are only deletion markers. Ordinary restore rejects portable evidence
+history or an unexpired native evidence bundle without a separately protected
+current deletion checkpoint. Do not treat a valid old checksum as permission
+to restore removed information. Preserve existing protected backups; arrange
+reviewed restricted-object recovery rather than removing this guard. The
+restored community is always closed, regardless of the snapshot's launch state.
+Only the operator may authorize a subsequent opening after all gates pass.
+
+An additional [offline capture and database verifier](OFFLINE-EVIDENCE-CAPTURE.md)
+is available for local restricted storage. It requires explicit protected inputs,
+independent keys, a pinned database and stopped services. It produces an encrypted
+candidate and authenticates a database archive against a separately retained
+checkpoint. It does not supply an ordinary restore command, verify full-system
+recovery or lift this hold.

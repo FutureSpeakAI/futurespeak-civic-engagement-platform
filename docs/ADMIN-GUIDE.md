@@ -41,8 +41,9 @@ Keep missing facts visibly missing rather than inventing them.
 ## Eligibility and opening
 
 Initial eligibility policy can be configured offline through the documented
-operator command; owner UI supports subsequent versioning. Group/locality labels
-and qualifying years are configuration, not a copied local election rule.
+operator command; owner UI supports subsequent versioning. Named qualifying
+events, issuer or jurisdiction, residency, effective dates and review intervals
+are configuration. Legacy election-shaped policies retain their original meaning.
 Policy changes invalidate earlier eligibility. Email control, evidence acceptance,
 administrator approval, native MFA and global opening remain distinct.
 
@@ -50,9 +51,20 @@ Ordinary evidence intake is **locked on all hosts**. Its isolated fixture gate i
 not a production switch. Do not collect real applicant records or treat a native
 storage credential as permission to start intake.
 
+An explicit active policy requiring neither participation nor residency evidence
+supports ordinary document-free applications. The applicant consents and submits,
+the owner assigns an independent authorized reviewer, that reviewer uses current
+MFA to record a decision, and an administrator separately approves membership.
+Source endpoints stay locked. See the [membership procedure](MEMBERSHIP-POLICY.md#ordinary-membership-without-source-documents).
+
 Use the owner launch/reclose controls only after the installation's review gates
 are satisfied. Opening is an explicit current-MFA owner action, not a calendar
 date, registration event, configured provider or software update.
+
+The [owner readiness workflow](OWNER-READINESS.md) records performed checks and
+the earliest permitted opening date. Both require current ownership and MFA,
+retain an audit trail, and leave the community closed. Verified records must
+match the configured `APP_REVISION`; the application never seeds approvals.
 
 ## Civic maintenance and authority
 

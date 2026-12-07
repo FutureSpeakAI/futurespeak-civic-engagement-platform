@@ -11,6 +11,7 @@ storage URLs containing capabilities, database dumps or deployment-specific gran
 | `SESSION_SECRET` | Supported fallback used by verification tools; prefer the documented auth variable |
 | `OWNER_SETUP_SECRET` | Different one-time bootstrap secret; remove after activation |
 | `APP_URL`, `PORT`, `BASE_PATH` | Actual origin, required listening port, documented root base path |
+| `APP_REVISION` | Exact deployed source identity: full Git commit SHA or `sha256:` followed by the source manifest tree digest; required for verified owner readiness and opening |
 | `MEDIA_DIR` | Explicit persistent general-media directory |
 | `PRIVATE_CONFIG_DIR`, `BACKUP_DIR` | Private persistent configuration and protected recovery bundles |
 | `WORKER_IN_WEB` | Keep false with a separate worker; awake-process polling is not an always-on guarantee |
@@ -34,10 +35,27 @@ installation. Installations using that optional guarded mode must establish thei
 own independent target metadata; never weaken those checks to reuse a private
 installation.
 
+## Deployed revision and owner readiness
+
+Set `APP_REVISION` to the exact source you built. For a Git checkout, obtain the
+full commit identity with `git rev-parse HEAD`. For a verified source archive
+without Git metadata, use `sha256:` followed by `treeContentSha256` from its
+`PUBLIC-SOURCE-MANIFEST.json`. Verify that manifest before using the digest.
+
+Copy the resolved value into the protected environment; `.env` and service-manager
+environment files do not execute `$(...)`. Give web and worker the same value and
+restart matching services after a source update. Do not use a mutable label such
+as `latest`, `development` or `unrecorded`. A revision value identifies source;
+it is not proof that a test was performed.
+
+The owner records performed checks and controls the earliest opening date through
+the [readiness workflow](OWNER-READINESS.md). Nothing is automatically approved or
+opened by configuration, installation, a passing public CI run or a calendar date.
+
 ## Optional eligibility policy
 
-No municipality, party, election-year list or applicant evidence is installed as
-an operator policy. Intake is locked. A trusted offline operator can configure a
+No jurisdiction, group, qualifying-event list or applicant evidence is installed
+as an operator policy. Intake is locked. A trusted offline operator can configure a
 policy **without unlocking intake** using:
 
 ```sh
@@ -49,19 +67,36 @@ Example schema only, not an adopted policy:
 ```json
 {
   "rules": {
-    "years": [],
-    "participationRequired": false,
+    "schemaVersion": 2,
+    "participationRequired": true,
     "residencyRequired": false,
-    "municipality": "Fictional borough",
-    "party": "Fictional association"
+    "groupLabel": "Fictional cooperative",
+    "residencyJurisdiction": "Fictional borough",
+    "participationInstructions": "Provide a minimal redacted record of your attendance at one configured orientation.",
+    "residencyInstructions": "Residency evidence is not required by this demonstration policy.",
+    "qualifyingEvents": [
+      { "id": "orientation", "label": "Cooperative orientation", "cycle": "Demonstration cycle", "jurisdiction": "Fictional cooperative" }
+    ],
+    "effectiveFrom": null,
+    "effectiveUntil": null,
+    "renewAfterDays": 365
   },
   "reason": "Fictional demonstration configuration; not an admission decision"
 }
 ```
 
-Use your own legally and operationally reviewed policy, not this example. A
-participation requirement needs at least one qualifying configured year. The
-existing participation model uses primary/runoff event types; this is not a
-general-purpose legal eligibility engine. The owner can subsequently version
-policy through the UI. New versions invalidate older eligibility decisions.
-This tool does not approve members, open the community or enable evidence intake.
+Use your own legally and operationally reviewed policy, not this example.
+Participation review requires at least one named qualifying event; **one** of the
+listed events is sufficient. An event's optional `jurisdiction` restricts its
+record issuer. Residency is an independent requirement with its own instructions.
+Effective dates are explicit ISO timestamps with a timezone, or `null`. A renewal
+period is 1–3660 days from the accepted review, or `null` for no periodic deadline.
+Policy end dates and new policy versions can end eligibility sooner.
+
+The owner can subsequently version policy through the UI. New versions invalidate
+older eligibility immediately, even if the new policy starts in the future.
+Legacy year/party policies remain readable with their original primary/runoff
+and municipal-boundary meaning. New UI versions use the generic event schema.
+See [membership policy semantics](MEMBERSHIP-POLICY.md) for compatibility,
+admission checks and supported scope. This tool does not approve members, open
+the community or enable evidence intake.

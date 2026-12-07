@@ -7,9 +7,14 @@ export const sampleTime="2026-12-03T12:00:00.000Z";
 export const sampleAuthor="preview-author";
 export const demoFileUrl="/api/preview/demo-file.pdf";
 export const sampleRoles=["member","editor","moderator","organizer","administrator","owner"];
-export const sampleRules={years:[2099],participationRequired:true,residencyRequired:true,municipality:"Fictional borough",party:"Fictional association"};
-export const samplePolicy={version:1,rules:sampleRules};
-export const sampleRetention={accessDays:30,syntheticOnly:true,intakeAvailable:true,
+export const sampleRules={schemaVersion:2,legacy:false,participationRequired:true,residencyRequired:true,
+  groupLabel:"Fictional cooperative",residencyJurisdiction:"Fictional borough",
+  participationInstructions:"Provide a minimal redacted record of attending one fictional orientation session.",
+  residencyInstructions:"Provide a minimal redacted record of current residence in the fictional borough.",
+  qualifyingEvents:[{id:"fictional-orientation",label:"Fictional orientation session",cycle:"2099",jurisdiction:null}],
+  effectiveFrom:null,effectiveUntil:null,renewAfterDays:365};
+export const samplePolicy={version:1,rules:sampleRules,active:true};
+export const sampleRetention={accessDays:30,syntheticOnly:true,intakeAvailable:true,evidenceIntakeAvailable:true,
   text:"Fictional interface sample only; no real evidence or intake. Ordinary intake remains closed. Source access and retryable active-source cleanup do not certify erasure of every provider backup.",
   unavailableReason:"Ordinary evidence intake remains closed."};
 export const sampleReasons={accepted:"Documented requirement accepted",missing:"Required source missing",participation:"Participation event not documented",residency:"Current municipal residency not documented",mismatch:"Record details do not match",redaction:"Provide only minimal redacted evidence",policy:"Policy no longer current"};
@@ -49,7 +54,8 @@ export const sampleSession={authenticated:true,id:sampleAuthor,name:"Sample memb
   roles:sampleRoles,status:"active",approval:"approved",accessApproval:"approved",mfaVerified:true,twoFactorEnabled:true,
   profile:{publicHistory:true,publicBio:true,bio:"Fictional internal member profile"},preferences:{},presentationOnly:true,
   prelaunch:{closed:true,administratorAccess:true,identityState:"administrator",openingYear:2027}};
-export const sampleApplication={id:"preview-eligibility",applicantId:"preview-applicant",policyVersion:1,electionYear:2020,electionType:"runoff",
+export const sampleApplication={id:"preview-eligibility",applicantId:"preview-applicant",policyVersion:1,electionYear:null,electionType:null,
+  qualifyingEventId:"fictional-orientation",qualifyingEventLabel:"Fictional orientation session",validUntil:null,eligibilityCurrent:false,
   jurisdiction:"Fictional previous jurisdiction; current Fictional borough resident",status:"submitted",participation:"pending",residency:"pending",
   participationReason:null,residencyReason:null,reviewedAt:null,expiresAt:"2026-12-20T00:00:00.000Z",revision:2};
 export const sampleCivic={id:"preview-civic",userId:"preview-applicant",memberName:"Sample contributor",kind:"meeting-notes",category:"meeting-notes",completionState:"reviewed",evidenceLabel:"self-reported",date:sampleTime,description:"Fictional meeting source notes",evidenceUrl:"",status:"pending-review",version:1,createdAt:sampleTime};
