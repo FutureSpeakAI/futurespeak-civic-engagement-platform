@@ -89,6 +89,7 @@ eligibility determination. See [policy semantics](docs/MEMBERSHIP-POLICY.md),
 | Data transfer and corresponding source | [Portability](docs/PORTABILITY.md) |
 | Reader/member/contributor journeys | [User guide](docs/USER-GUIDE.md) |
 | Staff, owner and launch/reclose controls | [Admin guide](docs/ADMIN-GUIDE.md) |
+| Record performed checks and choose an opening schedule | [Owner readiness](docs/OWNER-READINESS.md) |
 | Optional providers and honest unavailable states | [Integrations](docs/INTEGRATIONS.md) |
 | Building, isolated checks and contributing | [Development](docs/DEVELOPMENT.md), [CONTRIBUTING](CONTRIBUTING.md) |
 | Release gates and evidence limitations | [Release checklist](docs/RELEASE-CHECKLIST.md), [Changelog](CHANGELOG.md) |

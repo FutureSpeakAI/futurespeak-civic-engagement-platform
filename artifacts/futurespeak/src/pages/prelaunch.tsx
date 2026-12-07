@@ -11,6 +11,7 @@ import { usePrelaunch, STATE_COPY, type PolicyPage, type PolicyHistoryEntry } fr
 import { useToast } from '@/hooks/use-toast';
 import { RequirementSummary, LiveRequirements } from '@/pages/eligibility-applicant';
 import { useEligibilityPolicy } from '@/lib/eligibility';
+import {OwnerReadiness,OpeningDateControl} from '@/components/owner-readiness';
 
 function EligibilitySummary() {
   const q = useEligibilityPolicy();
@@ -37,9 +38,9 @@ export function Landing() {
           <p className="kicker mb-4" data-testid="text-site-name">{site?.name || FALLBACK_NAME}</p>
           <h1 className="font-display font-semibold pl-head" data-testid="text-landing-tagline">{site?.tagline}</h1>
           <p className="mt-6 font-serif text-xl md:text-2xl max-w-2xl" data-testid="text-purpose">Who made the decision? What does it cost? Where's the public record?</p>
-          <p className="mt-4 text-muted-foreground max-w-2xl">We're building FutureSpeak.AI to follow local government, report what we find, and give neighbors a place to compare notes. Schools, city decisions, public money and the people asking for your vote: there's plenty to cover. We intend to keep asking questions after the meeting ends.</p>
-          <p className="mt-4 text-muted-foreground max-w-2xl">The site is taking shape for 2027. We haven't set an opening date. Choose email updates, register for future access, choose both, or neither.</p>
-          {info.openingYear && <p className="mt-6 inline-flex items-center gap-2 chip chip-accent !text-xs !whitespace-normal max-w-full" data-testid="text-opening">Preparing for {info.openingYear} or later. No fixed date.</p>}
+          <p className="mt-4 text-muted-foreground max-w-2xl">We're building {site?.name || FALLBACK_NAME} to follow local government, report what we find, and give neighbors a place to compare notes. Schools, city decisions, public money and the people asking for your vote: there's plenty to cover. We intend to keep asking questions after the meeting ends.</p>
+          <p className="mt-4 text-muted-foreground max-w-2xl">The community is preparing to open. Choose email updates, register for future access, choose both, or neither.</p>
+          {info.openingNotBefore && <p className="mt-6 inline-flex items-center gap-2 chip chip-accent !text-xs !whitespace-normal max-w-full" data-testid="text-opening">Earliest possible opening: {fmtDate(info.openingNotBefore, 'MMM d, yyyy')}. Readiness and an owner decision are still required.</p>}
         </div>
       </section>
       {info.independence && (
@@ -115,7 +116,7 @@ export function Holding() {
   return (
     <Page narrow>
       <PageHead kicker="The community is not open yet" title={st.label} lede={st.body} />
-      {info.openingYear && <p className="font-serif text-lg">Preparing to open in {info.openingYear}. Opening is a deliberate decision, not a calendar date.</p>}
+      {info.openingNotBefore && <p className="font-serif text-lg">Earliest possible opening: {fmtDate(info.openingNotBefore, 'MMM d, yyyy')}. Community access opens only after readiness review and an owner decision.</p>}
       <div className="flex flex-wrap gap-2 mt-8">
         <Link href="/account" className="btn btn-ink" data-testid="link-holding-account">Your account</Link>
         {info.identityState === 'administrator_mfa' && <Link href="/account/security" className="btn btn-outline"><ShieldCheck size={15} />Verify two-factor</Link>}
@@ -431,10 +432,9 @@ export function CivicGuides() {
 /* ---------------- Admin readiness ---------------- */
 type Row = Record<string, unknown>;
 const rows = (d: FlexibleData | undefined, k: string): Row[] => Array.isArray(d?.[k]) ? (d![k] as Row[]) : [];
-const READY_TONE: Record<string, string> = { passed: 'chip-accent', verified: 'chip-accent', failing: 'chip-bad', blocked: 'chip-bad', not_tested: 'chip-warn' };
 
 export function PrelaunchAdmin() {
-  const { admin, isOwner, info, loading } = usePrelaunch();
+  const { admin, isOwner, loading } = usePrelaunch();
   const { data: me } = useMe();
   const { run } = useAct();
   const q = useQuery({ queryKey: ['prelaunch-admin'], enabled: admin, queryFn: async () => { const r = await run('prelaunch-admin'); if (!r.ok) throw new Error(r.message || 'Unavailable'); return r.data ?? {}; }, refetchInterval: 20_000 });
@@ -448,14 +448,10 @@ export function PrelaunchAdmin() {
       </PageHead>
       {q.isLoading ? <Skeleton lines={10} /> : q.error ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : (
         <div className="space-y-12">
-          <AccessControl closed={info.closed} isOwner={isOwner} version={(d?.launch as Row | undefined)?.version} />
+          <AccessControl closed={(d?.launch as Row | undefined)?.state!=='open'} isOwner={isOwner} version={(d?.launch as Row | undefined)?.version} notBefore={(d?.launch as Row | undefined)?.notBefore} />
           <Runtime d={d} />
-          <Section title="Readiness">
-            {rows(d, 'readiness').length === 0 ? <p className="hint">No readiness items reported by the server.</p> : (
-              <div className="panel overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-left border-b border-border"><th className="p-3">Item</th><th className="p-3">Status</th><th className="p-3 hidden md:table-cell">Evidence</th><th className="p-3">Next action</th></tr></thead>
-                <tbody>{rows(d, 'readiness').map((r) => { const st = String(r.status ?? 'not_tested'); return (
-                  <tr key={String(r.id)} className="border-b border-border last:border-0 align-top" data-testid={`row-ready-${String(r.id)}`}><td className="p-3 font-medium">{String(r.title ?? r.id)}</td><td className="p-3"><span className={`chip ${READY_TONE[st] ?? 'chip-warn'}`}>{st.replace('_', ' ')}</span></td><td className="p-3 hidden md:table-cell meta">{r.evidenceAt ? `${fmtDate(String(r.evidenceAt), 'MMM d, yyyy HH:mm')}` : 'none'}{r.testedVersion ? ` · ${String(r.testedVersion).slice(0, 12)}` : ''}</td><td className="p-3">{String(r.nextAction ?? '')}</td></tr>); })}</tbody></table></div>
-            )}
+          <Section title="Operator readiness records">
+            <OwnerReadiness items={rows(d,'readiness')} closed={(d?.launch as Row | undefined)?.state!=='open'} isOwner={isOwner} appRevision={typeof d?.appRevision==='string'?d.appRevision:null} attestation={String(d?.readinessAttestation||'Confirm these are accurate operator observations, not independent certification.')} />
           </Section>
           <Members items={rows(d, 'members')} />
           <Section title="Newsletter consent">
@@ -488,7 +484,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return <section><h2 className="font-display text-2xl rule pt-3 mb-4">{title}</h2>{children}</section>;
 }
 
-function AccessControl({ closed, isOwner, version }: { closed: boolean; isOwner: boolean; version: unknown }) {
+function AccessControl({ closed, isOwner, version, notBefore }: { closed: boolean; isOwner: boolean; version: unknown; notBefore: unknown }) {
   const hasVersion = typeof version === 'number';
   const { run } = useAct();
   const qc = useQueryClient();
@@ -501,6 +497,7 @@ function AccessControl({ closed, isOwner, version }: { closed: boolean; isOwner:
         <div><p className="kicker">Community access</p><p className="font-display text-3xl flex gap-2 items-center" data-testid="text-access-state">{closed && <Lock size={22} />}{closed ? 'Closed' : 'Open'}</p><p className="hint mt-1">No date opens the site automatically. Both actions are audited and apply to existing sessions.</p></div>
         {isOwner && !hasVersion ? <p className="hint max-w-xs">Access version unavailable. Refresh before changing access.</p> : isOwner ? <button className={`btn ${closed ? 'btn-ink' : 'btn-danger'}`} onClick={() => setOpen(true)} data-testid="button-access-toggle">{closed ? 'Open the community' : 'Reclose the community'}</button> : <p className="hint max-w-xs">Only the owner, with two-factor verified in this session, can open or reclose.</p>}
       </div>
+      <OpeningDateControl closed={closed} isOwner={isOwner} version={version} notBefore={notBefore} />
       <ConfirmDialog open={open} onOpenChange={setOpen} typed={phrase} confirmLabel={closed ? 'Open' : 'Reclose'} title={closed ? 'Open the community?' : 'Reclose the community?'} body={closed ? 'Approved members gain access immediately. Check readiness first.' : 'Every non-administrator session returns to the holding state.'}
         onConfirm={async () => { const r = await run('prelaunch-access', undefined, { state: closed ? 'open' : 'closed', version: version as number, confirmation: phrase }); if (!r.ok) throw new Error(r.message); await qc.invalidateQueries(); toast({ title: r.message || 'Access updated' }); }} />
     </section>

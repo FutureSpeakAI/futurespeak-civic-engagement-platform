@@ -43,7 +43,7 @@ flowchart LR
   Worker --> Media
   Worker -. explicitly enabled .-> Providers[SMTP social payment providers]
   Web -. optional configured login .-> IdP[OAuth identity providers]
-  Web -. ordinary intake locked .-> Evidence[Encrypted local or S3 evidence; native compatibility]
+  Web -. ordinary intake locked .-> Evidence["Encrypted local or S3 evidence; native compatibility"]
 ```
 
 ## Long-running deployment

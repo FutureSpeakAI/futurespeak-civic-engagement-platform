@@ -10,11 +10,27 @@ import {externalDeliveryEnabled,externalPaymentsEnabled,privateStaging} from "./
 import {runtimeReadiness} from "./runtime-readiness";
 import {eligibilityAction} from "./eligibility";
 import {currentEligibilityPolicy,eligibilityAccepted} from "./eligibility-policy";
+import type {PoolClient} from "pg";
+import {configuredAppRevision,readinessChecks,readinessRecordInput,openingDateInput,missingReadiness,
+  readinessSupportsOpening,READINESS_ATTESTATION,READINESS_ATTESTATION_TEXT} from "./prelaunch-readiness";
 
 const success=(message:string,data:Record<string,any>={})=>({ok:true,message,data});
 const pageView=(r:any)=>({slug:r.slug,title:r.title,body:r.body,status:r.status,version:r.version,updatedAt:r.updated_at,effectiveAt:r.status==="published"?r.updated_at:null,history:r.history||[]});
 const directoryView=(r:any)=>({id:r.id,...r.data,status:r.status,version:r.version,updatedAt:r.updated_at});
 const intakeView=(r:any)=>({id:r.id,type:r.type,subject:r.subject,body:r.body,status:r.status,reply:r.reply,version:r.version,createdAt:r.created_at});
+const readinessView=(r:any)=>({id:r.id,status:r.status,evidence:r.evidence,reference:r.reference,evidenceAt:r.evidence_at,
+  testedVersion:r.tested_version,nextAction:r.next_action,version:r.version,recordingKind:r.recording_kind,
+  attestation:r.attestation,recordedAt:r.recorded_at,recordedBy:r.recorded_by});
+async function currentOwnerLaunch(who:Actor,req:Request,c:PoolClient){
+  // Every owner receipt, schedule and access mutation takes this same lock.
+  const[row]=await query("SELECT id FROM installation WHERE id=1 FOR UPDATE",[],c);
+  assert(row,409,"Installation configuration is unavailable.");
+  const[current]=await query("SELECT roles,status FROM membership WHERE user_id=$1 FOR SHARE",[who.id],c);
+  assert(current?.status==="active"&&current.roles.includes("owner"),403,"Current ownership is required.");
+  const fresh=await actor(req);privileged(fresh,"owner");
+  assert(fresh.id===who.id,403,"The authenticated owner changed. Sign in again.");
+  return launchState(c);
+}
 const slug=z.string().regex(/^[a-z][a-z0-9-]{1,70}$/);
 const publicPolicySlugs=new Set(["about","independence","editorial-standards","guidelines","privacy","terms","accessibility","contact","membership","contribute","support-policy"]);
 // Refinements also run on a failed union branch. Never throw on an optional
@@ -82,16 +98,12 @@ export async function prelaunchAction(who:Actor|null,action:string,id:string,val
     const members=await query('SELECT m.user_id AS id,u.name,u."emailVerified",m.access_approval AS approval FROM membership m JOIN "user" u ON u.id=m.user_id ORDER BY m.created_at');
     const[n]=await query("SELECT count(*) FILTER(WHERE consent AND NOT confirmed)::int AS pending,count(*) FILTER(WHERE consent AND confirmed)::int AS confirmed,count(*) FILTER(WHERE NOT consent)::int AS withdrawn FROM newsletter");
     const evidence=await query("SELECT * FROM readiness_evidence ORDER BY id");
-    const readiness=evidence.map(e=>({id:e.id,title:e.id,status:e.status,evidenceAt:e.evidence_at,testedVersion:e.tested_version,nextAction:e.next_action,evidence:e.evidence}));
-    for(const[id,title,nextAction]of[
-      ["candidate-security","Current candidate MFA, roles and immutable uploads","Run the current-candidate security regressions."],
-      ["prelaunch-acceptance","Prelaunch bypasses, consent and open/reclose","Execute the focused acceptance suite."],
-      ["directory-freshness","Directory sources and January transitions","Reverify official sources immediately before opening."],
-      ["human-accessibility","Human assistive-technology pilot","Complete the explicitly manual pilot."],
-      ["operator-facts","Operator, publisher and contact facts","Supply and review actual operator facts."],
-      ["private-deployment","Private runtime and persistence verification","Root verifies the next published private candidate."]]){
-      if(!readiness.some(r=>r.id===id))readiness.push({id,title,status:"not_tested",evidenceAt:null,testedVersion:null,nextAction,evidence:"No recorded verification."});
-    }
+    const appRevision=configuredAppRevision(process.env.APP_REVISION);
+    const readiness:any[]=readinessChecks.map(check=>{
+      const row=evidence.find(e=>e.id===check.id),receipt=row?readinessView(row):null;
+      return receipt?{...receipt,title:check.title,required:true,currentForOpening:readinessSupportsOpening(receipt,appRevision)}:
+        {...check,status:"not_tested",evidenceAt:null,testedVersion:null,evidence:"No recorded verification.",reference:"",version:0,recordingKind:"unrecorded",required:true,currentForOpening:false};
+    });
     readiness.push({id:"external-delivery",title:"External effects",status:privateStaging()?"blocked":"not_tested",evidenceAt:new Date().toISOString(),testedVersion:process.env.APP_REVISION||"unrecorded",nextAction:"Private staging intentionally suppresses external transports; genuine provider verification remains separate.",evidence:`mail/social enabled=${externalDeliveryEnabled()}; payments enabled=${externalPaymentsEnabled()}`});
     readiness.push({id:"media-persistence",title:"General media persistence",status:"not_tested",evidenceAt:null,testedVersion:process.env.APP_REVISION||"unrecorded",nextAction:privateStaging()&&!process.env.S3_BUCKET?"General uploads are disabled. Configure and genuinely test persistent media storage before enabling them.":"Verify upload, immutable finalization and restart recovery against the configured storage.",evidence:"Pinned installation artwork verification is separate from general media."});
     return success("Private owner readiness.",{members,newsletter:n,policies:(await query("SELECT * FROM prelaunch_pages ORDER BY title")).map(pageView),
@@ -99,7 +111,7 @@ export async function prelaunchAction(who:Actor|null,action:string,id:string,val
       research:(await query("SELECT id,status,version,data,updated_at FROM prelaunch_research ORDER BY id")).map(r=>({...r,updatedAt:r.updated_at})),
       intake:(await query("SELECT * FROM private_intake ORDER BY created_at DESC LIMIT 100")).map(intakeView),
       audit:(await query("SELECT action,actor,created_at FROM audit WHERE action LIKE 'prelaunch-%' OR action LIKE 'private-intake-%' ORDER BY created_at DESC LIMIT 100")).map(r=>({...r,createdAt:r.created_at})),
-      launch:await launchState(),worker:workerStatus(),runtime:runtimeReadiness()});
+      launch:await launchState(),appRevision,readinessAttestation:READINESS_ATTESTATION_TEXT,worker:workerStatus(),runtime:runtimeReadiness()});
   }
   if(action==="prelaunch-policy-save"){
     slug.parse(id);const data=z.object({title:z.string().trim().min(3).max(150),body:z.string().trim().min(100).max(50000),version:z.number().int().positive(),status:z.enum(["draft","published"]).optional()}).strict().parse(value);
@@ -165,20 +177,50 @@ export async function prelaunchAction(who:Actor|null,action:string,id:string,val
       await audit(who.id,"prelaunch-directory-updated",key,{...data,version:data.version+1},c);
     });return success("Directory revision saved.",{id:key});
   }
+  if(action==="prelaunch-readiness-save"){
+    privileged(who,"owner");
+    assert(readinessChecks.some(check=>check.id===id),400,"Choose one of the six required readiness checks.");
+    const saved=await transaction(async c=>{
+      const launch=await currentOwnerLaunch(who,req,c);
+      assert(launch.state==="closed",409,"Reclose the community before changing readiness records.");
+      const data=readinessRecordInput(configuredAppRevision(process.env.APP_REVISION)).parse(value);
+      const[old]=await query("SELECT * FROM readiness_evidence WHERE id=$1 FOR UPDATE",[id],c);
+      assert((old?.version||0)===data.version,409,"This readiness record changed in another session. Reload before saving.");
+      const[next]=await query(`INSERT INTO readiness_evidence(id,status,evidence,tested_version,evidence_at,next_action,recorded_by,version,reference,recording_kind,attestation,recorded_at)
+        VALUES($1,$2,$3,$4,$5,$6,$7,1,$8,'operator_recorded',$9,clock_timestamp())
+        ON CONFLICT(id) DO UPDATE SET status=EXCLUDED.status,evidence=EXCLUDED.evidence,tested_version=EXCLUDED.tested_version,
+          evidence_at=EXCLUDED.evidence_at,next_action=EXCLUDED.next_action,recorded_by=EXCLUDED.recorded_by,
+          version=readiness_evidence.version+1,reference=EXCLUDED.reference,recording_kind=EXCLUDED.recording_kind,
+          attestation=EXCLUDED.attestation,recorded_at=EXCLUDED.recorded_at RETURNING *`,
+        [id,data.status,data.evidence,data.testedVersion,data.evidenceAt,data.nextAction,who.id,data.reference,READINESS_ATTESTATION],c);
+      await audit(who.id,"prelaunch-readiness-recorded",id,{previous:old?readinessView(old):null,recorded:readinessView(next),attestation:READINESS_ATTESTATION_TEXT},c);
+      return readinessView(next);
+    });return success("Operator readiness record saved. This is not independent certification. The community remains closed.",{receipt:saved});
+  }
+  if(action==="prelaunch-opening-date"){
+    privileged(who,"owner");const data=openingDateInput.parse(value);
+    const saved=await transaction(async c=>{
+      const launch=await currentOwnerLaunch(who,req,c);
+      assert(launch.state==="closed",409,"Reclose the community before changing its earliest opening date.");
+      assert(launch.version===data.version,409,"Access configuration changed. Refresh before retrying.");
+      const next={...launch,notBefore:new Date(data.notBefore).toISOString(),version:launch.version+1,changedAt:new Date().toISOString(),changedBy:who.id};
+      await query("UPDATE installation SET data=jsonb_set(data,'{launch}',$1::jsonb) WHERE id=1",[JSON.stringify(next)],c);
+      await audit(who.id,"prelaunch-opening-date","installation",{from:launch.notBefore,to:next.notBefore,version:next.version,reason:data.reason},c);
+      return next;
+    });return success("Earliest opening date saved. The community remains closed until the owner deliberately opens it.",{launch:saved});
+  }
   if(action==="prelaunch-access"){
     privileged(who,"owner");
     const data=z.object({state:z.enum(["open","closed"]),version:z.number().int().positive(),confirmation:z.string()}).strict().parse(value);
     assert(data.confirmation===(data.state==="open"?"OPEN COMMUNITY":"RECLOSE COMMUNITY"),400,"Type the exact access confirmation.");
     await transaction(async c=>{
-      const[row]=await query("SELECT data FROM installation WHERE id=1 FOR UPDATE",[],c);
-      const[current]=await query("SELECT roles,status FROM membership WHERE user_id=$1 FOR SHARE",[who.id],c);
-      assert(current?.status==="active"&&current.roles.includes("owner"),403,"Current ownership is required.");
-      const fresh=await actor(req);privileged(fresh,"owner");
-      const launch={...await launchState(),...row.data.launch};assert(launch.version===data.version,409,"Access state changed. Refresh before retrying.");
+      const launch=await currentOwnerLaunch(who,req,c);assert(launch.version===data.version,409,"Access state changed. Refresh before retrying.");
       if(data.state==="open"){
+        const appRevision=configuredAppRevision(process.env.APP_REVISION);
+        assert(appRevision,409,"Configure APP_REVISION with the deployed Git commit SHA or sha256: source-manifest digest before opening.");
         assert(Date.now()>=Date.parse(launch.notBefore),409,"The community must remain closed through the preparation period. There is no automatic opening.");
-        const verified=await query("SELECT id FROM readiness_evidence WHERE status='verified' AND tested_version=$1 AND evidence_at>now()-interval '7 days'",[process.env.APP_REVISION||"unrecorded"],c);
-        assert(["candidate-security","prelaunch-acceptance","directory-freshness","human-accessibility","operator-facts","private-deployment"].every(key=>verified.some(v=>v.id===key)),409,"Required current-candidate readiness evidence is incomplete. Review the owner readiness queue.");
+        const evidence=await query("SELECT * FROM readiness_evidence ORDER BY id",[],c);
+        assert(missingReadiness(evidence.map(readinessView),appRevision).length===0,409,"Required readiness records are incomplete, stale or for another source revision. Review all six owner attestations.");
       }
       const next={...launch,state:data.state,version:launch.version+1,changedAt:new Date().toISOString(),changedBy:who.id};
       await query("UPDATE installation SET data=jsonb_set(data,'{launch}',$1::jsonb) WHERE id=1",[JSON.stringify(next)],c);

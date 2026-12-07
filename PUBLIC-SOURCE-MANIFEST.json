@@ -6,19 +6,19 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "0504452387a96a60605a2781a21f8599684e113000cb8d07274991a33a8c7d8d",
-      "files": 228
+      "sha256": "b27fa9e56d9c9e7ce1f2aa26a5a84021e85b03fde41c16a6d20a2f6a8dca5ea9",
+      "files": 230
     },
     "dependencies": {
       "sha256": "6d8aa6e05900d04bf37c5a59f2ff17ca8260044d8e20431d7df875628ab7a896",
       "files": 10
     },
     "migrations": {
-      "sha256": "9f08691c31d808d6b53d9713c518d32964eaddbf6edde8925777386b41dd5f3d",
-      "files": 33
+      "sha256": "c915b57a7cbe76ef3d12d2f43c3cd277523d75bdaf6bf0044440fc3f4e97885a",
+      "files": 34
     },
     "configuration": {
-      "sha256": "46966082db672db5f900794621f0ca29c20b59e72f73df80bec9619386df643e",
+      "sha256": "2d6c3cc09e2d7118dafb67a13fb30c8e59e2c9056a77fe340d2d35e72fe552c6",
       "files": 16
     },
     "helpers": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "d76095cae84e73b288e43a680319389fa52ef727738f559fb45c14375cba5368",
+  "treeContentSha256": "66e897195da171c09ce317edd8a0a018aba407bf0a54da8113ba52b1ad18673f",
   "files": [
     {
       "path": ".dockerignore",
@@ -40,8 +40,8 @@
     },
     {
       "path": ".env.example",
-      "bytes": 2728,
-      "sha256": "d05dc9c4e1b8ff8f0759f47dd2ae5eeeb443ad56751375f20ea60b7f080c2324",
+      "bytes": 2983,
+      "sha256": "6e79d69f7c64154c6e4060629aaeebbdfba84c2b7cad6a0a0eba53fe15742f4a",
       "mode": "100644"
     },
     {
@@ -64,8 +64,8 @@
     },
     {
       "path": ".github/workflows/independent-runtime.yml",
-      "bytes": 8678,
-      "sha256": "0d1ac23b5445b8c4e818f42eff87d938b49dca592d4c8d6f8c1c457b0821c7ea",
+      "bytes": 8748,
+      "sha256": "452bd3242f12cd1063079617d260bd23794cb60ddfb64b05ed771b5fcbd766db",
       "mode": "100644"
     },
     {
@@ -94,8 +94,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3150,
-      "sha256": "901d0650d1316e4286ecbaef15cdb560430d5bdd51ee07625a04e1fcb23753ac",
+      "bytes": 3383,
+      "sha256": "8a5c1b158e94898385d7fbc02f7807ba80da2e3c6c5f849a4b148c414e70339e",
       "mode": "100644"
     },
     {
@@ -11260,8 +11260,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7116,
-      "sha256": "08fa8e0acd4eec900abd9f3562526275f11441c28cd43d481efeb75296d59a18",
+      "bytes": 7220,
+      "sha256": "8cc46e9ab331d5249373fbdc5ceb6cb33497a3696b3f9d5adb81c4836228dc38",
       "mode": "100644"
     },
     {
@@ -11472,6 +11472,12 @@
       "path": "artifacts/api-server/migrations/033-generic-eligibility-policy.sql",
       "bytes": 483,
       "sha256": "ccb3c4343591276caa4287f880b0cac97c464f562cbb73b82104effc32371ca9",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/migrations/034-operator-readiness.sql",
+      "bytes": 754,
+      "sha256": "c9f62441dcddd276774b4e05fff48eb85e90781c188e7ea404ee1bbfe9f3bc1c",
       "mode": "100644"
     },
     {
@@ -11800,14 +11806,20 @@
     },
     {
       "path": "artifacts/api-server/src/platform/prelaunch-actions.ts",
-      "bytes": 19283,
-      "sha256": "bea368f9f7c5490a84f85f37d582b804aaf0eefbbd1e7336f58c3876fc4e3c30",
+      "bytes": 22585,
+      "sha256": "3f5b5a54cb708af0b36e8837310065de2ef9ed9dc8380c0ff4cf8455d6a359f8",
       "mode": "100644"
     },
     {
       "path": "artifacts/api-server/src/platform/prelaunch-gate.ts",
-      "bytes": 7338,
-      "sha256": "bd1b8912ca442201f89711a00cc6945c6fb73a58c26104d123079e7906608b6a",
+      "bytes": 7436,
+      "sha256": "9b1ce27117029eb3a219da01fecb8ca46328ceedab56c4e4f46d689c8c4de28e",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/prelaunch-readiness.ts",
+      "bytes": 4662,
+      "sha256": "1c6da8e34c6af044246751ab3d02ac6d2bdeefe69a4b55726caab5f8d5240a84",
       "mode": "100644"
     },
     {
@@ -12022,8 +12034,14 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/ordinary-membership.mjs",
-      "bytes": 10085,
-      "sha256": "aa914f8b7f0bdb9d7a23643014896eab6af4496da06123bc705b298b6b16261d",
+      "bytes": 9792,
+      "sha256": "87b978ff1cbd2201e5e900352574f848020d0b9e45d547219b8831937e4e4508",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/integration/owner-readiness.mjs",
+      "bytes": 9326,
+      "sha256": "ca768af778d2386f7bf707fb7fb98b06a1efe68bc6a8ca2b7ccad16aedf56fa9",
       "mode": "100644"
     },
     {
@@ -12034,8 +12052,8 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/public-browser-a11y.mjs",
-      "bytes": 3292,
-      "sha256": "6c1e28211f3edd95d17dfc3c3f51c42a77fbc3fa42545873f06a3e800e3cb67a",
+      "bytes": 6628,
+      "sha256": "6f7e9247c2bde10a8969896007aa122630a8e7ccbf3c8ed6c66550c01b8d7bac",
       "mode": "100644"
     },
     {
@@ -12060,6 +12078,12 @@
       "path": "artifacts/api-server/tests/isolated-pg-streams.test.ts",
       "bytes": 2815,
       "sha256": "dbe1df51afc6c3c7c48fc48a05c940189f46790ce1d853ebfdffaa3b3f64eaaa",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/prelaunch-readiness.test.ts",
+      "bytes": 5131,
+      "sha256": "2fc808b77ea6518e0050335e07dddf1404ca2ee69f2f6a78b49263af3a49e003",
       "mode": "100644"
     },
     {
@@ -12228,6 +12252,12 @@
       "path": "artifacts/futurespeak/src/components/operations.tsx",
       "bytes": 7740,
       "sha256": "1085d3be6543f1f48d8aff302e49b4892a4814666813991a209bde073384afbf",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/futurespeak/src/components/owner-readiness.tsx",
+      "bytes": 10111,
+      "sha256": "c22ef961a390349aa7fdcd12e5bc9cc1d459f1cf28fccace4cf5a090e9d6bd59",
       "mode": "100644"
     },
     {
@@ -12676,8 +12706,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/lib/prelaunch.ts",
-      "bytes": 7508,
-      "sha256": "05ec5e0447536085be96f803dd5260222951505135040ec148b74abdb1bbec9b",
+      "bytes": 7615,
+      "sha256": "e72e11ddefeb2e94694107a3793640716935ce21f57a24131ef51cf61d22d801",
       "mode": "100644"
     },
     {
@@ -12760,8 +12790,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/pages/prelaunch.tsx",
-      "bytes": 58569,
-      "sha256": "78aa78efa87ce7151ff979b7cbfc2e655df611c3a716026e11563909f529d9c0",
+      "bytes": 58009,
+      "sha256": "20eba0aeddf6efb6cfbd7f1fbde38d8897aab3449cb94e2d6ac13633e15de4fc",
       "mode": "100644"
     },
     {
@@ -12814,8 +12844,8 @@
     },
     {
       "path": "docs/ADMIN-GUIDE.md",
-      "bytes": 5188,
-      "sha256": "d88a0c4a11b333cce958d3482732fcf2b7cd0f228653c4dec9ed78da8a362232",
+      "bytes": 5499,
+      "sha256": "8e043b529665b42d526ebe57d0e8e8dee2d787ddd66225835667bb56e51630f8",
       "mode": "100644"
     },
     {
@@ -12826,8 +12856,8 @@
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "bytes": 9357,
-      "sha256": "540496fceb89898422c647ed2dc99bd72453197aa16e6d7a9c7f729f3e8f7d08",
+      "bytes": 9359,
+      "sha256": "08b7a4b873ced5d35d6e4d24ad0300baeb41e2a2b2aa1b38187296a5b00d32a7",
       "mode": "100644"
     },
     {
@@ -12838,8 +12868,8 @@
     },
     {
       "path": "docs/CONFIGURATION.md",
-      "bytes": 5070,
-      "sha256": "e08047d8b2f4e3ae1156a0c8ec161ffa1cf2e047f80cca6a0f5122e447d41408",
+      "bytes": 6226,
+      "sha256": "b0ebb9533944db715caed464cc857258316eee56598ff414dc9fd5d3b05f6f23",
       "mode": "100644"
     },
     {
@@ -12897,6 +12927,12 @@
       "mode": "100644"
     },
     {
+      "path": "docs/OWNER-READINESS.md",
+      "bytes": 5588,
+      "sha256": "84349a8d1179993124aaab0220a19e481e31dc077e4bb78aff907543010167f0",
+      "mode": "100644"
+    },
+    {
       "path": "docs/PORTABILITY.md",
       "bytes": 3578,
       "sha256": "48b110bcbbae6c13c7f0ee791f04b44d5ee1400d17a529e1e4a51db4ee3b27e6",
@@ -12922,8 +12958,8 @@
     },
     {
       "path": "docs/RELEASE-STATUS.md",
-      "bytes": 5241,
-      "sha256": "4f4a871a6dd68494bcd8da73851e375b9c2b1a9c26abc0bfb87f2e6292f4b4cc",
+      "bytes": 5706,
+      "sha256": "f940a97b394e0ae1a829cad0c48f09ed01ef0b1cba73f8ff4d509b0ffb67cfbb",
       "mode": "100644"
     },
     {
@@ -12976,8 +13012,8 @@
     },
     {
       "path": "docs/TEST-EVIDENCE.md",
-      "bytes": 3969,
-      "sha256": "6cacfe812ee60a07cd080051ef4c182ff0e69e5ad0df6ca34e91cae5bfba400b",
+      "bytes": 5673,
+      "sha256": "d9a4b47ab464d5ec92183df1fda954047e5dbb877cd8e02d82fbbd0bafe7a485",
       "mode": "100644"
     },
     {

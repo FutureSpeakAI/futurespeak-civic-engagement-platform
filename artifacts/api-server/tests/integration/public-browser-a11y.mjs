@@ -47,6 +47,42 @@ try{
     }
     await context.close();
   }
+  // The newly supported owner controls need actual browser/form coverage as
+  // well as the HTTP authorization fixture. Only fictional blocked notes are
+  // saved here; no readiness approval or opening is performed by this browser.
+  const saved=JSON.parse(await readFile(`${dir}/synthetic-session.json`,"utf8"));
+  for(const width of [1280,320]){
+    const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",timezoneId:"UTC"});
+    await context.route("**/*",route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+    await context.addCookies(saved.ownerCookies.map(([name,value])=>({name,value,url:origin})));
+    const page=await context.newPage();
+    try{
+      await ownsListener(pid,3000);
+      assert.equal((await page.goto(origin+"/admin/prelaunch",{waitUntil:"networkidle"}))?.status(),200);
+      await page.getByTestId("button-record-candidate-security").waitFor({state:"visible"});
+      assert.match(await page.getByTestId("text-access-state").innerText(),/Closed/);
+      await page.getByTestId("button-opening-date").click();
+      await page.getByTestId("form-opening-date").waitFor({state:"visible"});
+      const dateChecks=await new AxeBuilder({page}).include('[data-testid="form-opening-date"]').withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+      assert.equal(dateChecks.violations.length,0,JSON.stringify(dateChecks.violations.map(row=>row.id)));
+      await page.getByTestId("form-opening-date").getByRole("button",{name:"Cancel",exact:true}).click();
+      await page.getByTestId("button-record-candidate-security").click();
+      const form=page.getByTestId("form-readiness-record");await form.waitFor({state:"visible"});
+      await page.getByTestId("select-readiness-status").selectOption("blocked");
+      await page.getByTestId("input-readiness-time").fill(new Date(Date.now()-60000).toISOString().slice(0,16));
+      await page.getByTestId("input-readiness-evidence").fill("Fictional browser-form test only. Actual production security and human accessibility have not been checked by this synthetic fixture.");
+      await page.getByTestId("input-readiness-reference").fill("synthetic-ci://owner-readiness/browser");
+      await form.getByLabel("Next action",{exact:true}).fill("Complete actual operator checks before considering a real opening.");
+      assert.equal(await page.getByTestId("button-save-readiness").isDisabled(),true);
+      await page.getByTestId("checkbox-readiness-attestation").check();
+      const result=await new AxeBuilder({page}).include('[data-testid="form-readiness-record"]').withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+      assert.equal(result.violations.length,0,JSON.stringify(result.violations.map(row=>row.id)));
+      if(width===1280){await page.getByTestId("button-save-readiness").click();await form.waitFor({state:"hidden"});}
+      else await form.getByRole("button",{name:"Cancel",exact:true}).click();
+      assert.match(await page.getByTestId("text-access-state").innerText(),/Closed/);
+      console.log(JSON.stringify({scope:"owner readiness/date forms",width,axeViolations:result.violations.length+dateChecks.violations.length,community:"closed",savedStatus:width===1280?"synthetic blocked note":"no change"}));
+    }finally{await context.close();}
+  }
   console.log(JSON.stringify({scope:"six closed public routes at desktop and 320px, axe and keyboard",failures}));
   assert.equal(failures.length,0,"Closed public browser acceptance found violations");
 }finally{await browser.close();}

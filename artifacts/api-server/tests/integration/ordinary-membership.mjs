@@ -4,6 +4,7 @@ import {randomUUID} from "node:crypto";
 import {networkInterfaces} from "node:os";
 import {readFile,lstat} from "node:fs/promises";
 import pg from "pg";
+import {verifyOwnerReadiness} from "./owner-readiness.mjs";
 
 export async function verifyOrdinaryMembership({dir,guest,ob,mb,saved,newBrowser}){
   assert.equal(process.env.GITHUB_ACTIONS,"true");
@@ -21,7 +22,7 @@ export async function verifyOrdinaryMembership({dir,guest,ob,mb,saved,newBrowser
   await db.connect();
   const action=(browser,name,value={},id,status=200)=>browser.action("prelaunch-eligibility-"+name,value,id,status);
   const sourceCount=async()=>(await db.query("SELECT count(*)::int AS n FROM eligibility_sources")).rows[0].n;
-  let opened=false;
+  let reclose;
   try{
     const {rows:[target]}=await db.query("SELECT current_database() AS name,inet_server_addr() IS NULL AS local");
     assert.deepEqual(target,{name:"future_fixture",local:true});
@@ -77,11 +78,9 @@ export async function verifyOrdinaryMembership({dir,guest,ob,mb,saved,newBrowser
     assert.equal((await mb.session()).eligibilityAccepted,true);
     assert.equal((await guest.request("/api/site")).prelaunch.closed,true);
     await mb.request("/api/records?kind=article",{status:403});
-    // Opening is a separate operator gate. Model it only in this prevalidated
-    // disposable database to prove actual member permissions after admission.
-    const changed=await db.query(`UPDATE installation SET data=data||jsonb_build_object('launch',
-      coalesce(data->'launch','{}'::jsonb)||'{"state":"open"}'::jsonb) WHERE id=1 RETURNING data->'launch'->>'state' AS state`);
-    assert.equal(changed.rows[0].state,"open");opened=true;
+    // The real owner workflow uses explicitly fictional attestations only in
+    // this prevalidated disposable database. No direct SQL opening shortcut.
+    reclose=await verifyOwnerReadiness({db,dir,guest,ob,mb,noMfa,saved});
     assert.equal((await guest.request("/api/site")).prelaunch.closed,false);
     await mb.request("/api/records/topic",{method:"POST",body:{title:"Synthetic ordinary membership",body:"A fictional contribution proves admission under an explicit document-free policy.",status:"published",data:{}},status:201});
     const generic={schemaVersion:2,participationRequired:false,residencyRequired:false,
@@ -127,8 +126,7 @@ export async function verifyOrdinaryMembership({dir,guest,ob,mb,saved,newBrowser
     assert.equal((await db.query("SELECT count(*)::int AS n FROM jobs WHERE type IN('mail','social') AND status IN('sent','published')")).rows[0].n,0);
     console.log("PASS ordinary membership: production runtime without fixture flags, explicit document-free policy, verified-identity prerequisite, assigned current-session MFA review, separate approval, real member write, policy invalidation, source-linked case denial, uploads/reads locked, no external delivery");
   }finally{
-    if(opened)await db.query(`UPDATE installation SET data=data||jsonb_build_object('launch',coalesce(data->'launch','{}'::jsonb)||'{"state":"closed"}'::jsonb) WHERE id=1`);
-    await db.end();
+    try{if(reclose)await reclose();}finally{await db.end();}
   }
   assert.equal((await guest.request("/api/site")).prelaunch.closed,true);
 }

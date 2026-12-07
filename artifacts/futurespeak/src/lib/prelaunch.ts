@@ -6,7 +6,7 @@ import { useMe, useSite, mfaState } from '@/lib/fs';
 export type IdentityState = 'guest' | 'identity_unverified' | 'awaiting_approval' | 'approved_closed' | 'administrator_mfa' | 'administrator' | 'approved';
 export type PolicyHistoryEntry = { slug: string; version: number; title: string; body: string; status: string; effectiveAt?: string | null };
 export type PolicyPage = { slug: string; title: string; body: string; status: string; version: number; updatedAt: string; effectiveAt?: string | null; history?: PolicyHistoryEntry[] };
-export type PrelaunchInfo = { pages: PolicyPage[]; closed: boolean; identityState: IdentityState; openingYear: string; independence: string; footerIndependence: string; purpose: string; administratorAccess: boolean; preferences?: { email?: boolean; recognition?: boolean }; newsletterStatus: string; newsletterConfirmation: 'available' | 'unavailable' | '' };
+export type PrelaunchInfo = { pages: PolicyPage[]; closed: boolean; identityState: IdentityState; openingYear: string; openingNotBefore: string; independence: string; footerIndependence: string; purpose: string; administratorAccess: boolean; preferences?: { email?: boolean; recognition?: boolean }; newsletterStatus: string; newsletterConfirmation: 'available' | 'unavailable' | '' };
 
 export const PRELAUNCH_KEY = ['prelaunch-info'] as const;
 const KEEP = new Set(['/api/site', '/api/session', 'prelaunch-info']);
@@ -21,6 +21,7 @@ function parse(d: FlexibleData | undefined, site: FlexibleData | undefined): Pre
     closed: src.closed === true,
     identityState: (s(src, 'identityState') || s(site, 'identityState') || 'guest') as IdentityState,
     openingYear: s(src, 'openingYear') || s(site, 'openingYear'),
+    openingNotBefore: s(src, 'openingNotBefore') || s(site, 'openingNotBefore'),
     independence: s(src, 'independence') || s(site, 'independence'),
     footerIndependence: s(site, 'footerIndependence') || s(src, 'footerIndependence'),
     purpose: s(src, 'purpose') || s(site, 'purpose'),

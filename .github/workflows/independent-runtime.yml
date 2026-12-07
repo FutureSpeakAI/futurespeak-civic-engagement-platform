@@ -82,6 +82,7 @@ jobs:
           createdb future_fixture
           createdb future_restore
           export NODE_ENV=production APP_URL=http://127.0.0.1:3000 PORT=3000 BASE_PATH=/ WORKER_IN_WEB=false
+          export APP_REVISION="$(git -C "$WORKSPACE" rev-parse HEAD)"
           export ALLOW_EXTERNAL_DELIVERY=false ALLOW_PAYMENTS=false REQUIRE_EMAIL_VERIFICATION=false
           export BETTER_AUTH_SECRET="$(openssl rand -hex 32)" OWNER_SETUP_SECRET="$(openssl rand -hex 32)"
           export MEDIA_DIR="$FIXTURE/media" PRIVATE_CONFIG_DIR="$FIXTURE/private" BACKUP_DIR="$FIXTURE/backups"

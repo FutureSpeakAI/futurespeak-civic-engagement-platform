@@ -2,6 +2,9 @@
 
 ## Unreleased developer preview
 
+- Owner controls for audited readiness observations and earliest-opening dates,
+  retaining all six current-source acceptance requirements and explicit opening.
+  Historical unattested notes never become approvals through migration.
 - Ordinary document-free membership under an explicit active no-evidence policy,
   with verified identity, assigned current-MFA review, separate approval and
   policy invalidation. Source-record intake and reads remain locked.

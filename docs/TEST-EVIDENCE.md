@@ -54,6 +54,30 @@ Uncommitted work recovered from an interrupted session is not verified merely
 because it exists; its unit, build and applicable integration checks must run
 on the candidate that includes it.
 
+## Verified December 7 preview checkpoint
+
+Commit `ecfc288d66e6f71ad1e662a889b54f6e33318b37` passed all six workflows:
+
+| Workflow | Exact run |
+|---|---|
+| Safe source verification | [47853509837](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47853509837) |
+| Distribution verification | [47853509730](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47853509730) |
+| Isolated storage conformance | [47853509818](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47853509818) |
+| Independent runtime and upgrade | [47853509751](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47853509751) |
+| Isolated Compose runtime | [47853509746](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47853509746) |
+| Portable membership lifecycle | [47853509784](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47853509784) |
+
+The underlying logs include a genuine production-mode document-free membership
+journey without synthetic intake flags, both local/S3 distinct-role journeys,
+and the built offline capture/verifier with actual `pg_dump`, encrypted-object
+parity, no-overwrite and damaged-file refusal. Native populated upgrade/restore
+and the independent Compose scenario passed. Local validation on the same
+application snapshot passed all 74 API tests and the full workspace build.
+
+The subsequent owner-readiness recording and opening-schedule changes require
+their own exact-candidate runs. The checkpoint above is retained as historical
+evidence and is not silently assigned to later source.
+
 ## Local execution limits
 
 Some managed development environments cannot create the isolated network

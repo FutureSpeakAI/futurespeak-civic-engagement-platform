@@ -18,6 +18,7 @@ The workflow name describes its scope; its existence alone is not a pass.
 |---|---|
 | Publication, editorial review, discussion and organizing | Implemented; representative distinct-role scenarios are covered by isolated HTTP/PostgreSQL tests |
 | Local identity and staff authorization | Native accounts and TOTP MFA; explicit owner setup; current roles and session proof checked by the server |
+| Owner readiness and schedule | Explicit audited records of performed checks; all six current-source gates retained; owner-controlled earliest date and separate opening/reclosing |
 | Independent operation | PostgreSQL and persistent local/S3 media; no mandatory upstream account or hosted license check |
 | Membership policy | Operator-versioned events, residency requirements, instructions, effective dates and review intervals; no installed policy |
 | Ordinary membership without documents | Available only under an explicit active policy requiring no participation or residency evidence; verified identity, assigned MFA review, separate approval and opening remain required |
@@ -38,6 +39,7 @@ The workflow name describes its scope; its existence alone is not a pass.
 | Evidence adapters | Local/S3 encryption, lifecycle, negative access and recovery scenarios | Enforced by Isolated storage conformance and Portable membership lifecycle; synthetic scope only |
 | Member and staff journeys | Actual authenticated APIs with distinct identities, permissions, editorial, moderation and organizing scenarios | Enforced by Portable membership lifecycle; representative rather than exhaustive |
 | Ordinary document-free admission | Production-mode application/review/approval and a member contribution, with source endpoints locked and policy invalidation enforced | Enforced by Independent runtime and upgrade; identity delivery itself is installation-specific |
+| Owner opening workflow | Explicit evidence records, current ownership/MFA, freshness/source matching, stale-version refusal, earliest-date gate and actual open/reclose | Enforced by Independent runtime and upgrade; operator assertions do not substitute for real-world acceptance |
 | Complete restricted recovery | All database, media, evidence and private configuration state; independently retained current checkpoints; deletion reconciliation; retained keys and backups | **Open** |
 | Real evidence acceptance | Operational/security/privacy review, operator policy and complete restricted recovery | **Open; intake locked** |
 | Manual accessibility | Spoken screen-reader review and installation-specific mobile/zoom/keyboard acceptance | **Open** |

@@ -61,6 +61,11 @@ Use the owner launch/reclose controls only after the installation's review gates
 are satisfied. Opening is an explicit current-MFA owner action, not a calendar
 date, registration event, configured provider or software update.
 
+The [owner readiness workflow](OWNER-READINESS.md) records performed checks and
+the earliest permitted opening date. Both require current ownership and MFA,
+retain an audit trail, and leave the community closed. Verified records must
+match the configured `APP_REVISION`; the application never seeds approvals.
+
 ## Civic maintenance and authority
 
 Maintain stable body, office, term, source/version and meeting IDs. Preserve

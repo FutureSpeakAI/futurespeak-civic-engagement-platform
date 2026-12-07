@@ -11,6 +11,7 @@ storage URLs containing capabilities, database dumps or deployment-specific gran
 | `SESSION_SECRET` | Supported fallback used by verification tools; prefer the documented auth variable |
 | `OWNER_SETUP_SECRET` | Different one-time bootstrap secret; remove after activation |
 | `APP_URL`, `PORT`, `BASE_PATH` | Actual origin, required listening port, documented root base path |
+| `APP_REVISION` | Exact deployed source identity: full Git commit SHA or `sha256:` followed by the source manifest tree digest; required for verified owner readiness and opening |
 | `MEDIA_DIR` | Explicit persistent general-media directory |
 | `PRIVATE_CONFIG_DIR`, `BACKUP_DIR` | Private persistent configuration and protected recovery bundles |
 | `WORKER_IN_WEB` | Keep false with a separate worker; awake-process polling is not an always-on guarantee |
@@ -33,6 +34,23 @@ Do not configure private-staging target pins or grant values from another
 installation. Installations using that optional guarded mode must establish their
 own independent target metadata; never weaken those checks to reuse a private
 installation.
+
+## Deployed revision and owner readiness
+
+Set `APP_REVISION` to the exact source you built. For a Git checkout, obtain the
+full commit identity with `git rev-parse HEAD`. For a verified source archive
+without Git metadata, use `sha256:` followed by `treeContentSha256` from its
+`PUBLIC-SOURCE-MANIFEST.json`. Verify that manifest before using the digest.
+
+Copy the resolved value into the protected environment; `.env` and service-manager
+environment files do not execute `$(...)`. Give web and worker the same value and
+restart matching services after a source update. Do not use a mutable label such
+as `latest`, `development` or `unrecorded`. A revision value identifies source;
+it is not proof that a test was performed.
+
+The owner records performed checks and controls the earliest opening date through
+the [readiness workflow](OWNER-READINESS.md). Nothing is automatically approved or
+opened by configuration, installation, a passing public CI run or a calendar date.
 
 ## Optional eligibility policy
 

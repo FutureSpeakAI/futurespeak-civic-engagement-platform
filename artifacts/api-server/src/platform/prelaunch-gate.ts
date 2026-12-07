@@ -3,10 +3,11 @@ import {actor,hasRole,projectToPublicReader,type Actor} from "./auth";
 import {query,assert} from "./database";
 import {privateConfig} from "./config";
 import {newsletterConfirmationAvailable} from "./newsletter";
+import type {PoolClient} from "pg";
 
 export type LaunchState={state:"open"|"closed";version:number;notBefore:string;changedAt?:string;changedBy?:string};
-export async function launchState():Promise<LaunchState>{
-  const [installation]=await query("SELECT data->'launch' AS launch FROM installation WHERE id=1");
+export async function launchState(client?:PoolClient):Promise<LaunchState>{
+  const [installation]=await query("SELECT data->'launch' AS launch FROM installation WHERE id=1",[],client);
   const stored=installation?.launch||{};
   return {state:stored.state==="open"?"open":"closed",version:Number(stored.version)||1,
     notBefore:stored.notBefore||privateConfig().openingNotBefore||"2027-01-01T00:00:00.000Z",changedAt:stored.changedAt,changedBy:stored.changedBy};
@@ -22,7 +23,7 @@ export function identityState(who:Actor|null,closed:boolean){
 export async function launchContext(who:Actor|null){
   const launch=await launchState(),config=privateConfig();
   return {closed:launch.state!=="open",administratorAccess:fullAdministrator(who),identityState:identityState(who,launch.state!=="open"),
-    openingYear:new Date(launch.notBefore).getUTCFullYear(),purpose:config.prelaunchPurpose||"Independent local reporting, useful discussion and practical civic participation.",
+    openingYear:new Date(launch.notBefore).getUTCFullYear(),openingNotBefore:launch.notBefore,purpose:config.prelaunchPurpose||"Independent local reporting, useful discussion and practical civic participation.",
     independence:config.independence||"An independently operated publication and community. We do not speak on behalf of any party organization, candidate or campaign.",
     footerIndependence:config.footerIndependence||"Independent publication. Not an official party, candidate or campaign organization.",
     // Availability only; reveals nothing about any address or subscription.
