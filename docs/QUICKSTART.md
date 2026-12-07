@@ -4,6 +4,9 @@ Use an isolated Linux machine or VM first. Do not point fixture tools at an
 existing installation. The source archive is software, not a copy of any
 organization's accounts, content or policies.
 
+This is a developer preview. Use synthetic content and accounts for evaluation;
+see [release status](RELEASE-STATUS.md) for features that remain gated.
+
 ## Prerequisites
 
 - Node.js 24 and pnpm 10.26.1.
@@ -58,9 +61,10 @@ explicitly labeled generic examples; it does not bypass closure.
 
 ## Container option
 
-**Experimental/unverified for this final release.** Image export was blocked by
-the build environment's storage quota. The verified release path is the
-non-container Node/PostgreSQL procedure above.
+The separate **Isolated Compose runtime** workflow exercises the image,
+migrations, closed startup, registration, worker processing, persistence across
+restart and populated database recovery. Verify that workflow on the commit you
+are installing. It does not test your host's DNS, TLS, backup custody or providers.
 
 Source includes `Dockerfile` and `compose.yaml`:
 
@@ -75,7 +79,8 @@ read from the release report; configuration presence is not execution evidence.
 
 ## Deliberate limits
 
-External delivery/payments are disabled by default. Membership-evidence intake
-is locked even with native storage configured. Independent local/S3 evidence
-intake is **not implemented**. Automated checks are not legal, accessibility,
-security or uptime certification.
+External delivery/payments are disabled by default. Independent encrypted local
+and S3 evidence adapters and synthetic HTTP review workflows are implemented.
+Ordinary membership-evidence intake is locked, including with native storage
+configured. Automated checks are not legal, accessibility, security or uptime
+certification. See [release status](RELEASE-STATUS.md) for the complete boundary.

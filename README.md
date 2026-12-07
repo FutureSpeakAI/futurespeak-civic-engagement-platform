@@ -5,6 +5,12 @@ FutureSpeak.AI application. Each operator runs an independent installation,
 database and storage. No central participant registry, license server, paid
 identity subscription or FutureSpeak-hosted service is required for the core.
 
+**Developer preview.** Suitable for evaluating a self-hosted installation with
+synthetic data. The public v1.0 acceptance gates are still open. Read the
+[current release status](docs/RELEASE-STATUS.md) before inviting participants or
+describing a capability as production-ready. A source release never opens an
+installed community or enables a provider.
+
 **Original code: AGPL-3.0-only.** Commercial operation is permitted subject to the
 license. Preserve third-party notices. This is software you may keep and operate;
 it is not a promise of perpetual hosting, updates, security support or continued
@@ -12,13 +18,11 @@ availability of optional providers. See [licensing and attribution](docs/LICENSE
 
 ## Start here
 
-**Verified installation path:** Linux, Node and PostgreSQL as described below.
-See [release verification scope](docs/RELEASE-VERIFICATION.md) for the shipped
-read-only checker, separately executed integration scope and explicit exclusions.
-Historical private-candidate results are not fresh execution of this package.
-The included Docker/Compose recipe remains experimental until its exact-candidate
-isolated runtime checks pass. See Actions for current verification; container
-build, startup, persistence and recovery are distinct assertions.
+**Reference environment:** Linux, Node.js 24, pnpm 10.26.1 and PostgreSQL 16+.
+Native Linux and Docker Compose have separate automated installation, runtime
+and recovery checks. Check the [current commit's workflows](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions)
+and [verification scope](docs/RELEASE-VERIFICATION.md); a passing run on an older
+commit is not a passing result for the code you downloaded.
 
 1. Read the [support and storage limits](docs/STORAGE.md), especially membership evidence.
 2. Follow [quickstart](docs/QUICKSTART.md) and [installation](docs/INSTALLATION.md).
@@ -32,7 +36,19 @@ Fresh installations have **no default accounts**, inactive ownership, a closed
 community, no enabled external delivery/payments, and locked eligibility intake.
 Optional generic demonstration seeding is explicit, not automatic.
 
-## Important membership-evidence limitation
+## What you can evaluate
+
+- Publication and editorial review, versioned articles and scheduled work.
+- Moderated discussions, reporting, restrictions and appeals.
+- Civic sources, meeting preparation, directories and organizing workflows.
+- Local accounts, authenticator MFA, distinct staff roles and scoped administration.
+- Operator-configured membership policies and synthetic local/S3 evidence review.
+- Independent media storage, durable jobs, source export and documented recovery.
+
+These capabilities have different operational gates. Provider credentials,
+real-world policies and opening a community are installation-specific decisions.
+
+## Membership and restricted evidence
 
 Local filesystem and S3-compatible storage support general media and a separate
 portable encrypted restricted-evidence adapter. Restricted-evidence HTTP intake
@@ -42,11 +58,13 @@ installations, including configured native-storage installations.** Only isolate
 synthetic fixtures can exercise that workflow. There is no production intake
 unlock switch in this release. Do not solicit personal evidence.
 
-The eligibility schema is optional and owner-versioned: locality, group label,
-qualifying years and evidence requirements are configuration, not an installed
-organization's election policy. Its participation fields currently model
-primary/runoff evidence; they are not a universal eligibility-rule engine.
-See [storage](docs/STORAGE.md) and [administration](docs/ADMIN-GUIDE.md).
+Membership policy is owner-versioned: named qualifying events, issuing
+organizations or jurisdictions, residency requirements, instructions, effective
+dates and review intervals are configuration. Events need not be elections.
+Legacy year/primary/runoff policies retain their original meaning. This is a
+bounded human-review workflow, not an arbitrary rules engine or automated legal
+eligibility determination. See [policy semantics](docs/MEMBERSHIP-POLICY.md),
+[storage](docs/STORAGE.md) and [administration](docs/ADMIN-GUIDE.md).
 
 ## Documentation
 
@@ -58,12 +76,14 @@ See [storage](docs/STORAGE.md) and [administration](docs/ADMIN-GUIDE.md).
 | Workers, monitoring, backup, upgrade and recovery | [Operations](docs/OPERATIONS.md) |
 | Privacy, retention, deletion and TLS | [Security/privacy](docs/SECURITY-PRIVACY.md), [SECURITY](SECURITY.md) |
 | Local/S3 media and restricted evidence | [Storage](docs/STORAGE.md) |
+| Local encrypted evidence capture and database verification | [Offline capture guide](docs/OFFLINE-EVIDENCE-CAPTURE.md) |
 | Data transfer and corresponding source | [Portability](docs/PORTABILITY.md) |
 | Reader/member/contributor journeys | [User guide](docs/USER-GUIDE.md) |
 | Staff, owner and launch/reclose controls | [Admin guide](docs/ADMIN-GUIDE.md) |
 | Optional providers and honest unavailable states | [Integrations](docs/INTEGRATIONS.md) |
 | Building, isolated checks and contributing | [Development](docs/DEVELOPMENT.md), [CONTRIBUTING](CONTRIBUTING.md) |
 | Release gates and evidence limitations | [Release checklist](docs/RELEASE-CHECKLIST.md), [Changelog](CHANGELOG.md) |
+| Current candidate, remaining gates and reproducible checks | [Release status](docs/RELEASE-STATUS.md), [Test evidence](docs/TEST-EVIDENCE.md) |
 
 Architecture diagrams use Mermaid, rendered by GitHub. They describe implemented
 relationships and safety gates, not proof of provider approval or legal compliance.
@@ -79,9 +99,9 @@ not independently verified runtime/model provenance. See [attribution](docs/LICE
 
 ## Release status
 
-Read the candidate's verification report, not historical claims from another
-installation. Local fixtures do not establish OAuth approval, live email/social/
-payment exchange, accessibility certification, production ingress security or
-legally effective policies. Container runtime, external providers and restricted
-evidence support must be reported separately. No publication of an installed site
-follows from distributing this source.
+Passing automated checks establish their recorded synthetic scenarios. They do
+not establish OAuth approval, live email/social/payment exchange, spoken
+assistive-technology acceptance, production ingress security or legally effective
+policies. Ordinary restricted-evidence intake remains locked pending complete
+operational recovery and acceptance. See the release status for the remaining
+work; this preview is not a public v1.0 completion claim.

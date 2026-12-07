@@ -37,18 +37,27 @@ expire/delete them and restore ready unexpired sources into a different private
 namespace. Ordinary intake has no runtime enable switch. Do not tell applicants
 to upload personal records on an independent or native installation.
 
-Supporting independent active evidence intake in a future release requires
-complete purpose authorization, encryption/key recovery, bounded upload and
-immutable sealing, deletion/tombstones, integrity, expiry, audit, retention and
-cross-namespace restore verification—not just an S3 upload method.
+The adapters and synthetic workflow implement purpose authorization, bounded
+uploads, encryption, immutable sealing, deletion markers and cross-namespace
+recovery components. Active ordinary intake still requires complete operator
+recovery, independent current-checkpoint custody, deletion reconciliation across
+the installation, key/backup retention and operational acceptance. See
+[release status](RELEASE-STATUS.md) for the remaining gates.
 
 ## Backup and restoration
 
-A database dump does not contain file bytes. The supported operator utility
+A database dump does not contain file bytes. The ordinary operator utility
 includes checksummed media and, when using configured native evidence storage,
 ready unexpired evidence bytes. Pending/deleted/expired evidence is not restored
 as live evidence. An incomplete older bundle containing live evidence references
-without bytes is refused complete-restore certification.
+without bytes is refused complete-restore certification. Ordinary backup refuses
+portable evidence history rather than silently omitting it.
+
+For local restricted storage, the separate
+[offline capture and database verifier](OFFLINE-EVIDENCE-CAPTURE.md) binds an
+encrypted PostgreSQL snapshot to a separately encrypted object backup. This is
+not a complete installation restore command and does not replace independently
+retained authoritative checkpoint state.
 
 Use a separate empty database and media/private namespace for restoration.
 Same-namespace restore must not overwrite source evidence. Restore verifies

@@ -113,8 +113,11 @@ source are rejected. These unit tests use a synthetic snapshot client; they
 do not by themselves certify a real PostgreSQL installation or production backup
 process.
 
-No ordinary operator command activates this workflow. Independent durable
-checkpoint custody, deletion reconciliation for unrelated database records,
+The [offline capture and database-verification command](OFFLINE-EVIDENCE-CAPTURE.md)
+now provides a local capture path and a non-mutating archive check. It has no
+restore or activation command and does not capture general media or private
+configuration. Its supplied checkpoint still requires independent custody.
+Independent durable checkpoint custody, deletion reconciliation for unrelated database records,
 key escrow/retirement, backup retention/purge and operational policy acceptance
 remain release gates. Restored metadata must match the destination namespace
 and retain inactive evidence tombstones before services could ever be started.

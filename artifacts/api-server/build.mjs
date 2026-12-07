@@ -15,7 +15,8 @@ async function buildAll() {
   await rm(distDir, { recursive: true, force: true });
 
   await esbuild({
-    entryPoints: [path.resolve(artifactDir, "src/index.ts"),path.resolve(artifactDir,"src/operations-cli.ts")],
+    entryPoints: [path.resolve(artifactDir, "src/index.ts"),path.resolve(artifactDir,"src/operations-cli.ts"),
+      path.resolve(artifactDir,"src/evidence-recovery-cli.ts")],
     platform: "node",
     bundle: true,
     format: "esm",

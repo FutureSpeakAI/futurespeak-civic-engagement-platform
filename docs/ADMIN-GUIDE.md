@@ -41,8 +41,9 @@ Keep missing facts visibly missing rather than inventing them.
 ## Eligibility and opening
 
 Initial eligibility policy can be configured offline through the documented
-operator command; owner UI supports subsequent versioning. Group/locality labels
-and qualifying years are configuration, not a copied local election rule.
+operator command; owner UI supports subsequent versioning. Named qualifying
+events, issuer or jurisdiction, residency, effective dates and review intervals
+are configuration. Legacy election-shaped policies retain their original meaning.
 Policy changes invalidate earlier eligibility. Email control, evidence acceptance,
 administrator approval, native MFA and global opening remain distinct.
 

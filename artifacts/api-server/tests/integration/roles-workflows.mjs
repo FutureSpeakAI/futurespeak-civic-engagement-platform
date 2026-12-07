@@ -53,14 +53,24 @@ export async function verifyDistinctRoles({db,ownerBrowser,reviewerBrowser,revie
   // Operational readiness and real launch approval are separate gates. This
   // deliberate SQL prerequisite opens only the network-isolated test DB; every
   // role grant, membership review and content action above/below uses real APIs.
-  await db.query("UPDATE installation SET data=jsonb_set(data,'{launch,state}','\"open\"'::jsonb) WHERE id=1");
+  // jsonb_set does not create a missing intermediate object. Fresh installs
+  // can legitimately omit launch entirely and use the closed default.
+  const {rows:[opened]}=await db.query("UPDATE installation SET data=jsonb_set(data,'{launch}',coalesce(data->'launch','{}'::jsonb)||'{\"state\":\"open\"}'::jsonb) WHERE id=1 RETURNING data->'launch'->>'state' AS state");
+  assert.equal(opened?.state,"open");
   try{
     assert.equal((await guest.request("/api/site")).prelaunch.closed,false);
     const articleBody={title:"Synthetic editorial submission",body:"A fictional contribution used to verify independent editorial review.",status:"submitted",category:"News and Accountability",data:{}};
     const article=await memberBrowser.request("/api/records/article",{method:"POST",body:articleBody,status:201});
     const published={...articleBody,status:"published",version:article.version,data:{reviewFeedback:"Synthetic review completed."}};
     await memberBrowser.request("/api/records/article/"+article.id,{method:"PATCH",body:published,status:403});
-    await people.editor.browser.request("/api/records/article/"+article.id,{method:"PATCH",body:published,status:403,label:"editor must prove current-session MFA"});
+    // The editor is the fresh fifth identity; the previously verified reviewer
+    // is reused as moderator. Role changes do not revoke an existing MFA proof.
+    // Assert the negative case explicitly rather than assuming every actor is
+    // unverified or skipping it when the fixture actor mapping changes.
+    const unverifiedEditor=await people.editor.browser.session();
+    assert.equal(unverifiedEditor.twoFactorEnabled,false);
+    assert.equal(unverifiedEditor.mfaVerified,false);
+    await people.editor.browser.request("/api/records/article/"+article.id,{method:"PATCH",body:published,status:403,label:"new editor cannot publish before MFA enrollment and proof"});
     for(const {browser,person,needsMfa} of Object.values(people)){
       if(!needsMfa){assert.equal((await browser.session()).mfaVerified,true);continue;}
       const factor=await browser.request("/api/auth/two-factor/enable",{method:"POST",body:{password:person.identity.password}});
@@ -121,7 +131,7 @@ export async function verifyDistinctRoles({db,ownerBrowser,reviewerBrowser,revie
     assert.equal((await db.query("SELECT count(*)::int AS n FROM jobs WHERE type IN('mail','social') AND status IN('sent','published')")).rows[0].n,0);
     console.log("PASS distinct roles: native MFA, contributor/editor publication and stale revisions, moderator-only hide/appeal, organizer-only events/rosters, capacity and consent, volunteer confirmation, no external delivery");
   }finally{
-    await db.query("UPDATE installation SET data=jsonb_set(data,'{launch,state}','\"closed\"'::jsonb) WHERE id=1");
+    await db.query("UPDATE installation SET data=jsonb_set(data,'{launch}',coalesce(data->'launch','{}'::jsonb)||'{\"state\":\"closed\"}'::jsonb) WHERE id=1");
   }
   assert.equal((await guest.request("/api/site")).prelaunch.closed,true);
   await memberBrowser.request("/api/records?kind=article",{status:403,label:"closed membership after role fixture"});

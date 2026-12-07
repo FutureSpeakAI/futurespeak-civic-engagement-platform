@@ -141,5 +141,9 @@ jobs:
           start_app "$WORKSPACE"
           cd "$WORKSPACE/artifacts/api-server"
           node --import tsx tests/integration/portable-membership.mjs
+          stop_app
+          if test "$BACKEND" = local; then
+            FS_OFFLINE_FIXTURE_SERVICES_STOPPED=true node --import tsx tests/integration/offline-evidence-capture.mjs
+          fi
           SH
           sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env -i PATH="$2" FIXTURE="$3" WORKSPACE="$4" PG_BIN="$5" BACKEND="$6" PLAYWRIGHT_BROWSERS_PATH="$7" GITHUB_ACTIONS=true bash "$3/run.sh"' _ "$(id -un)" "$PATH" "$FS_RUNTIME_FIXTURE" "$GITHUB_WORKSPACE" "$pg_bin" "$BACKEND" "$HOME/.cache/ms-playwright"

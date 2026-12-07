@@ -49,8 +49,9 @@ type VerifyOptions = {
   latestRevision: number;
   ledgerKey: Buffer;
   databaseKey: Buffer;
-  backup: RestrictedEvidenceStore;
+  backup: Pick<RestrictedEvidenceStore, "namespaceId">;
   maxDatabaseBytes?: number;
+  signal?: AbortSignal;
 };
 
 function byteLimit(value = DEFAULT_DATABASE_BACKUP_LIMIT) {
@@ -155,12 +156,17 @@ export async function captureBoundBackupFile(options: {
   dump: (snapshotId: string) => AsyncIterable<Uint8Array> | Promise<AsyncIterable<Uint8Array>>;
   encryptedDatabasePath: string;
   maxDatabaseBytes?: number;
+  expectedSourceDatabaseFingerprint?: string;
+  signal?: AbortSignal;
 }) {
   const {client, source, backup, ledgerKey, databaseKey, encryptedDatabasePath} = options;
+  options.signal?.throwIfAborted();
   keys(ledgerKey, databaseKey);
   const limit = byteLimit(options.maxDatabaseBytes), dir = await parentFor(encryptedDatabasePath);
   if (!UUID.test(source.namespaceId) || !UUID.test(backup.namespaceId) || source.namespaceId === backup.namespaceId)
     refuse("Recovery requires distinct storage namespaces");
+  if (options.expectedSourceDatabaseFingerprint !== undefined && !/^[a-f0-9]{32}$/.test(options.expectedSourceDatabaseFingerprint))
+    refuse("Invalid expected source database identity");
   // Refuse a previously published target before starting the snapshot/copies.
   try { await lstat(encryptedDatabasePath); refuse("Database backup file already exists"); }
   catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
@@ -176,11 +182,14 @@ export async function captureBoundBackupFile(options: {
     const {rows: [r]} = await client.query("SELECT pg_export_snapshot() AS id,md5(current_database()||':'||coalesce(current_setting('neon.branch_id',true),'')) AS fingerprint");
     if (typeof r?.id !== "string" || !/^[0-9A-Fa-f-]{1,128}$/.test(r.id) || !/^[a-f0-9]{32}$/.test(r.fingerprint)) refuse("Invalid database snapshot identity");
     const sourceDatabaseFingerprint = r.fingerprint as string;
+    if (options.expectedSourceDatabaseFingerprint !== undefined && sourceDatabaseFingerprint !== options.expectedSourceDatabaseFingerprint)
+      refuse("Source database identity differs from the pinned capture target");
     const salt = randomBytes(32), header = Buffer.concat([MAGIC, salt]);
     derived = deriveKey(databaseKey, salt, snapshot, backup.namespaceId, sourceDatabaseFingerprint);
     const plaintextHash = createHash("sha256"), ciphertextHash = createHash("sha256");
     let databaseBytes = 0, ciphertextBytes = 0, buffered = 0, chunks = 0;
     const write = async (bytes: Buffer) => {
+      options.signal?.throwIfAborted();
       await writeAll(handle!, bytes);
       ciphertextHash.update(bytes);
       ciphertextBytes += bytes.length;
@@ -195,6 +204,7 @@ export async function captureBoundBackupFile(options: {
     };
     await write(header);
     for await (const input of await options.dump(r.id)) {
+      options.signal?.throwIfAborted();
       if (!(input instanceof Uint8Array)) refuse("Database dump must yield byte chunks");
       if (databaseBytes + input.byteLength > limit) refuse("Database exceeds configured backup size limit");
       databaseBytes += input.byteLength;
@@ -213,6 +223,7 @@ export async function captureBoundBackupFile(options: {
     await write(encryptFrame(Buffer.alloc(0), derived, frameAAD(snapshot, backup.namespaceId, chunks, 0,
       {bytes: databaseBytes, sha256: databaseSha256}), chunks));
     await captureEvidence(snapshot, ledgerKey, source, backup);
+    options.signal?.throwIfAborted();
     const payload = canonical({format: FORMAT, sourceDatabaseFingerprint, backupNamespace: backup.namespaceId, snapshot,
       chunkBytes: DATABASE_BACKUP_CHUNK_BYTES, chunks, databaseBytes, databaseSha256,
       ciphertextBytes, ciphertextSha256: ciphertextHash.digest("hex")}, ledgerKey);
@@ -221,13 +232,16 @@ export async function captureBoundBackupFile(options: {
     await handle.sync();
     await handle.close();
     handle = undefined;
+    options.signal?.throwIfAborted();
     await client.query("COMMIT");
     transaction = false;
     // A concurrent publication wins; never replace it. Receipt persistence is
     // the caller's separate atomic step before this backup is considered usable.
+    options.signal?.throwIfAborted();
     await link(temp, encryptedDatabasePath);
     await unlink(temp);
     await syncDirectory(dir);
+    options.signal?.throwIfAborted();
     return {receipt, encryptedDatabasePath};
   } catch (error) {
     if (transaction) await client.query("ROLLBACK").catch(() => {});
@@ -266,10 +280,11 @@ async function assertStable(handle: FileHandle, path: string, original: BigIntSt
       refuse("Encrypted database file changed during recovery");
   }
 }
-async function* plaintextFrames(handle: FileHandle, p: Payload, derived: Buffer, header: Buffer): AsyncGenerator<Buffer> {
+async function* plaintextFrames(handle: FileHandle, p: Payload, derived: Buffer, header: Buffer, signal?: AbortSignal): AsyncGenerator<Buffer> {
   const ciphertextHash = createHash("sha256").update(header), plaintextHash = createHash("sha256");
   let position = HEADER_BYTES, databaseBytes = 0;
   for (let index = 0; index <= p.chunks; index++) {
+    signal?.throwIfAborted();
     const terminal = index === p.chunks;
     const expected = terminal ? 0 : Math.min(DATABASE_BACKUP_CHUNK_BYTES, p.databaseBytes - databaseBytes);
     const length = await readExact(handle, 4, position);
@@ -280,6 +295,7 @@ async function* plaintextFrames(handle: FileHandle, p: Payload, derived: Buffer,
     ciphertextHash.update(length).update(frame);
     const plain = decryptFrame(frame, derived, frameAAD(p.snapshot, p.backupNamespace, index, expected,
       terminal ? {bytes: p.databaseBytes, sha256: p.databaseSha256} : undefined), index);
+    if (signal?.aborted) { plain.fill(0); signal.throwIfAborted(); }
     if (terminal) { plain.fill(0); continue; }
     plaintextHash.update(plain);
     databaseBytes += plain.length;
@@ -288,12 +304,14 @@ async function* plaintextFrames(handle: FileHandle, p: Payload, derived: Buffer,
     yield plain;
   }
   const extra = Buffer.alloc(1), end = await handle.read(extra, 0, 1, position);
+  signal?.throwIfAborted();
   if (end.bytesRead || position !== p.ciphertextBytes || databaseBytes !== p.databaseBytes ||
       plaintextHash.digest("hex") !== p.databaseSha256 || ciphertextHash.digest("hex") !== p.ciphertextSha256)
     refuse("Encrypted database snapshot checksum mismatch");
 }
 async function withVerifiedFile<T>(options: VerifyOptions, work: (handle: FileHandle, p: Payload, derived: Buffer,
     header: Buffer, original: BigIntStats) => Promise<T>) {
+  options.signal?.throwIfAborted();
   const p = verifyReceipt(options), path = options.encryptedDatabasePath;
   await parentFor(path);
   const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
@@ -307,8 +325,9 @@ async function withVerifiedFile<T>(options: VerifyOptions, work: (handle: FileHa
     derived = deriveKey(options.databaseKey, header.subarray(MAGIC.length), p.snapshot, p.backupNamespace, p.sourceDatabaseFingerprint);
     // Full cryptographic preflight, including the last authentication tag,
     // terminal record and both receipt hashes, before any destination changes.
-    for await (const plain of plaintextFrames(handle, p, derived, header)) plain.fill(0);
+    for await (const plain of plaintextFrames(handle, p, derived, header, options.signal)) plain.fill(0);
     await assertStable(handle, path, original);
+    options.signal?.throwIfAborted();
     return await work(handle, p, derived, header, original);
   } finally {
     derived?.fill(0);
@@ -326,6 +345,7 @@ export async function verifyBoundBackupFile(options: VerifyOptions) {
  * later activation. The live installation's UID/root and filesystem are trusted.
  */
 export async function restoreBoundBackupFile(options: VerifyOptions & {
+  backup: RestrictedEvidenceStore;
   target: RestrictedEvidenceStore;
   targetDatabaseFingerprint: string;
   restoreDatabase: (bytes: AsyncIterable<Buffer>) => Promise<void>;
@@ -343,15 +363,17 @@ export async function restoreBoundBackupFile(options: VerifyOptions & {
     const result = await restoreEvidence({snapshot: p.snapshot, current: p.snapshot,
       latestRevision: p.snapshot.ledger.revision, ledgerKey: options.ledgerKey, backup: options.backup, target: mapped});
     await assertStable(handle, options.encryptedDatabasePath, original);
+    options.signal?.throwIfAborted();
     let consumed = false;
     const bytes = (async function* () {
-      yield* plaintextFrames(handle, p, derived, header);
+      yield* plaintextFrames(handle, p, derived, header, options.signal);
       consumed = true;
     })();
     try { await options.restoreDatabase(bytes); }
     finally { await bytes.return(undefined); }
     if (!consumed) refuse("Database restore did not consume the complete authenticated snapshot");
     await assertStable(handle, options.encryptedDatabasePath, original);
+    options.signal?.throwIfAborted();
     return {...result, targetNamespace: target.namespaceId, activationAllowed: false as const};
   });
 }
