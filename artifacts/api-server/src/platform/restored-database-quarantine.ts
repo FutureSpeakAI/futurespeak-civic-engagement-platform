@@ -11,6 +11,9 @@ export async function quarantineRestoredDatabase(client:Pick<PoolClient,"query">
   await client.query('DELETE FROM mfa_sessions');
   await client.query('DELETE FROM "session"');
   await client.query('DELETE FROM verification');
+  // In-flight uploads have no captured bytes and cannot resume with old
+  // upload capabilities after a recovery.
+  await client.query("UPDATE media SET status='rejected' WHERE status='pending'");
   await client.query('UPDATE "twoFactor" SET "backupCodes"=$1',[options.revokedBackupCodes]);
   // Historical grants and bearer tokens are not renewed by restoring a DB.
   await client.query("UPDATE development_preview_grants SET revoked_at=coalesce(revoked_at,now())");

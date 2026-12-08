@@ -113,13 +113,17 @@ source are rejected. These unit tests use a synthetic snapshot client; they
 do not by themselves certify a real PostgreSQL installation or production backup
 process.
 
-The [offline capture and database-verification command](OFFLINE-EVIDENCE-CAPTURE.md)
-now provides a local capture path and a non-mutating archive check. It has no
-restore or activation command and does not capture general media or private
-configuration. Its supplied checkpoint still requires independent custody.
-Independent durable checkpoint custody, deletion reconciliation for unrelated database records,
-key escrow/retirement, backup retention/purge and operational policy acceptance
-remain release gates. Restored metadata must match the destination namespace
-and retain inactive evidence tombstones before services could ever be started.
-Do not remove the ordinary backup/restore hold or enable intake based only on
-these component tests.
+The [offline capture and database-verification commands](OFFLINE-EVIDENCE-CAPTURE.md)
+remain available for component-level archive checks. The separate
+[complete local installation procedure](INSTALLATION-RECOVERY.md) binds ready
+local media and supported private configuration to the database receipt, requires
+a current whole-installation checkpoint, and orchestrates a new target restore.
+It rejects snapshots after any observed unrelated account or consent change,
+validates the restored logical state, rebinds evidence metadata and preserves
+tombstones. A durable recovery hold blocks runtime until quarantine, files and
+receipts are complete. The restored community remains closed.
+
+Independent durable checkpoint custody, key escrow/retirement, backup
+retention/purge and operational policy acceptance remain release gates. Complete
+offline S3 orchestration is not supplied. Do not remove the ordinary
+backup/restore hold or enable real intake based only on these component tests.

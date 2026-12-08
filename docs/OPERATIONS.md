@@ -138,9 +138,18 @@ reviewed restricted-object recovery rather than removing this guard. The
 restored community is always closed, regardless of the snapshot's launch state.
 Only the operator may authorize a subsequent opening after all gates pass.
 
-An additional [offline capture and database verifier](OFFLINE-EVIDENCE-CAPTURE.md)
-is available for local restricted storage. It requires explicit protected inputs,
-independent keys, a pinned database and stopped services. It produces an encrypted
-candidate and authenticates a database archive against a separately retained
-checkpoint. It does not supply an ordinary restore command, verify full-system
-recovery or lift this hold.
+The [complete local installation recovery procedure](INSTALLATION-RECOVERY.md)
+provides offline capture, a fresh whole-installation checkpoint and restoration
+into new targets. It requires explicit protected inputs, independent keys, pinned
+databases, stopped services and separately retained current authority. It covers
+the supported database, local evidence, ready local media and allowlisted private
+configuration. Any observed change to unrelated account, consent or other state
+refuses an older snapshot. A durable database hold blocks web and worker startup
+until all restoration, reconciliation and quarantine steps succeed. Recovery
+keeps the community closed and does not establish independent checkpoint custody,
+provider acceptance or permission to collect evidence. Ordinary backup's portable
+evidence hold remains in place; use the explicit offline procedure.
+
+The narrower [database archive verifier](OFFLINE-EVIDENCE-CAPTURE.md) remains
+available for component-level evidence backups; those bundles cannot be used by
+the complete installation restore command.

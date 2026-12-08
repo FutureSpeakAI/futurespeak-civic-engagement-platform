@@ -263,6 +263,60 @@ try{
   assert.ok(remaining.every(r=>r.state==="deleted"&&!r.sealed_sha256&&!r.sealed_bytes&&!r.object_key));
   // Expire only freshly-created synthetic records in this proven disposable DB.
   const third=await begin();
+  // Exercise the real HTTP response boundary with a disposable, deferred audit
+  // trigger. The sequence survives rollback, proving the COMMIT hook ran. This
+  // schema and trigger must be removed before the later offline capture suite.
+  assert.match(third.id,/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/);
+  await db.query("CREATE SCHEMA fixture_evidence_response");
+  try{
+    await db.query("CREATE SEQUENCE fixture_evidence_response.hits");
+    await db.query(`CREATE FUNCTION fixture_evidence_response.audit_commit() RETURNS trigger LANGUAGE plpgsql AS $$
+      DECLARE deadline timestamptz;
+      BEGIN
+        PERFORM nextval('fixture_evidence_response.hits');
+        IF TG_ARGV[0]='fail' THEN
+          RAISE EXCEPTION 'Synthetic evidence audit COMMIT failure' USING ERRCODE='23514';
+        END IF;
+        SELECT expires_at INTO STRICT deadline FROM public.eligibility_applications WHERE id=NEW.target;
+        IF deadline<=clock_timestamp() OR deadline>clock_timestamp()+interval '6 seconds' THEN
+          RAISE EXCEPTION 'Synthetic evidence deadline missed its bounded window';
+        END IF;
+        PERFORM pg_sleep_until(deadline+interval '250 milliseconds');
+        RETURN NULL;
+      END $$`);
+    const installCommitTrigger=async mode=>{
+      assert.ok(["fail","deadline"].includes(mode));
+      await db.query(`CREATE CONSTRAINT TRIGGER fixture_evidence_response_commit AFTER INSERT ON public.audit
+        DEFERRABLE INITIALLY DEFERRED FOR EACH ROW
+        WHEN (NEW.action='eligibility-evidence-read' AND NEW.target='${third.id}')
+        EXECUTE FUNCTION fixture_evidence_response.audit_commit('${mode}')`);
+      assert.deepEqual((await db.query("SELECT tgdeferrable,tginitdeferred FROM pg_trigger WHERE tgrelid='public.audit'::regclass AND tgname='fixture_evidence_response_commit'")).rows,
+        [{tgdeferrable:true,tginitdeferred:true}]);
+    };
+    const readAudits=async()=>(await db.query("SELECT count(*)::int AS n FROM audit WHERE action='eligibility-evidence-read' AND target=$1",[third.id])).rows[0].n;
+    const beforeFailure=await readAudits();
+    await installCommitTrigger("fail");
+    const failed=await ab.request(evidencePath(third.sourceId),{status:500,label:"evidence withheld on audit COMMIT failure"});
+    assert.deepEqual(failed,{error:"Unable to complete this request. Please retry; your unsaved input has not been discarded."});
+    assert.deepEqual((await db.query("SELECT last_value::int AS hits,is_called FROM fixture_evidence_response.hits")).rows,[{hits:1,is_called:true}]);
+    assert.equal(await readAudits(),beforeFailure,"failed COMMIT must roll back the read audit");
+    await db.query("DROP TRIGGER fixture_evidence_response_commit ON public.audit");
+    assert.equal(hash(await ab.request(evidencePath(third.sourceId))),third.digest,"the same source is still readable after removing the failing hook");
+    const beforeDeadline=await readAudits();
+    await installCommitTrigger("deadline");
+    // Only the application deadline changes. The retained source remains valid
+    // through storage access; the deferred audit hook waits across COMMIT.
+    await db.query("UPDATE eligibility_applications SET expires_at=clock_timestamp()+interval '5 seconds' WHERE id=$1",[third.id]);
+    const expired=await ab.request(evidencePath(third.sourceId),{status:404,label:"evidence withheld when retention expires during COMMIT"});
+    assert.deepEqual(expired,{error:"Source evidence is unavailable or deleted."});
+    assert.deepEqual((await db.query("SELECT last_value::int AS hits,is_called FROM fixture_evidence_response.hits")).rows,[{hits:2,is_called:true}]);
+    assert.equal(await readAudits(),beforeDeadline+1,"deadline case must reach and commit the read audit before refusing the body");
+  }finally{
+    await db.query("DROP TRIGGER IF EXISTS fixture_evidence_response_commit ON public.audit");
+    await db.query("DROP SCHEMA fixture_evidence_response CASCADE");
+  }
+  assert.equal((await db.query("SELECT to_regnamespace('fixture_evidence_response') IS NULL AS removed")).rows[0].removed,true);
+  console.log("PASS evidence response: failed audit COMMIT and expiry during COMMIT both withhold image bytes; temporary hooks removed");
   await db.query("UPDATE eligibility_sources SET expires_at=now()-interval '1 second' WHERE id=$1",[third.sourceId]);
   await db.query("UPDATE eligibility_applications SET expires_at=now()-interval '1 second' WHERE id=$1",[third.id]);
   await action(ab,"mine");

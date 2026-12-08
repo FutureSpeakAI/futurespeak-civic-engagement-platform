@@ -7,12 +7,17 @@ import {LocalRestrictedEvidenceStore} from "./restricted-evidence-local";
 import {protectedDirectory, readProtectedKeyring} from "./restricted-evidence-keyring";
 import {captureBoundBackupFile, verifyBoundBackupFile} from "./restricted-evidence-stream-backup";
 import {checkDumpExecutable, dumpPostgresSnapshot} from "./evidence-pg-streams";
-import {capturePlanSchema, verifyPlanSchema, connectionSchema, checkpointSchema, receiptSchema,
+import {assertRecoverySourceUnheld} from "./evidence-recovery-target";
+import {restoreEvidenceCommand} from "./evidence-recovery-restore";
+import {checkpointInstallationCommand} from "./evidence-recovery-checkpoint-command";
+import {captureInstallationFiles, installationFilesStateSha256} from "./installation-recovery-files";
+import {captureInstallationCheckpoint, type InstallationCheckpoint} from "./installation-recovery-checkpoint";
+import {capturePlanSchema, captureInstallationPlanSchema, checkpointInstallationPlanSchema, verifyPlanSchema, restorePlanSchema, connectionSchema, checkpointSchema, receiptSchema,
   MAX_CHECKPOINT_FILE_BYTES, pathsOverlap, requireSeparateRoots, readProtectedBytes, readProtectedJson,
-  readRecoveryKey, publishProtectedJson, createProtectedDirectory, type CapturePlan, type VerifyPlan} from "./evidence-recovery-inputs";
+  readRecoveryKey, publishProtectedJson, createProtectedDirectory, type CapturePlan, type CaptureInstallationPlan, type VerifyPlan, type RecoveryPhase} from "./evidence-recovery-inputs";
 import type {RestrictedEvidenceStore} from "./restricted-evidence-core";
 
-type Phase = "inputs" | "source-connection" | "snapshot-capture" | "receipt-publication" | "database-verification";
+type Phase = RecoveryPhase;
 function refuse(): never { throw Error("Offline recovery preflight refused the supplied inputs"); }
 function distinctKeys(keys: readonly Buffer[]) {
   for (let i = 0; i < keys.length; i++) for (let j = 0; j < i; j++) if (timingSafeEqual(keys[i], keys[j])) refuse();
@@ -48,19 +53,28 @@ function abortable(store: RestrictedEvidenceStore, signal?: AbortSignal): Restri
     async tombstoneAbsent(ref) { signal?.throwIfAborted(); await store.tombstoneAbsent(ref); signal?.throwIfAborted(); },
   };
 }
-async function capture(plan: CapturePlan, planFile: string, codeRoot: string, phase: (p: Phase) => void, signal?: AbortSignal) {
-  const roots = [plan.source.root, plan.backup.root, plan.bundleDirectory];
+async function capture(plan: CapturePlan | CaptureInstallationPlan, planFile: string, codeRoot: string, phase: (p: Phase) => void, signal?: AbortSignal) {
+  const installation = "installation" in plan ? plan.installation : undefined;
+  const roots = [plan.source.root, plan.backup.root, plan.bundleDirectory, ...(installation ? [installation.bundleDirectory] : [])];
   requireSeparateRoots(roots);
   if (plan.source.namespaceId === plan.backup.namespaceId) refuse();
   await protectedDirectory(plan.source.root);
   await prospectiveDirectory(plan.backup.root);
   await prospectiveDirectory(plan.bundleDirectory);
-  const excluded = [codeRoot, ...plan.excludedRoots];
+  if (installation) {
+    await prospectiveDirectory(installation.bundleDirectory);
+    await protectedDirectory(installation.mediaRoot);
+    await protectedDirectory(installation.privateRoot);
+    requireSeparateRoots([...roots, installation.mediaRoot, installation.privateRoot]);
+  }
+  const excludedRoots = [...new Set([...plan.excludedRoots, ...(installation ? [installation.mediaRoot, installation.privateRoot] : [])])];
+  const excluded = [codeRoot, ...excludedRoots];
   for (const root of excluded) {
     if (!(await lstat(root)).isDirectory() || await realpath(root) !== root || roots.some(p => pathsOverlap(p, root))) refuse();
   }
-  const inputs = [planFile, plan.connectionFile, plan.source.keyringFile, plan.backup.keyringFile, plan.ledgerKeyFile, plan.databaseKeyFile];
-  await inputsOutsideRoots(inputs, [...roots, ...plan.excludedRoots], codeRoot);
+  const inputs = [planFile, plan.connectionFile, plan.source.keyringFile, plan.backup.keyringFile, plan.ledgerKeyFile, plan.databaseKeyFile,
+    ...(installation ? [installation.filesKeyFile] : [])];
+  await inputsOutsideRoots(inputs, [...roots, ...excludedRoots], codeRoot);
   const connection = await readProtectedJson(plan.connectionFile, connectionSchema);
   let ca: Buffer | undefined;
   if (connection.transport === "unix") {
@@ -68,7 +82,7 @@ async function capture(plan: CapturePlan, planFile: string, codeRoot: string, ph
     if (!s.isDirectory() || (s.mode & 0o002) || await realpath(connection.socketDirectory) !== connection.socketDirectory) refuse();
     if (roots.some(root => pathsOverlap(root, connection.socketDirectory))) refuse();
   } else {
-    await inputsOutsideRoots([...inputs, connection.caFile], [...roots, ...plan.excludedRoots], codeRoot);
+    await inputsOutsideRoots([...inputs, connection.caFile], [...roots, ...excludedRoots], codeRoot);
     ca = await readProtectedBytes(connection.caFile, 1024 * 1024);
   }
   await checkDumpExecutable(plan.pgDumpExecutable);
@@ -78,6 +92,8 @@ async function capture(plan: CapturePlan, planFile: string, codeRoot: string, ph
     const databaseKey = await readRecoveryKey(plan.databaseKeyFile, "database"); retained.push(databaseKey);
     const sourceKeys = await readProtectedKeyring(plan.source.keyringFile); retained.push(...sourceKeys.keys.values());
     const backupKeys = await readProtectedKeyring(plan.backup.keyringFile); retained.push(...backupKeys.keys.values());
+    const filesKey = installation ? await readRecoveryKey(installation.filesKeyFile, "installation-files") : undefined;
+    if (filesKey) retained.push(filesKey);
     distinctKeys(retained);
     signal?.throwIfAborted();
     phase("source-connection");
@@ -97,6 +113,7 @@ async function capture(plan: CapturePlan, planFile: string, codeRoot: string, ph
     try {
       await client.connect();
       signal?.throwIfAborted();
+      await assertRecoverySourceUnheld(client);
       // Atomic exclusive creation prevents concurrent captures from sharing an
       // apparently empty output root. Never reuse even an empty existing root.
       await createProtectedDirectory(plan.bundleDirectory);
@@ -104,18 +121,32 @@ async function capture(plan: CapturePlan, planFile: string, codeRoot: string, ph
       phase("snapshot-capture");
       const source = abortable(new LocalRestrictedEvidenceStore(plan.source.root, plan.source.namespaceId, sourceKeys), signal);
       const backup = abortable(new LocalRestrictedEvidenceStore(plan.backup.root, plan.backup.namespaceId, backupKeys), signal);
+      let fullCheckpoint: InstallationCheckpoint | undefined;
       const {receipt} = await captureBoundBackupFile({client, source, backup, ledgerKey, databaseKey,
         expectedSourceDatabaseFingerprint: plan.expectedSourceDatabaseFingerprint,
         encryptedDatabasePath: join(plan.bundleDirectory, "database.enc"), maxDatabaseBytes: plan.maxDatabaseBytes, signal,
         dump: snapshotId => dumpPostgresSnapshot({executable: plan.pgDumpExecutable, connection, snapshotId,
-          maxSeconds: plan.maxDumpSeconds, signal})});
+          maxSeconds: plan.maxDumpSeconds, signal}),
+        ...(installation ? {beforeCommit: async (boundReceipt: import("./restricted-evidence-stream-backup").BoundStreamBackupReceipt) => {
+          const files = await captureInstallationFiles({client, mediaRoot: installation.mediaRoot, privateRoot: installation.privateRoot,
+            bundleDirectory: installation.bundleDirectory, filesKey: filesKey!, databaseReceiptMac: boundReceipt.mac, signal});
+          fullCheckpoint = await captureInstallationCheckpoint({client, namespaceId: source.namespaceId, ledgerKey,
+            filesStateSha256: installationFilesStateSha256(files.manifest), purpose: "snapshot",
+            databaseReceiptMac: boundReceipt.mac, filesManifestSha256: files.manifestSha256, signal,
+            maxStateBytes: "maxStateBytes" in plan ? plan.maxStateBytes : undefined});
+        }} : {})});
       signal?.throwIfAborted();
       if (connectionFailed || (await readdir(plan.bundleDirectory)).join(",") !== "database.enc") refuse();
       phase("receipt-publication");
       await publishProtectedJson(join(plan.bundleDirectory, "receipt.json"), receipt);
+      if (installation) {
+        if (!fullCheckpoint || fullCheckpoint.evidence.mac !== receipt.snapshot.mac) refuse();
+        await publishProtectedJson(join(plan.bundleDirectory, "installation-checkpoint.json"), fullCheckpoint);
+      }
       signal?.throwIfAborted();
-      return {command: "capture", result: "encrypted-candidate-created", receiptPublished: true,
+      return {command: installation ? "capture-installation" : "capture", result: "encrypted-candidate-created", receiptPublished: true,
         databaseBytes: receipt.databaseBytes, checkpointRevision: receipt.snapshot.ledger.revision,
+        installationFilesCaptured: !!installation,
         independentCheckpointCustodyEstablished: false, wholeInstallationRecoveryVerified: false, activationAllowed: false};
     } finally { await client.end(); }
   } finally { ca?.fill(0); for (const key of retained) key.fill(0); }
@@ -150,9 +181,14 @@ export async function runEvidenceRecoveryCommand(args: readonly string[], option
 }) {
   options.signal?.throwIfAborted();
   const [command, file, ...extra] = args;
-  if (!file || extra.length || !["capture", "verify-database"].includes(command)) refuse();
+  if (!file || extra.length || !["capture", "capture-installation", "checkpoint-installation", "verify-database", "restore"].includes(command)) refuse();
   const phase = options.phase ?? (() => {});
   phase("inputs");
   if (command === "capture") return capture(await readProtectedJson(file, capturePlanSchema), file, options.codeRoot, phase, options.signal);
+  if (command === "capture-installation") return capture(await readProtectedJson(file, captureInstallationPlanSchema), file, options.codeRoot, phase, options.signal);
+  if (command === "checkpoint-installation") return checkpointInstallationCommand(await readProtectedJson(file, checkpointInstallationPlanSchema), file, {
+    codeRoot: options.codeRoot, phase, signal: options.signal});
+  if (command === "restore") return restoreEvidenceCommand(await readProtectedJson(file, restorePlanSchema), file, {
+    codeRoot: options.codeRoot, phase, signal: options.signal});
   return verify(await readProtectedJson(file, verifyPlanSchema), file, options.codeRoot, phase, options.signal);
 }

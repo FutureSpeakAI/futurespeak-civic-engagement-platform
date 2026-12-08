@@ -6,6 +6,11 @@ let databaseEvidence:Record<string,unknown>={status:"not_tested"};
 export const runtimeReadiness=()=>({environment:process.env.NODE_ENV==="production"?"production":process.env.NODE_ENV||"not reported",database:databaseEvidence,privateStaging:privateStaging(),externalDeliveryEnabled:externalDeliveryEnabled(),externalPaymentsEnabled:externalPaymentsEnabled()});
 /** Identity-only preflight also works before the first schema migration. */
 export async function verifyDatabaseTarget(){
+  // Recovery creates this durable hold before pg_restore can write source
+  // accounts or an open launch state. Enforce it for every installation,
+  // including deployments without an optional database-fingerprint pin.
+  const[recovery]=await query("SELECT EXISTS(SELECT 1 FROM pg_catalog.pg_namespace WHERE nspname='fcep_recovery_guard') AS held");
+  assert(recovery?.held===false,503,"Database recovery is incomplete. Web and worker startup were refused.");
   const expected=process.env.EXPECTED_DATABASE_FINGERPRINT;
   if(!expected){assert(!privateStaging()&&process.env.REQUIRE_DEPLOYMENT_DATABASE!=="true",503,"The intended private database has not been pinned.");return null;}
   assert(/^[a-f0-9]{32}$/.test(expected),503,"The expected database fingerprint is invalid.");

@@ -86,6 +86,12 @@ jobs:
           createdb eligibility
           createdb portable_restore
           createdb portable_rebind
+          if test "$BACKEND" = local; then
+            createdb operator_restore
+            createdb operator_failure
+            createdb operator_occupied
+            createdb operator_stale
+          fi
           export NODE_ENV=test ELIGIBILITY_SYNTHETIC_FIXTURE=disposable-unix APP_URL=http://127.0.0.1:3000 PORT=3000 BASE_PATH=/ WORKER_IN_WEB=false
           export ALLOW_EXTERNAL_DELIVERY=false ALLOW_PAYMENTS=false REQUIRE_EMAIL_VERIFICATION=false
           export BETTER_AUTH_SECRET="$(openssl rand -hex 32)" OWNER_SETUP_SECRET="$(openssl rand -hex 32)"
@@ -144,6 +150,7 @@ jobs:
           stop_app
           if test "$BACKEND" = local; then
             FS_OFFLINE_FIXTURE_SERVICES_STOPPED=true node --import tsx tests/integration/offline-evidence-capture.mjs
+            FS_OFFLINE_FIXTURE_SERVICES_STOPPED=true node --import tsx tests/integration/offline-installation-recovery.mjs
           fi
           SH
           sudo unshare --net -- bash -c 'ip link set lo up; exec runuser -u "$1" -- env -i PATH="$2" FIXTURE="$3" WORKSPACE="$4" PG_BIN="$5" BACKEND="$6" PLAYWRIGHT_BROWSERS_PATH="$7" GITHUB_ACTIONS=true bash "$3/run.sh"' _ "$(id -un)" "$PATH" "$FS_RUNTIME_FIXTURE" "$GITHUB_WORKSPACE" "$pg_bin" "$BACKEND" "$HOME/.cache/ms-playwright"

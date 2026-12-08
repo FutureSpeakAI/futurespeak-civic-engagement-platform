@@ -3,9 +3,12 @@
 The candidate includes a local operator command for capturing a PostgreSQL
 snapshot together with encrypted restricted-evidence objects, and a separate
 command for authenticating its database archive. Both commands leave the
-installation closed. **There is no operator restore or activation command.**
+installation closed. The complete local installation capture/current-checkpoint/
+restore procedure is documented in [Installation recovery](INSTALLATION-RECOVERY.md).
+There is no activation command.
 
-This is a partial disaster-recovery facility. Capture does not include general
+The original `capture`/`verify-database` commands documented here are partial
+facilities and cannot authorize the new full installation restore. They do not include general
 media, private installation configuration, provider credentials, or key custody.
 `verify-database` does not read or verify the backed-up evidence objects. It
 authenticates the database archive and its receipt against a separately supplied
@@ -250,8 +253,11 @@ an actual PostgreSQL ledger and encrypted local objects. Consult that exact
 commit's CI result; the fixture does not certify a real operator's environment,
 TLS deployment, independent custody, retention policy or full-system recovery.
 
-Remaining acceptance work includes an ordinary restore command with a protected
-empty target, all installation media/configuration state, durable independent
-checkpoint custody, non-evidence deletion reconciliation, key escrow/retirement,
-backup retention/purge, and operator review. Restricted-evidence intake remains
+The separate [full installation recovery procedure](INSTALLATION-RECOVERY.md)
+adds protected empty-target restoration, ready local media and supported private
+configuration, and a separately supplied full-state checkpoint. A changed
+current database/file state conservatively refuses the older snapshot rather
+than replaying old personal data. Durable independent checkpoint custody,
+key escrow/retirement, backup retention/purge and installation-specific operator
+acceptance still require real evidence. Restricted-evidence intake remains
 locked outside the explicitly isolated synthetic fixtures.

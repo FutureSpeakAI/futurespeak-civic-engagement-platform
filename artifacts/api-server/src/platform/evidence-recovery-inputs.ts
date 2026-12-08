@@ -14,6 +14,7 @@ const count = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
 const path = z.string().min(2).max(4096).refine(p => isAbsolute(p) && resolve(p) === p && p !== "/" && !/[\x00-\x1f\x7f]/.test(p));
 const namespace = z.object({root: path, namespaceId: uuid, keyringFile: path}).strict();
 const maxDatabaseBytes = z.number().int().min(1).max(1024 ** 4).optional();
+const maxStateBytes = z.number().int().min(1).max(1024 ** 4).optional();
 export const capturePlanSchema = z.object({
   format: z.literal("fcep-offline-capture/v1"),
   backend: z.literal("local"),
@@ -30,6 +31,17 @@ export const capturePlanSchema = z.object({
   maxDatabaseBytes,
   maxDumpSeconds: z.number().int().min(1).max(86400).default(3600),
 }).strict();
+const installationCapture = z.object({mediaRoot: path, privateRoot: path, bundleDirectory: path, filesKeyFile: path}).strict();
+export const captureInstallationPlanSchema = capturePlanSchema.extend({
+  format: z.literal("fcep-offline-installation-capture/v1"), installation: installationCapture, maxStateBytes,
+}).strict();
+export const checkpointInstallationPlanSchema = z.object({
+  format: z.literal("fcep-offline-installation-checkpoint/v1"), backend: z.literal("local"),
+  sourceNamespace: uuid, connectionFile: path, expectedSourceDatabaseFingerprint: z.string().regex(/^[a-f0-9]{32}$/),
+  ledgerKeyFile: path, mediaRoot: path, privateRoot: path, outputFile: path,
+  stoppedServicesAcknowledgment: z.literal("SOURCE WEB AND WORKERS ARE STOPPED"),
+  custodyAcknowledgment: z.literal("CHECKPOINT IS RETAINED IN INDEPENDENT AUTHORITATIVE STORAGE"), maxStateBytes,
+}).strict();
 export const verifyPlanSchema = z.object({
   format: z.literal("fcep-offline-database-verification/v1"),
   backend: z.literal("local"),
@@ -43,8 +55,36 @@ export const verifyPlanSchema = z.object({
   custodyAcknowledgment: z.literal("CHECKPOINT AND REVISION COME FROM INDEPENDENT AUTHORITATIVE STATE"),
   maxDatabaseBytes,
 }).strict();
+const applicationOrigin = z.string().max(2048).refine(value => {
+  try {
+    const url = new URL(value);
+    return url.origin === value && !url.username && !url.password &&
+      (url.protocol === "https:" || url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname));
+  } catch { return false; }
+});
+export const restorePlanSchema = verifyPlanSchema.extend({
+  format: z.literal("fcep-offline-restore/v1"),
+  backup: namespace,
+  target: namespace,
+  targetConnectionFile: path,
+  expectedTargetDatabaseFingerprint: z.string().regex(/^[a-f0-9]{32}$/),
+  authenticationKeyFile: path,
+  pgRestoreExecutable: path,
+  receiptDirectory: path,
+  appUrl: applicationOrigin,
+  stoppedServicesAcknowledgment: z.literal("SOURCE AND TARGET WEB AND WORKERS ARE STOPPED"),
+  maxRestoreSeconds: z.number().int().min(1).max(86400).default(3600),
+  installation: z.object({bundleDirectory: path, filesKeyFile: path, mediaRoot: path, privateRoot: path}).strict(),
+  maxStateBytes,
+}).strict();
 export type CapturePlan = z.infer<typeof capturePlanSchema>;
+export type CaptureInstallationPlan = z.infer<typeof captureInstallationPlanSchema>;
+export type CheckpointInstallationPlan = z.infer<typeof checkpointInstallationPlanSchema>;
 export type VerifyPlan = z.infer<typeof verifyPlanSchema>;
+export type RestorePlan = z.infer<typeof restorePlanSchema>;
+export type RecoveryPhase = "inputs" | "source-connection" | "snapshot-capture" | "receipt-publication" |
+  "database-verification" | "target-connection" | "target-preflight" | "database-restoration" |
+  "metadata-reconciliation" | "file-restoration" | "guard-release";
 
 const pgName = z.string().regex(/^[A-Za-z_][A-Za-z0-9_-]{0,62}$/);
 const connectionFields = {
@@ -80,7 +120,9 @@ export const receiptSchema = z.object({
   ciphertextBytes: count.min(1), ciphertextSha256: hash, mac: hash,
 }).strict();
 const keySchema = z.object({format: z.literal("fcep-offline-key/v1"),
-  purpose: z.enum(["ledger", "database"]), keyId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/), keyHex: hash}).strict();
+  purpose: z.enum(["ledger", "database", "installation-files"]), keyId: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/), keyHex: hash}).strict();
+const authenticationKeySchema = z.object({format: z.literal("fcep-offline-authentication-key/v1"),
+  secret: z.string().min(32).max(1024).refine(value => !/[\x00-\x1f\x7f]/.test(value))}).strict();
 
 function refuse(): never { throw Error("Protected offline recovery input unavailable or invalid"); }
 export function pathsOverlap(a: string, b: string) { return a === b || a.startsWith(b + sep) || b.startsWith(a + sep); }
@@ -130,10 +172,13 @@ export async function readProtectedJson<T>(file: string, schema: z.ZodType<T>, l
   try { return schema.parse(JSON.parse(raw.toString("utf8"))); }
   finally { raw.fill(0); }
 }
-export async function readRecoveryKey(file: string, purpose: "ledger" | "database") {
+export async function readRecoveryKey(file: string, purpose: "ledger" | "database" | "installation-files") {
   const parsed = await readProtectedJson(file, keySchema, 1024);
   if (parsed.purpose !== purpose) refuse();
   return Buffer.from(parsed.keyHex, "hex");
+}
+export async function readAuthenticationKey(file: string) {
+  return (await readProtectedJson(file, authenticationKeySchema, 4096)).secret;
 }
 /** Completion records are published only once, after their data is durable. */
 export async function publishProtectedJson(file: string, value: unknown) {

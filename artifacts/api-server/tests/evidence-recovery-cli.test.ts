@@ -11,7 +11,10 @@ import {LocalRestrictedEvidenceStore} from "../src/platform/restricted-evidence-
 import {signEvidenceLedger} from "../src/platform/restricted-evidence-recovery";
 import {captureBoundBackupFile, restoreBoundBackupFile, verifyBoundBackupFile} from "../src/platform/restricted-evidence-stream-backup";
 import {runEvidenceRecoveryCommand} from "../src/platform/evidence-recovery-command";
-import {publishProtectedJson, readProtectedBytes, type CapturePlan, type VerifyPlan} from "../src/platform/evidence-recovery-inputs";
+import {publishProtectedJson, readProtectedBytes, type CapturePlan, type VerifyPlan, type RestorePlan} from "../src/platform/evidence-recovery-inputs";
+import {prepareRecoveryTarget, holdRecoveryTarget, releaseRecoveryTarget, assertRecoverySourceUnheld} from "../src/platform/evidence-recovery-target";
+import {captureInstallationFiles, installationFilesStateSha256} from "../src/platform/installation-recovery-files";
+import {captureInstallationCheckpoint} from "../src/platform/installation-recovery-checkpoint";
 
 const execute = promisify(execFile), codeRoot = resolve(import.meta.dirname, "../../.."),
   cli = resolve(import.meta.dirname, process.env.FCEP_TEST_BUILT_EVIDENCE_CLI === "1"
@@ -114,7 +117,7 @@ test("offline verifier requires strict external inputs and rejects links, shared
   await json(f.plan.databaseKeyFile, {format: "fcep-offline-key/v1", purpose: "database", keyId: "same-key", keyHex: f.ledgerKey.toString("hex")});
   await assert.rejects(f.run());
 }));
-test("offline command diagnostics never echo malformed private inputs or accept a restore entry point", async () => fixture(async f => {
+test("offline command diagnostics never echo malformed private inputs or accept the wrong restore plan", async () => fixture(async f => {
   const marker = "SYNTHETIC-PRIVATE-INPUT-DO-NOT-ECHO";
   await json(f.planFile, {...f.plan, unexpected: marker});
   for (const command of ["verify-database", "restore"]) {
@@ -130,6 +133,130 @@ test("offline command diagnostics never echo malformed private inputs or accept 
     });
   }
 }));
+
+test("restore refuses unsafe roots, reused keys, stale authority and source targets before connecting or creating output", async () => fixture(async f => {
+  const backupKeyring = join(f.dirs.keys, "restore-backup.json"), targetKeyring = join(f.dirs.keys, "restore-target.json"),
+    authenticationKey = join(f.dirs.keys, "authentication.json"), targetConnectionFile = join(f.dirs.inputs, "restore-connection.json"),
+    executable = join(f.dirs.inputs, "pg_restore");
+  await json(backupKeyring, {activeKeyId: "backup", keys: {backup: f.backupKey.toString("hex")}});
+  await json(targetKeyring, {activeKeyId: "target", keys: {target: randomBytes(32).toString("hex")}});
+  await json(authenticationKey, {format: "fcep-offline-authentication-key/v1", secret: randomBytes(32).toString("hex")});
+  await json(targetConnectionFile, {format: "fcep-offline-postgresql/v1", transport: "unix", socketDirectory: f.dirs.socket,
+    port: 5432, database: "restore_target", user: "synthetic_user", password: ""});
+  await writeFile(executable, "#!" + process.execPath + '\nprocess.exit(1);\n', {mode: 0o700});
+  const filesKey = randomBytes(32), filesKeyFile = join(f.dirs.keys, "files.json"),
+    mediaRoot = join(f.directory, "source-media"), privateRoot = join(f.directory, "source-private"),
+    filesBundle = join(f.directory, "files-bundle"), currentFile = join(f.dirs.authority, "installation-current.json");
+  await mkdir(mediaRoot, {mode: 0o700}); await mkdir(privateRoot, {mode: 0o700});
+  await json(filesKeyFile, {format: "fcep-offline-key/v1", purpose: "installation-files", keyId: "files", keyHex: filesKey.toString("hex")});
+  const source = {async query(sql: string) {
+    if (sql.includes("current_setting('transaction_isolation')")) return {rows: [{isolation: "repeatable read"}]};
+    if (sql.includes("current_setting('server_encoding')")) return {rows: [{encoding: "UTF8", datcollate: "C", datctype: "C", datlocprovider: "c", datcollversion: null, locale: null}]};
+    if (sql.includes("FROM pg_catalog.pg_namespace WHERE")) return {rows: [{nspname: "public"}]};
+    if (sql.includes(" AS found")) return {rows: [{found: false}]};
+    if (sql.includes(" AS fingerprint")) return {rows: [{fingerprint: "a".repeat(32)}]};
+    return f.client.query(sql);
+  }} as unknown as Pick<PoolClient, "query">;
+  const files = await captureInstallationFiles({client: source, mediaRoot, privateRoot, bundleDirectory: filesBundle,
+    filesKey, databaseReceiptMac: f.captured.receipt.mac});
+  const filesStateSha256 = installationFilesStateSha256(files.manifest);
+  const snapshot = await captureInstallationCheckpoint({client: source, namespaceId: f.sourceId, ledgerKey: f.ledgerKey,
+    filesStateSha256, purpose: "snapshot", databaseReceiptMac: f.captured.receipt.mac, filesManifestSha256: files.manifestSha256});
+  const current = await captureInstallationCheckpoint({client: source, namespaceId: f.sourceId, ledgerKey: f.ledgerKey,
+    filesStateSha256, purpose: "current"});
+  await json(join(f.dirs.bundle, "installation-checkpoint.json"), snapshot);
+  await json(currentFile, current);
+  const plan: RestorePlan = {...f.plan, format: "fcep-offline-restore/v1",
+    backup: {root: f.dirs.backup, namespaceId: f.backupId, keyringFile: backupKeyring},
+    target: {root: join(f.directory, "new-target"), namespaceId: randomUUID(), keyringFile: targetKeyring},
+    targetConnectionFile, expectedTargetDatabaseFingerprint: "b".repeat(32), authenticationKeyFile: authenticationKey,
+    pgRestoreExecutable: executable, receiptDirectory: join(f.directory, "new-receipts"), appUrl: "https://example.invalid",
+    stoppedServicesAcknowledgment: "SOURCE AND TARGET WEB AND WORKERS ARE STOPPED", maxRestoreSeconds: 10,
+    currentCheckpointFile: currentFile,
+    installation: {bundleDirectory: filesBundle, filesKeyFile, mediaRoot: join(f.directory, "target-media"), privateRoot: join(f.directory, "target-private")}};
+  const run = async (value: unknown) => {
+    await json(f.planFile, value);
+    const phases: string[] = [];
+    await assert.rejects(runEvidenceRecoveryCommand(["restore", f.planFile], {codeRoot, phase: p => phases.push(p)}));
+    assert.equal(phases.includes("target-connection"), false);
+    await assert.rejects(stat(plan.target.root), {code: "ENOENT"});
+    await assert.rejects(stat(plan.receiptDirectory), {code: "ENOENT"});
+  };
+  await run({...plan, target: {...plan.target, root: f.dirs.source}});
+  await run({...plan, target: {...plan.target, root: join(f.dirs.backup, "nested")}});
+  await run({...plan, receiptDirectory: f.dirs.bundle});
+  await run({...plan, target: {...plan.target, namespaceId: f.sourceId}});
+  await run({...plan, expectedTargetDatabaseFingerprint: "a".repeat(32)});
+  await run({...plan, installation: undefined});
+  await run({...plan, stoppedServicesAcknowledgment: undefined});
+  await run({...plan, unsupportedOption: true});
+  await run({...plan, appUrl: "https://example.invalid/path"});
+  await run({...plan, currentRevision: 3});
+  await json(targetKeyring, {activeKeyId: "target", keys: {target: f.backupKey.toString("hex")}});
+  await run(plan);
+  await json(targetKeyring, {activeKeyId: "target", keys: {target: randomBytes(32).toString("hex")}});
+  await json(plan.currentCheckpointFile, await captureInstallationCheckpoint({client: source, namespaceId: f.sourceId, ledgerKey: f.ledgerKey,
+    filesStateSha256: "c".repeat(64), purpose: "current"}));
+  await run(plan);
+  await json(plan.currentCheckpointFile, current);
+  await json(f.planFile, plan);
+  const phases: string[] = [];
+  // Prove the valid fixture passes authentication/preflight. Its exclusively
+  // owned empty socket directory contains no PostgreSQL listener.
+  assert.deepEqual(await readdir(f.dirs.socket), []);
+  await assert.rejects(runEvidenceRecoveryCommand(["restore", f.planFile], {codeRoot, phase: p => phases.push(p)}));
+  assert.ok(phases.includes("target-connection"));
+  assert.equal(phases.includes("target-preflight"), false);
+  await assert.rejects(stat(plan.target.root), {code: "ENOENT"});
+  filesKey.fill(0);
+}));
+
+test("target preflight refuses unrelated identities, existing catalog objects and active connections", async () => {
+  const input = {database: "fresh_restore", expectedFingerprint: "b".repeat(32), sourceFingerprint: "a".repeat(32)};
+  const good = {name: input.database, fingerprint: input.expectedFingerprint, read_only: "off", owned: true, template: false, connectable: true};
+  const mock = (change: {identity?: object; connections?: number; objects?: number; lock?: boolean} = {}) => {
+    const calls: string[] = [];
+    const client = {async query(sql: string) {
+      calls.push(sql);
+      if (sql.startsWith("SELECT current_database")) return {rows: [{...good, ...change.identity}]};
+      if (sql.includes("pg_try_advisory_lock")) return {rows: [{acquired: change.lock ?? true}]};
+      if (sql.includes(" AS connections FROM pg_stat_activity")) return {rows: [{connections: change.connections ?? 0}]};
+      if (sql.includes(" AS objects FROM")) return {rows: [{objects: change.objects ?? 0}]};
+      return {rows: []};
+    }} as unknown as Pick<PoolClient, "query">;
+    return {client, calls};
+  };
+  assert.deepEqual(await prepareRecoveryTarget(mock().client, input), {fingerprint: input.expectedFingerprint});
+  for (const change of [{identity: {fingerprint: input.sourceFingerprint}}, {identity: {owned: false}},
+    {identity: {template: true}}, {identity: {read_only: "on"}}, {connections: 1}, {objects: 1}, {lock: false}]) {
+    const {client, calls} = mock(change);
+    await assert.rejects(prepareRecoveryTarget(client, input));
+    assert.equal(calls.some(sql => /^(CREATE|DROP|ALTER|INSERT|DELETE|UPDATE)/.test(sql)), false);
+  }
+});
+
+test("recovery holds are retained until closed-state release and held sources cannot be captured", async () => {
+  const calls: string[] = [];
+  let closed = false;
+  const client = {async query(sql: string) {
+    calls.push(sql);
+    if (sql.startsWith("SELECT to_regnamespace")) return {rows: [{held: true}]};
+    if (sql.includes(" AS connections FROM pg_stat_activity")) return {rows: [{connections: 0}]};
+    if (sql.startsWith("SELECT\n")) return {rows: [{fingerprint: "b".repeat(32), held: true, closed, sessions: 0, mfa_sessions: 0}]};
+    return {rows: []};
+  }} as unknown as Pick<PoolClient, "query">;
+  await assert.rejects(assertRecoverySourceUnheld(client), /held recovery/);
+  await holdRecoveryTarget(client);
+  assert.ok(calls.includes("CREATE SCHEMA fcep_recovery_guard"));
+  await assert.rejects(releaseRecoveryTarget(client, "b".repeat(32)));
+  assert.equal(calls.some(sql => sql.startsWith("DROP")), false);
+  assert.equal(calls.at(-1), "ROLLBACK");
+  closed = true;
+  await releaseRecoveryTarget(client, "b".repeat(32));
+  assert.ok(calls.includes("DROP TABLE fcep_recovery_guard.hold"));
+  assert.ok(calls.includes("DROP SCHEMA fcep_recovery_guard"));
+  assert.equal(calls.at(-1), "COMMIT");
+});
 test("capture preflight rejects reused paths, key reuse and overlapping roots before any database connection", async () => fixture(async f => {
   const sourceKeyring = join(f.dirs.keys, "source.json"), backupKeyring = join(f.dirs.keys, "backup.json"),
     connectionFile = join(f.dirs.inputs, "connection.json"), executable = join(f.dirs.inputs, "pg_dump");

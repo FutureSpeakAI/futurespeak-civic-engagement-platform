@@ -25,7 +25,7 @@ The workflow name describes its scope; its existence alone is not a pass.
 | Restricted-evidence adapters | Encrypted local and S3 objects, scoped review, durable ledger and deletion markers; HTTP lifecycle tested with synthetic records |
 | Real restricted-evidence intake | **Locked.** Neither local/S3 configuration nor native storage credentials enable it |
 | Ordinary database/media backup and restore | Operator command; new empty target; restored installation closed, sessions revoked and external work quarantined; portable evidence history causes an explicit hold |
-| Restricted database/object recovery | Authenticated streaming components and offline capture/verification; complete ordinary operator restoration remains a release gate |
+| Restricted installation recovery | Offline local capture, current whole-installation checkpoint and restore commands cover database, evidence, supported local media and private configuration; an interrupted restore keeps runtime blocked; independent checkpoint custody and installation acceptance remain release gates |
 | Optional email, social, OAuth and payments | Adapters are present; disabled or unavailable until configured; live exchanges require separate operator verification |
 | Accessibility | Automated browser/axe and keyboard checks cover selected journeys; spoken assistive-technology acceptance remains open |
 
@@ -40,7 +40,7 @@ The workflow name describes its scope; its existence alone is not a pass.
 | Member and staff journeys | Actual authenticated APIs with distinct identities, permissions, editorial, moderation and organizing scenarios | Enforced by Portable membership lifecycle; representative rather than exhaustive |
 | Ordinary document-free admission | Production-mode application/review/approval and a member contribution, with source endpoints locked and policy invalidation enforced | Enforced by Independent runtime and upgrade; identity delivery itself is installation-specific |
 | Owner opening workflow | Explicit evidence records, current ownership/MFA, freshness/source matching, stale-version refusal, earliest-date gate and actual open/reclose | Enforced by Independent runtime and upgrade; operator assertions do not substitute for real-world acceptance |
-| Complete restricted recovery | All database, media, evidence and private configuration state; independently retained current checkpoints; deletion reconciliation; retained keys and backups | **Open** |
+| Complete restricted recovery | All supported database, media, evidence and private configuration state; independently retained current checkpoints; deletion reconciliation; retained keys and backups | Local operator commands and isolated automated acceptance are provided; **independent durable custody, retention/purge and installation acceptance remain open**; complete S3 orchestration is not provided |
 | Real evidence acceptance | Operational/security/privacy review, operator policy and complete restricted recovery | **Open; intake locked** |
 | Manual accessibility | Spoken screen-reader review and installation-specific mobile/zoom/keyboard acceptance | **Open** |
 | Live integrations and ingress | Actual provider authorization/delivery, DNS/TLS/proxy/cookies and adopted operator policies | **Installation-specific; not established by this source release** |

@@ -157,6 +157,9 @@ export async function captureBoundBackupFile(options: {
   encryptedDatabasePath: string;
   maxDatabaseBytes?: number;
   expectedSourceDatabaseFingerprint?: string;
+  /** Capture additional authenticated installation state using this same
+   * repeatable-read snapshot. Failure prevents publication of the DB archive. */
+  beforeCommit?: (receipt: BoundStreamBackupReceipt) => Promise<void>;
   signal?: AbortSignal;
 }) {
   const {client, source, backup, ledgerKey, databaseKey, encryptedDatabasePath} = options;
@@ -232,6 +235,7 @@ export async function captureBoundBackupFile(options: {
     await handle.sync();
     await handle.close();
     handle = undefined;
+    if (options.beforeCommit) await options.beforeCommit(receipt);
     options.signal?.throwIfAborted();
     await client.query("COMMIT");
     transaction = false;
