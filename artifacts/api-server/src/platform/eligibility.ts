@@ -7,6 +7,7 @@ import {currentEligibilityPolicy,eligibilityRules} from "./eligibility-policy";
 import {qualifyingEventForClaim,applicationMeetsPolicy,eligibilityValidUntil,evidenceFreePolicy} from "./eligibility-policy-rules";
 import {eligibilityStore} from "./eligibility-storage";
 import {assertEligibilityIntake, isolatedEligibilityFixture, intakeUnavailable} from "./eligibility-intake";
+import {prepareEvidenceResponse} from "./evidence-response";
 import {GetEligibilityEvidenceParams} from "@workspace/api-zod";
 import {portableConfigured,portableKey,portableSourceKey,sealedKey,portableStore,portableUploadUrl,cleanEvidenceImage,sealPortable,readPortable,removePortable} from "./eligibility-portable";
 import type {Request} from "express";
@@ -469,8 +470,7 @@ eligibilityRouter.get("/eligibility/evidence/:id",async(req,res)=>{
   // A failed audit commit must never send evidence to the client.
   // Storage or commit latency must not extend the retention deadline.
   assert(result.expiresAt>Date.now(),404,"Source evidence is unavailable or deleted.");
-  res.once("finish",()=>result.bytes.fill(0));
-  res.once("close",()=>result.bytes.fill(0));
+  if(!prepareEvidenceResponse(res,result.bytes))return;
   res.set({"Cache-Control":"private, no-store","Content-Disposition":'inline; filename="redacted-evidence"',
     "X-Robots-Tag":"noindex, nofollow, noarchive","Content-Security-Policy":"default-src 'none'; sandbox"});
   res.type(result.contentType).send(result.bytes);

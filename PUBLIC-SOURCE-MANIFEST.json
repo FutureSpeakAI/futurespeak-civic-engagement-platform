@@ -6,8 +6,8 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "47fea226660ad25e1d1d9372c3e552e03f9654ea33fd530a0cf7a47ea03e3196",
-      "files": 235
+      "sha256": "6aebce0449b3440b6187a2d1e8f6f683cd68162fd07bcc032ad4fd7c3270c9d6",
+      "files": 236
     },
     "dependencies": {
       "sha256": "6d8aa6e05900d04bf37c5a59f2ff17ca8260044d8e20431d7df875628ab7a896",
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "048ff2680d95459b8cd4bba6f4878832409b51e8044aadaba34bd9b3cce0d479",
+  "treeContentSha256": "c3a295aca919519de71a7cd8c695663ccbf45aa50c4585bb114e0befdc39cd6c",
   "files": [
     {
       "path": ".dockerignore",
@@ -11644,8 +11644,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/eligibility.ts",
-      "bytes": 37242,
-      "sha256": "801cb65631348eb4158156723baaa03a940374a51e1da7a3a59e01f5d4b63bfe",
+      "bytes": 37266,
+      "sha256": "9a12a21f3519e94e3e8d642ab7ae6251c3dbad065c7a86c34d1094cff1541c21",
       "mode": "100644"
     },
     {
@@ -11682,6 +11682,12 @@
       "path": "artifacts/api-server/src/platform/evidence-recovery-target.ts",
       "bytes": 5755,
       "sha256": "b8a28e0d3334df1351c66e9f14820a2d76a6f653f88641257d2befa7a591bf6f",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/src/platform/evidence-response.ts",
+      "bytes": 671,
+      "sha256": "c30b1012b1f7d26aca5a930200b263535b377ebb9aa7dd9b3a57fa80feb85b87",
       "mode": "100644"
     },
     {
@@ -12030,6 +12036,12 @@
       "path": "artifacts/api-server/tests/evidence-recovery-cli.test.ts",
       "bytes": 25882,
       "sha256": "bebadec48dc12483c7e3e1f101c4b5ad7c28e6907916eef12c92bdde679bac2f",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/evidence-response.test.ts",
+      "bytes": 4105,
+      "sha256": "b5cc3f2b81a95906e52a60e5cb6195297f3a05c898feea8878cb286d8cf30164",
       "mode": "100644"
     },
     {
