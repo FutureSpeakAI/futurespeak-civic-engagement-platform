@@ -1,0 +1,49 @@
+name: Focused operational recovery
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  newsletter-and-ordinary-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Build the exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@10.26.1 --ignore-scripts
+          node scripts/source-manifest.mjs . --check
+          pnpm install --frozen-lockfile
+          pnpm run build
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Isolated newsletter lifecycle and ordinary restoration
+        shell: bash
+        run: |
+          set -euo pipefail
+          operational_node="$(realpath "$(command -v node)")"
+          operational_pg="$(realpath "$(pg_config --bindir)")"
+          operational_source="$(realpath "$GITHUB_WORKSPACE")"
+          operational_revision="$(git rev-parse HEAD)"
+          test -x "$operational_pg/initdb"
+          test -x "$operational_pg/pg_dump"
+          test -x "$operational_pg/pg_restore"
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            ip link set lo up
+            exec runuser -u "$1" -- env -i PATH="$2" "$3" \
+              "$4/artifacts/api-server/tests/integration/operational-smoke.mjs" \
+              --source "$4" --revision "$5" --pg-bin "$6"
+          ' _ "$(id -un)" "$PATH" "$operational_node" "$operational_source" "$operational_revision" "$operational_pg"

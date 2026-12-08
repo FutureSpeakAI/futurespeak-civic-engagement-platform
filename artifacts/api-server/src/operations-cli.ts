@@ -15,7 +15,7 @@ import {quarantineRestoredDatabase} from "./platform/restored-database-quarantin
 
 const exec=promisify(execute);
 const digest=(b:Buffer)=>createHash("sha256").update(b).digest("hex");
-const runtimeFiles=["installation.json","brand.svg","brand.png","brand.webp","brand.jpg","brand-footer.svg","brand-footer.png","brand-footer.webp","brand-footer.jpg","content.json"];
+const runtimeFiles=["installation.json","prelaunch.json","brand.svg","brand.png","brand.webp","brand.jpg","brand-footer.svg","brand-footer.png","brand-footer.webp","brand-footer.jpg","content.json"];
 const [command,input]=process.argv.slice(2);
 let phase="preflight";
 process.umask(0o077);

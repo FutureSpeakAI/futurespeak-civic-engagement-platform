@@ -2,6 +2,8 @@
 import {spawn, type ChildProcess} from "node:child_process";
 import {lstat, realpath} from "node:fs/promises";
 import {isAbsolute, resolve} from "node:path";
+import {Readable} from "node:stream";
+import {pipeline} from "node:stream/promises";
 import type {CaptureConnection} from "./evidence-recovery-inputs";
 
 function refuse(): never { throw Error("Offline PostgreSQL capture tool unavailable or failed"); }
@@ -24,6 +26,10 @@ export function captureToolEnvironment(connection: CaptureConnection): NodeJS.Pr
     ...(connection.transport === "tls" ? {PGSSLROOTCERT: connection.caFile} : {}),
     PGGSSENCMODE: "disable",
   };
+}
+export function restoreToolEnvironment(connection: CaptureConnection): NodeJS.ProcessEnv {
+  return {...captureToolEnvironment(connection), PGAPPNAME: "fcep-offline-evidence-restore",
+    PGOPTIONS: "-c default_transaction_read_only=off -c statement_timeout=60000"};
 }
 function result(child: ChildProcess): Promise<void> {
   return new Promise((accept, reject) => {
@@ -84,6 +90,49 @@ export async function* dumpPostgresSnapshot(options: {
     clearTimeout(deadline);
     options.signal?.removeEventListener("abort", cancel);
     child.stdout!.destroy();
+    await stop(child, done);
+  }
+}
+
+/** The caller has authenticated the complete archive and holds a dedicated
+ * target. The child receives no ambient libpq defaults, no shell, no passwords
+ * in argv, and no permission to clean/drop existing target objects. */
+export async function restorePostgresSnapshot(options: {
+  executable: string; connection: CaptureConnection; bytes: AsyncIterable<Buffer>;
+  maxSeconds: number; signal?: AbortSignal;
+}) {
+  if (!Number.isSafeInteger(options.maxSeconds) || options.maxSeconds < 1 || options.maxSeconds > 86400) refuse();
+  options.signal?.throwIfAborted();
+  await checkDumpExecutable(options.executable);
+  const child = spawn(options.executable,
+    ["--no-owner", "--no-privileges", "--no-tablespaces", "--no-security-labels", "--no-password",
+      "--exit-on-error", "--single-transaction", "--dbname=" + options.connection.database],
+    {env: restoreToolEnvironment(options.connection), stdio: ["pipe", "ignore", "ignore"]});
+  const done = result(child); done.catch(() => {});
+  const controller = new AbortController();
+  const input = Readable.from(options.bytes, {objectMode: false, highWaterMark: 1024 * 1024});
+  const transfer = pipeline(input, child.stdin!, {signal: controller.signal}); transfer.catch(() => {});
+  let cancel!: () => void;
+  const aborted = new Promise<never>((_accept, reject) => {
+    cancel = () => {
+      const error = Error("Offline PostgreSQL restore interrupted or timed out");
+      controller.abort(error);
+      child.kill("SIGTERM");
+      reject(error);
+    };
+  }); aborted.catch(() => {});
+  const deadline = setTimeout(cancel, options.maxSeconds * 1000); deadline.unref();
+  options.signal?.addEventListener("abort", cancel, {once: true});
+  try {
+    if (options.signal?.aborted) cancel();
+    // A successfully drained stdin alone is not a successful database restore.
+    await Promise.race([Promise.all([transfer, done]), aborted]);
+  } catch {
+    throw Error("Offline PostgreSQL restore failed or was interrupted");
+  } finally {
+    clearTimeout(deadline);
+    options.signal?.removeEventListener("abort", cancel);
+    controller.abort(); input.destroy(); child.stdin!.destroy();
     await stop(child, done);
   }
 }

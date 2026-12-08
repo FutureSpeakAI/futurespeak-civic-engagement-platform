@@ -1,9 +1,9 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {mkdtemp, rm, writeFile} from "node:fs/promises";
+import {mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-import {captureToolEnvironment, dumpPostgresSnapshot} from "../src/platform/evidence-pg-streams";
+import {captureToolEnvironment, restoreToolEnvironment, dumpPostgresSnapshot, restorePostgresSnapshot} from "../src/platform/evidence-pg-streams";
 import type {CaptureConnection} from "../src/platform/evidence-recovery-inputs";
 
 const connection: CaptureConnection = {format: "fcep-offline-postgresql/v1", transport: "unix", socketDirectory: "/synthetic/socket",
@@ -81,6 +81,56 @@ test("offline pg_dump obeys operator cancellation even after successful stdout c
       }
     }, /interrupted|aborted/);
     assert.ok(pid > 0);
+    assert.throws(() => process.kill(pid, 0), /ESRCH/);
+  });
+});
+
+test("offline pg_restore streams the complete input with pinned settings and one transaction", async () => {
+  await fixture('const fs=require("node:fs");let bytes=0;process.stdin.on("data",b=>bytes+=b.length);process.stdin.on("end",()=>fs.writeFileSync(process.argv[1]+".report",JSON.stringify({bytes,argv:process.argv.slice(2),host:process.env.PGHOST,database:process.env.PGDATABASE,options:process.env.PGOPTIONS,service:process.env.PGSERVICE})));', async executable => {
+    assert.equal(restoreToolEnvironment(connection).PGSERVICE, undefined);
+    assert.equal(restoreToolEnvironment(connection).PGHOSTADDR, undefined);
+    const bytes = async function* () { for (let i = 0; i < 17; i++) yield Buffer.alloc(65536, i); };
+    await restorePostgresSnapshot({executable, connection, bytes: bytes(), maxSeconds: 10});
+    const report = JSON.parse(await readFile(executable + ".report", "utf8"));
+    assert.equal(report.bytes, 17 * 65536);
+    assert.equal(report.host, connection.socketDirectory);
+    assert.equal(report.database, connection.database);
+    assert.equal(report.service, undefined);
+    assert.match(report.options, /default_transaction_read_only=off/);
+    for (const flag of ["--single-transaction", "--exit-on-error", "--no-owner", "--no-privileges", "--no-password"])
+      assert.ok(report.argv.includes(flag));
+    assert.equal(report.argv.some((arg: string) => arg.startsWith("--clean")), false);
+    assert.equal(JSON.stringify(report).includes(connection.password), false);
+  });
+});
+
+test("offline pg_restore refuses failure after input drain and suppresses child diagnostics", async () => {
+  await fixture('process.stdin.resume();process.stdin.on("end",()=>{process.stderr.write("synthetic-password-never-in-argv");process.exit(9);});', async executable => {
+    await assert.rejects(restorePostgresSnapshot({executable, connection, maxSeconds: 10,
+      bytes: (async function* () { yield Buffer.from("synthetic dump"); })()}), error => {
+      assert.match(String(error), /restore failed/);
+      assert.equal(String(error).includes(connection.password), false);
+      return true;
+    });
+  });
+});
+
+test("offline pg_restore refuses a child exiting before consuming the archive", async () => {
+  await fixture('process.exit(0);', async executable => {
+    let produced = 0;
+    await assert.rejects(restorePostgresSnapshot({executable, connection, maxSeconds: 10,
+      bytes: (async function* () { for (let i = 0; i < 100; i++) { produced++; yield Buffer.alloc(1024 * 1024); } })()}));
+    assert.ok(produced < 100);
+  });
+});
+
+test("offline pg_restore bounds a child hanging after input drain", {timeout: 10000}, async () => {
+  await fixture('const fs=require("node:fs");fs.writeFileSync(process.argv[1]+".pid",String(process.pid));process.on("SIGTERM",()=>{});process.stdin.resume();setInterval(()=>{},1000);', async executable => {
+    const started = Date.now();
+    await assert.rejects(restorePostgresSnapshot({executable, connection, maxSeconds: 1,
+      bytes: (async function* () { yield Buffer.from("synthetic dump"); })()}), /restore failed|interrupted/);
+    assert.ok(Date.now() - started < 6500);
+    const pid = Number(await readFile(executable + ".pid", "utf8"));
     assert.throws(() => process.kill(pid, 0), /ESRCH/);
   });
 });

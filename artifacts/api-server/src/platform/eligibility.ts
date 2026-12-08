@@ -449,21 +449,30 @@ eligibilityRouter.get("/eligibility/evidence/:id",async(req,res)=>{
   const params=GetEligibilityEvidenceParams.parse(req.params);
   const who=await actor(req);requireActor(who);assert(who.status==="active",403,"This account is restricted.");
   await expireEligibilitySources();
+  let retained:Buffer|undefined;
+  try{
   const result=await transaction(async c=>{
-    const [s]=await query(`SELECT s.*,a.user_id,a.status AS application_status FROM eligibility_sources s
+    const [s]=await query(`SELECT s.*,a.user_id,a.status AS application_status,a.expires_at AS application_expires_at FROM eligibility_sources s
       JOIN eligibility_applications a ON a.id=s.application_id WHERE s.id=$1 FOR UPDATE OF a,s`,[params.id],c);
-    assert(s&&s.state==="ready"&&s.object_key&&new Date(s.expires_at)>new Date()&&["draft","submitted"].includes(s.application_status),404,"Source evidence is unavailable or deleted.");
+    assert(s&&s.state==="ready"&&s.object_key&&new Date(s.expires_at)>new Date()&&new Date(s.application_expires_at)>new Date()&&["draft","submitted"].includes(s.application_status),404,"Source evidence is unavailable or deleted.");
     if(s.user_id!==who.id)await assigned(who,s.application_id,c);else await applicant(who);
     // Never redirect to a transferable signed download URL.
-    const bytes=await readSource(s);
+    const bytes=await readSource(s);retained=bytes;
     try{
+      const expiresAt=Math.min(new Date(s.expires_at).getTime(),new Date(s.application_expires_at).getTime());
+      assert(expiresAt>Date.now(),404,"Source evidence is unavailable or deleted.");
       await audit(who.id,"eligibility-evidence-read",s.application_id,{},c);
-      return {bytes,contentType:s.content_type};
+      return {bytes,contentType:s.content_type,expiresAt};
     }catch(error){bytes.fill(0);throw error;}
   });
   // Commit the authorization/audit transaction before releasing the response.
   // A failed audit commit must never send evidence to the client.
+  // Storage or commit latency must not extend the retention deadline.
+  assert(result.expiresAt>Date.now(),404,"Source evidence is unavailable or deleted.");
+  res.once("finish",()=>result.bytes.fill(0));
+  res.once("close",()=>result.bytes.fill(0));
   res.set({"Cache-Control":"private, no-store","Content-Disposition":'inline; filename="redacted-evidence"',
     "X-Robots-Tag":"noindex, nofollow, noarchive","Content-Security-Policy":"default-src 'none'; sandbox"});
   res.type(result.contentType).send(result.bytes);
+  }catch(error){retained?.fill(0);throw error;}
 });
