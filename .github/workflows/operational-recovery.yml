@@ -33,7 +33,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          operational_node="$(realpath "$(command -v node)")"
+          operational_cached_node="$(realpath "$(command -v node)")"
+          # The hosted tool cache may expose executable write bits. Give the
+          # isolated fixture a byte-identical, owned private runtime instead.
+          operational_tools="$(mktemp -d "$RUNNER_TEMP/fcep-operational-bin-XXXXXXXX")"
+          chmod 700 "$operational_tools"
+          install -m 700 "$operational_cached_node" "$operational_tools/node"
+          cmp "$operational_cached_node" "$operational_tools/node"
+          operational_node="$operational_tools/node"
           operational_pg="$(realpath "$(pg_config --bindir)")"
           operational_source="$(realpath "$GITHUB_WORKSPACE")"
           operational_revision="$(git rev-parse HEAD)"
