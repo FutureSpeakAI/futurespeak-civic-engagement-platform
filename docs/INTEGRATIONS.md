@@ -12,7 +12,7 @@ change APIs, pricing, permissions or availability independently of this license.
 | Email | Nodemailer/SMTP; sender authentication and deliverability are operator responsibilities |
 | Stripe | Optional support/checkout and signed `/api/stripe/webhook`; reviewed payee required |
 | General media | Persistent filesystem or S3-compatible adapter |
-| Restricted evidence | Native Replit App Storage only; ordinary intake remains locked |
+| Restricted evidence | Separate encrypted local-filesystem or S3-compatible adapters, with legacy native-storage compatibility; ordinary intake remains locked |
 | Bluesky | Authorized account PDS/DID/token, not a public read-only AppView |
 | Mastodon | Operator's HTTPS instance and write authorization; provider idempotency |
 | Facebook Pages | Page ID/token and publishing permission; not personal-profile auto-posting |

@@ -78,6 +78,28 @@ The subsequent owner-readiness recording and opening-schedule changes require
 their own exact-candidate runs. The checkpoint above is retained as historical
 evidence and is not silently assigned to later source.
 
+## Merged-main checkpoint verified December 8, 2026
+
+Merged commit `7724d8e2f30529de00e7f6e2dbc8164d4b5085ee` includes the subsequent
+owner-readiness recording and opening-schedule changes. All six **push** workflows
+completed successfully on this exact merged commit:
+
+| Workflow | Exact merged-commit run |
+|---|---|
+| Safe source verification | [47858922165](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47858922165) |
+| Distribution verification | [47858922119](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47858922119) |
+| Isolated storage conformance | [47858922360](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47858922360) |
+| Independent runtime and upgrade | [47858922088](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47858922088) |
+| Isolated Compose runtime | [47858922029](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47858922029) |
+| Portable membership lifecycle | [47858922092](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/47858922092) |
+
+These are results for the merged source, separate from the earlier PR-candidate
+checkpoint above. They establish the automated scopes described in this document;
+they do not establish complete restricted-evidence restoration, independent
+checkpoint/key custody, human screen-reader acceptance, live provider exchanges,
+or a particular installation's production readiness. The distribution remains a
+developer preview, and ordinary restricted-evidence intake remains locked.
+
 ## Local execution limits
 
 Some managed development environments cannot create the isolated network
