@@ -2,6 +2,15 @@
 
 ## Unreleased developer preview
 
+- Guarded first-run Compose configuration with independently generated secrets,
+  verified source digest, exclusive environment-file creation and fail-closed defaults.
+- Neutral default Community identity, configurable organization branding, neutral
+  newsletter/calendar labels, keyboard focus and responsive accessibility improvements.
+- Hosting matrix, setup instructions and expanded runtime identity/credential screen;
+  stable payment protocol metadata retained for compatibility.
+- December 11 portable preview checkpoint passed seven workflows; see the dated
+  evidence in `docs/TEST-EVIDENCE.md` for the exact tested source.
+
 - Owner controls for audited readiness observations and earliest-opening dates,
   retaining all six current-source acceptance requirements and explicit opening.
   Historical unattested notes never become approvals through migration.

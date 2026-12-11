@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "eb00c1481701b30996a950af4618d538d4a5c547ef2f5d53173cd4f9c6cfe3f0",
+  "treeContentSha256": "f988458049a11eca26628db83754ae208db462be22bd0827d6a7dc0212c0e20c",
   "files": [
     {
       "path": ".dockerignore",
@@ -58,8 +58,8 @@
     },
     {
       "path": ".github/workflows/distribution-verification.yml",
-      "bytes": 2044,
-      "sha256": "4ef9e76ef4d38ae1c8f8b5b24a850445eddc925d05207abec2b05091e23f11b4",
+      "bytes": 2758,
+      "sha256": "8641b108f7114192ddc5826757d6ba42479fcc6cd8cbd9a971dd805bd8193513",
       "mode": "100644"
     },
     {
@@ -100,8 +100,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3383,
-      "sha256": "8a5c1b158e94898385d7fbc02f7807ba80da2e3c6c5f849a4b148c414e70339e",
+      "bytes": 4018,
+      "sha256": "bc7d7d17afdf9f53a367e3359ebc415a137ff5fbb8fc9b3c62fc8805c13c7da3",
       "mode": "100644"
     },
     {
@@ -11266,8 +11266,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7747,
-      "sha256": "2e3d9d425406eb32c8babb6963cec14f732e15c2a2fed0977b6e32d324f9d76e",
+      "bytes": 7837,
+      "sha256": "4ef16e855dc2b1b1d9934175995c9828a16a877d2605eb6548a6c388e6d185e6",
       "mode": "100644"
     },
     {
@@ -12975,6 +12975,12 @@
       "mode": "100644"
     },
     {
+      "path": "docs/DOWNLOAD-AND-VERIFY.md",
+      "bytes": 3009,
+      "sha256": "fd5578528625e36a72ce21edbb45e8c0943f532b9ddff5a992e2ea23dd391ef2",
+      "mode": "100644"
+    },
+    {
       "path": "docs/HOSTING-MATRIX.md",
       "bytes": 5070,
       "sha256": "c3717eb8ff9f36964698bbb1e0627df40c36ec7a963bdcf21b76ca783e04d282",
@@ -13114,8 +13120,8 @@
     },
     {
       "path": "docs/TEST-EVIDENCE.md",
-      "bytes": 7337,
-      "sha256": "bd8113fd1dea1b5681729dc4f677bfa566ebdf5d1aed46ed0aafadfb99329286",
+      "bytes": 9780,
+      "sha256": "522c8a491582c9d35d208af7d8982e6cd720613d9975104851c2b34175e19004",
       "mode": "100644"
     },
     {
