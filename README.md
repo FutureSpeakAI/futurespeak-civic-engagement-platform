@@ -24,6 +24,8 @@ and recovery checks. Check the [current commit's workflows](https://github.com/F
 and [verification scope](docs/RELEASE-VERIFICATION.md); a passing run on an older
 commit is not a passing result for the code you downloaded.
 
+For a new local Compose evaluation, use the [generated-secret quickstart](docs/QUICKSTART.md#fast-path-new-compose-installation). Compare [hosting arrangements and their support boundaries](docs/HOSTING-MATRIX.md) before selecting infrastructure.
+
 1. Read the [support and storage limits](docs/STORAGE.md), especially membership evidence.
 2. Follow [quickstart](docs/QUICKSTART.md) and [installation](docs/INSTALLATION.md).
 3. Set protected [configuration](docs/CONFIGURATION.md); never commit your `.env`.
@@ -80,6 +82,7 @@ eligibility determination. See [policy semantics](docs/MEMBERSHIP-POLICY.md),
 | Topic | Guide |
 |---|---|
 | System, deployment, entities and lifecycle diagrams | [Architecture](docs/ARCHITECTURE.md) |
+| Hosting options and deployment contract | [Hosting matrix](docs/HOSTING-MATRIX.md) |
 | First install and prerequisites | [Quickstart](docs/QUICKSTART.md), [Installation](docs/INSTALLATION.md) |
 | Environment and safe defaults | [Configuration](docs/CONFIGURATION.md) |
 | Workers, monitoring, backup, upgrade and recovery | [Operations](docs/OPERATIONS.md) |

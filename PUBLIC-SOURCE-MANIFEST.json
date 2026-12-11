@@ -22,15 +22,15 @@
       "files": 16
     },
     "helpers": {
-      "sha256": "9aa621f52ae54b9717b21c5347c0f08b7e86b7043ae51409ded392783a0dc8a6",
-      "files": 19
+      "sha256": "a14270d3d0da2ffbc858f8f25ce2f44dc183be1ffb80e9670947ad7a79c3f48e",
+      "files": 21
     },
     "assets": {
       "sha256": "6a3d3168781ceb1570de87a963974fec0a1a60e2c4594972bbc29993baf27262",
       "files": 2
     }
   },
-  "treeContentSha256": "c3a295aca919519de71a7cd8c695663ccbf45aa50c4585bb114e0befdc39cd6c",
+  "treeContentSha256": "3644ac4060eb0dde7cc2343eec9f982c77c4be8036abcd95467909d571cf218b",
   "files": [
     {
       "path": ".dockerignore",
@@ -88,8 +88,8 @@
     },
     {
       "path": ".github/workflows/safe-source.yml",
-      "bytes": 1236,
-      "sha256": "9219f0a5ac8bf5c07117df87016a3df064f04f261259cb8d3013650b05bebfc0",
+      "bytes": 1271,
+      "sha256": "14ee3f9f5b3a3f759976ad5286a1bb43e240a21bf5e1f7741ae43e94027d1766",
       "mode": "100644"
     },
     {
@@ -11266,8 +11266,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7220,
-      "sha256": "8cc46e9ab331d5249373fbdc5ceb6cb33497a3696b3f9d5adb81c4836228dc38",
+      "bytes": 7555,
+      "sha256": "c90b3af9760b969b002963c36fd923fcda8ac9fd286a4ed36ed09526406069f9",
       "mode": "100644"
     },
     {
@@ -12963,6 +12963,12 @@
       "mode": "100644"
     },
     {
+      "path": "docs/HOSTING-MATRIX.md",
+      "bytes": 5070,
+      "sha256": "c3717eb8ff9f36964698bbb1e0627df40c36ec7a963bdcf21b76ca783e04d282",
+      "mode": "100644"
+    },
+    {
       "path": "docs/INSTALLATION-RECOVERY.md",
       "bytes": 15000,
       "sha256": "566a0da7b26e2cc7cd96ca64c598b72c656f31d07b10fe435f5b6aef31c0f08e",
@@ -13030,8 +13036,8 @@
     },
     {
       "path": "docs/QUICKSTART.md",
-      "bytes": 4124,
-      "sha256": "4de2924abb4f9db39fcafc91052668b971be5eb49322e2f578d9fd41e8e5154c",
+      "bytes": 5603,
+      "sha256": "286ce9982bce9e657e328adf15471d0e7e7505e9814b8dc3823a54fcdbe146af",
       "mode": "100644"
     },
     {
@@ -13482,6 +13488,18 @@
       "path": "scripts/generate-notices.mjs",
       "bytes": 4264,
       "sha256": "9c04f1e131ce397ce371099807495d68028e2f8dac474e6b4a862e29739cf273",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/init-installation.mjs",
+      "bytes": 3339,
+      "sha256": "b44a21bc57c09ff4e92409b10b55e18586439a52e59fade8ddc18435e4cfe020",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/init-installation.test.mjs",
+      "bytes": 2928,
+      "sha256": "db69a3f087785aff0d7897c54222920ab86c00eddf5511564886cbcdd1329961",
       "mode": "100644"
     },
     {
