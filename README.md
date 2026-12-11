@@ -1,5 +1,66 @@
 # FutureSpeak Civic Engagement Platform
 
+![FutureSpeak Civic Engagement Platform — independent community infrastructure](docs/civic-platform-banner.svg)
+
+**The public square belongs to the public.** We built this software for people who want to publish local news, make public information easier to find, talk to their neighbors and organize around shared concerns without entrusting their entire community to somebody else's platform.
+
+[Explore the project](https://futurespeak.ai/civic) · [Visit Blue Hive](https://bluehive.network/) · [Quickstart](docs/QUICKSTART.md) · [Release status](docs/RELEASE-STATUS.md)
+
+> **Developer preview:** You can evaluate the software on independent infrastructure with synthetic data. Public v1.0 acceptance is incomplete, and real restricted-evidence intake remains locked. See the release status before opening any community.
+
+## One local project became a platform for others
+
+Blue Hive is an independent civic publication in Bee Cave, Texas. Its founder, former investigative journalist Stephen C. Webster, wanted residents to be able to find local public information, understand who represents them and participate in the decisions that affect their lives. The project combines journalism and civic reference with a planned community discussion and organizing space.
+
+As that work developed, we realized the software could be useful to another newsroom, neighborhood association or civic organization without requiring it to adopt Blue Hive's identity, politics or policies. We separated the reusable code from the local installation, and that became the FutureSpeak Civic Engagement Platform. Blue Hive is the local publication; this repository is the reusable software. Its public journalism and civic resources are for everyone, while its planned organizing community has its own purpose and opening decisions.
+
+```mermaid
+flowchart TD
+  A["Blue Hive: local journalism and civic reference"] --> B["Reusable software developed from the project"]
+  B --> C["FutureSpeak Civic Engagement Platform"]
+  C --> D["Independent newsroom"]
+  C --> E["Neighborhood association"]
+  C --> F["Civic organization"]
+  D --> G["Own identity, policies, accounts and data"]
+  E --> H["Own identity, policies, accounts and data"]
+  F --> I["Own identity, policies, accounts and data"]
+```
+
+This diagram illustrates possible independent installations, not a hosted network or a list of current customers. Visit [Blue Hive](https://bluehive.network/) to see the public editorial project; it does not establish that the reusable platform or every community feature is production-ready.
+
+## What can you build with it?
+
+| If you want to… | The software gives you… |
+|---|---|
+| Publish a local news site | Article authoring, editorial review, revisions, media and publication workflows. |
+| Help residents understand government | Source-linked civic reference, official directories, meetings and records. |
+| Host a community conversation | Discussion, comments, moderation, reporting and appeals, with local account permissions. |
+| Help people take part | Private public-comment and records-request preparation, meeting notes, initiatives and events. Drafting or exporting does not send anything. |
+| Operate your own organization | Configurable identity, roles, membership policies, two-factor authentication and explicit owner opening decisions. |
+| Keep control of your infrastructure | An independent database, persistent storage, a supervised worker, backups and documented recovery. |
+
+The software starts closed and without a preset local identity or membership policy. External delivery and payments are optional and disabled by default, and private source-document intake remains disabled. You decide who operates your installation, and you are responsible for its lawful, secure operation.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["Readers and authorized staff"] --> B["Your HTTPS website and API"]
+  B --> C["Your PostgreSQL database"]
+  B --> D["Your persistent media storage"]
+  E["Your separately supervised worker"] --> C
+  E --> D
+  E -. "only if configured and verified" .-> F["Optional external providers"]
+```
+
+No FutureSpeak account or central participant registry is required. The source is released under AGPL-3.0-only, with the applicable source and notice obligations, and the project documents the reference Linux and Docker Compose paths. It is not a hosted service or a guarantee of production readiness.
+
+For a fuller picture of the software, read the [user guide](docs/USER-GUIDE.md), [architecture](docs/ARCHITECTURE.md) and [administration guide](docs/ADMIN-GUIDE.md).
+
+---
+
+## Technical reference and installation
+
 Self-hosted publication, discussion and civic-organizing software powered by the
 FutureSpeak.AI application. Each operator runs an independent installation,
 database and storage. No central participant registry, license server, paid
