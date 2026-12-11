@@ -36,7 +36,7 @@ export async function newsletterAction(action:string,value:any,ip:string){
         await query("UPDATE newsletter SET confirmed=true,confirmed_at=now() WHERE id=$1",[subscriber.id],client);
         await query("INSERT INTO consent_history(id,subject_id,purpose,granted) VALUES($1,$2,'newsletter-confirmed',true)",[uid(),subscriber.id],client);
       }
-      return {ok:true,message:"You're subscribed to FutureSpeak.AI email updates. You can unsubscribe whenever you want."};
+      return {ok:true,message:"You're subscribed to this community's email updates. You can unsubscribe whenever you want."};
     }
     assert(action==="unsubscribe",404,"Unknown newsletter operation.");
     const [subscriber]=await query("SELECT n.* FROM newsletter n WHERE n.token_hash=$1 OR EXISTS(SELECT 1 FROM newsletter_unsubscribe_tokens t WHERE t.subscriber_id=n.id AND t.token_hash=$1) FOR UPDATE",[hash(value.token)],client);
@@ -45,7 +45,7 @@ export async function newsletterAction(action:string,value:any,ip:string){
       await query("UPDATE newsletter SET consent=false,confirmed=false,unsubscribed_at=now() WHERE id=$1",[subscriber.id],client);
       await query("INSERT INTO consent_history(id,subject_id,purpose,granted) VALUES($1,$2,'newsletter',false)",[uid(),subscriber.id],client);
     }
-    return {ok:true,message:"You're unsubscribed from FutureSpeak.AI email updates. Unsubscribing does not change site-account access."};
+    return {ok:true,message:"You're unsubscribed from this community's email updates. Unsubscribing does not change site-account access."};
   });
 }
 export const newsletterConfirmationAvailable=()=>!!process.env.SMTP_URL&&externalDeliveryEnabled();

@@ -18,7 +18,7 @@ for (const provider of providerNames()) socialProviders[provider] = {
 const secret = process.env.BETTER_AUTH_SECRET || process.env.SESSION_SECRET;
 if (!secret || secret.length < 32 || /^replace-/i.test(secret)) throw new Error("A high-entropy authentication secret of at least 32 characters is required. Example placeholders are not accepted.");
 export const auth = betterAuth({
-  appName: "FutureSpeak.AI",
+  appName: "Community",
   baseURL: origin,
   basePath: "/api/auth",
   secret,
@@ -53,7 +53,7 @@ export const auth = betterAuth({
       }
     }}},
   },
-  plugins: [twoFactor({ issuer: "FutureSpeak.AI" })],
+  plugins: [twoFactor({ issuer: "Community" })],
   hooks: {
     before:createAuthMiddleware(async ctx=>{
       if(!["/two-factor/verify-totp","/two-factor/verify-backup-code"].includes(ctx.path))return;

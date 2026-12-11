@@ -160,7 +160,7 @@ export function PreviewWorkspace() {
           <button type="button" onClick={() => go('/reference/source-review')} aria-current={active('/reference/source-review') ? 'page' : undefined} className={`btn btn-sm ${active('/reference/source-review') ? 'btn-ink' : 'btn-outline'}`} data-testid="button-preview-source-review">Reviewed sources and policies</button>
           <code className="meta break-all" data-testid="text-preview-route">{route}</code>
         </div>
-        <iframe ref={frame} src={src} title="Read-only preview of the FutureSpeak.AI application"
+        <iframe ref={frame} src={src} title="Read-only preview of the community application"
           className="w-full h-[78dvh] min-h-[560px] rounded-md border border-border bg-background" data-testid="frame-preview" />
       </section>
     </div>

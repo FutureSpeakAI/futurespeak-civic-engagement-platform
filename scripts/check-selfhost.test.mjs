@@ -7,7 +7,7 @@ import {checkSelfhost} from "./check-selfhost.mjs";
 test("owned loopback smoke succeeds when interface enumeration is denied",async(t)=>{
   const server=createServer((req,res)=>{
     res.setHeader("Content-Type","application/json");
-    res.end(req.url==="/"?"FutureSpeak.AI":JSON.stringify(req.url==="/api/site"?{setupRequired:true,launch:{state:"closed"}}:{status:"ok"}));
+    res.end(req.url==="/"?"Community":JSON.stringify(req.url==="/api/site"?{name:"Community",setupRequired:true,launch:{state:"closed"}}:{status:"ok"}));
   });
   await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
   const interfaces=t.mock.method(os,"networkInterfaces",()=>{

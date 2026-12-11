@@ -41,6 +41,7 @@ try{
           assert.ok(focus.visible&&focus.text?.includes("Skip to content"),"Keyboard skip link is not first visible focus");
           await page.keyboard.press("Enter");
           assert.equal(await page.evaluate(()=>location.hash),"#main");
+          assert.equal(await page.evaluate(()=>document.activeElement?.id),"main","Skip link must move keyboard focus to main content");
         }
         console.log(JSON.stringify({path,width,axeViolations:violations.length,horizontalOverflow:layout.scroll>layout.width+2}));
       }finally{await page.close();}

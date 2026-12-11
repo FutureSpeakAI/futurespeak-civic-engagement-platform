@@ -347,7 +347,7 @@ export function PrivateParticipationToolsView({
 
           {editing.type === 'meeting-notes-follow-up' && (
             <div className="mt-5 grid gap-4 rounded-md border border-border p-4">
-              <p className="kicker">Publish elsewhere on FutureSpeak.AI</p>
+              <p className="kicker">Publish elsewhere in this community</p>
               <div className="flex flex-wrap items-center gap-2">
                 {editing.reportId ? <>
                   <Link className="btn btn-outline btn-sm" href={`/account/contributions?resume=${encodeURIComponent(editing.reportId)}`}>Open your article draft</Link>

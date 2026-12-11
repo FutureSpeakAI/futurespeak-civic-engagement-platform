@@ -28,7 +28,7 @@ jobs:
         run: |
           node --version
           node scripts/source-manifest.mjs . --check
-          node --test scripts/check-source-manifest.test.mjs scripts/check-selfhost.test.mjs
+          node --test scripts/check-source-manifest.test.mjs scripts/check-selfhost.test.mjs scripts/init-installation.test.mjs
       - name: Install pinned package manager
         run: npm install --global pnpm@10.26.1 --ignore-scripts
       - name: Install frozen workspace

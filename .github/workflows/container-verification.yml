@@ -15,6 +15,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
       - name: Build and exercise isolated container stack
         shell: bash
         run: |
@@ -31,14 +34,11 @@ jobs:
           git archive HEAD | tar --same-permissions -x -C "$fixture"
           cd "$fixture"
           export FCEP_IMAGE_TAG="$project"
-          password="$(openssl rand -hex 32)"
-          {
-            printf 'POSTGRES_PASSWORD=%s\n' "$password"
-            printf 'DATABASE_URL=postgresql://futurespeak:%s@db:5432/futurespeak\n' "$password"
-            printf 'BETTER_AUTH_SECRET=%s\n' "$(openssl rand -hex 32)"
-            printf 'OWNER_SETUP_SECRET=%s\n' "$(openssl rand -hex 32)"
-            printf 'APP_URL=http://127.0.0.1:3000\nPORT=3000\nBASE_PATH=/\nMEDIA_DIR=/media\nPRIVATE_CONFIG_DIR=/private\nBACKUP_DIR=/backups\nWORKER_IN_WEB=false\nALLOW_EXTERNAL_DELIVERY=false\nALLOW_PAYMENTS=false\nREQUIRE_EMAIL_VERIFICATION=false\n'
-          } >.env
+          # Exercise the documented first-run initializer, not a parallel hand-built environment.
+          node scripts/init-installation.mjs --origin http://127.0.0.1:3000
+          test "$(stat -c %a .env)" = 600
+          test "$(grep -c "^ALLOW_EXTERNAL_DELIVERY=false$" .env)" = 1
+          test "$(grep -c "^ALLOW_PAYMENTS=false$" .env)" = 1
           printf 'networks:\n  default:\n    internal: true\n' >"$RUNNER_TEMP/$project-network.yml"
           dc(){ docker compose -p "$project" --env-file "$fixture/.env" -f "$fixture/compose.yaml" -f "$RUNNER_TEMP/$project-network.yml" "$@"; }
           dc config --quiet
@@ -64,7 +64,7 @@ jobs:
             if dc exec -T web node -e 'fetch("http://127.0.0.1:3000/api/healthz").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' >/dev/null 2>&1; then break; fi
             sleep 1
           done
-          dc exec -T web node --input-type=module -e 'import assert from "node:assert/strict";assert.notEqual(process.getuid(),0);const base="http://127.0.0.1:3000";const s=await(await fetch(base+"/api/site")).json();assert.equal(s.prelaunch.closed,true);assert.equal(s.setupRequired,true);assert.deepEqual(s.providers,[]);assert.equal((await fetch(base+"/api/records?kind=article")).status,403);console.log("Container web: non-root, closed state, no providers")'
+          dc exec -T web node --input-type=module -e 'import assert from "node:assert/strict";assert.notEqual(process.getuid(),0);const base="http://127.0.0.1:3000";const s=await(await fetch(base+"/api/site")).json();assert.equal(s.name,"Community");assert.equal(s.logo,"");assert.equal(s.prelaunch.closed,true);assert.equal(s.setupRequired,true);assert.deepEqual(s.providers,[]);assert.equal((await fetch(base+"/api/records?kind=article")).status,403);console.log("Container web: non-root, closed state, no providers")'
           test "$(dc exec -T db psql -XAt -U futurespeak -d futurespeak -c "SELECT count(*) FROM platform_migrations WHERE id IN ('031-portable-evidence-review','032-restricted-evidence-ledger')")" = 2
           test "$(dc exec -T db psql -XAt -U futurespeak -d futurespeak -c "SELECT count(*) FROM \"user\"")" = 0
           dc exec -T web node --input-type=module -e 'import assert from "node:assert/strict";import {randomUUID,randomBytes} from "node:crypto";const base="http://127.0.0.1:3000";const r=await fetch(base+"/api/auth/sign-up/email",{method:"POST",headers:{"content-type":"application/json",origin:base},body:JSON.stringify({name:"Synthetic container account",email:randomUUID()+"@example.invalid",password:"Synthetic-"+randomBytes(24).toString("hex")})});assert.equal(r.status,202);console.log("Container synthetic registration accepted")'

@@ -18,6 +18,36 @@ see [release status](RELEASE-STATUS.md) for features that remain gated.
 - For public service: a controlled domain, HTTPS reverse proxy, monitored contacts
   and an operator-reviewed security/privacy/retention plan.
 
+## Fast path: new Compose installation
+
+Use a fresh, verified checkout and Node.js 24 with Docker Compose installed.
+This helper is deliberately for a new Compose environment, not upgrades. It
+never connects to a database, installs packages, starts services or prints secrets.
+
+```sh
+node scripts/init-installation.mjs
+docker compose config --quiet
+docker compose up --build -d
+```
+
+For a public installation, pass your actual HTTPS origin to the initializer
+with `--origin` and follow the [hosting matrix](HOSTING-MATRIX.md) and
+[installation guide](INSTALLATION.md) before exposing traffic. The default
+origin is local evaluation only. The generated .env uses independent random
+database, authentication and one-time setup secrets, a verified source digest,
+disabled external delivery and payments, and no provider credentials. It is
+created exclusively with restrictive permissions and cannot replace an existing
+.env. Read the one-time setup value only in your local protected environment;
+never share the file. The manifest check runs before generating .env because
+environment files are intentionally not public source. Do not weaken the
+manifest verifier to include secrets; verify clean source separately.
+
+Open http://localhost:3000 for the default local installation. Complete the
+owner MFA/setup steps below and retire the one-time setup value. For a public
+deployment, retain the installed authentication key securely for recovery.
+The blank site is named **Community**, with no configured organization logo, contacts or adopted membership policy. Choose the organization identity in owner Settings after setup. Software authorship and AGPL notices remain in the source distribution, not as mandatory installation branding.
+No community opens automatically.
+
 ## Install with Node
 
 1. Unpack the release into a dedicated checkout and create a dedicated database.

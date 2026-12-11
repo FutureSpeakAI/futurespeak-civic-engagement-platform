@@ -13,7 +13,7 @@ import {
 } from '@workspace/api-client-react';
 import { format, formatDistanceToNowStrict } from 'date-fns';
 
-export const FALLBACK_NAME = 'FutureSpeak.AI';
+export const FALLBACK_NAME = 'Community';
 
 export function errMsg(e: unknown): string {
   if (!e) return 'Something went wrong.';

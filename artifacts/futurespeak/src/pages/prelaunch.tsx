@@ -75,6 +75,7 @@ export function Landing() {
 }
 
 function NewsletterSignup() {
+  const { data: site } = useSite();
   const { run, pending } = useAct();
   const { info } = usePrelaunch();
   const [email, setEmail] = useState('');
@@ -98,7 +99,7 @@ function NewsletterSignup() {
         <input id="pl-nl" type="email" autoComplete="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} data-testid="input-landing-newsletter" /></div>
       <label className="flex items-start gap-3 text-sm" htmlFor="pl-nl-consent">
         <input id="pl-nl-consent" type="checkbox" className="mt-1 h-4 w-4" checked={consent} onChange={(e) => setConsent(e.target.checked)} data-testid="checkbox-newsletter-consent" />
-        <span>Yes, send me FutureSpeak.AI email updates.</span>
+        <span>Yes, send me email updates from {site?.name || FALLBACK_NAME}.</span>
       </label>
       <div aria-live="polite">{msg && <Notice tone={msg.ok ? 'ok' : 'bad'}><span data-testid="text-newsletter-result">{msg.text}</span></Notice>}</div>
       <button className="btn btn-ink self-start" disabled={pending} data-testid="button-landing-newsletter">{pending ? 'Recording...' : 'Get email updates'}</button>

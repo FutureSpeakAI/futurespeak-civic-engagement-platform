@@ -23,7 +23,7 @@ function hostOf(u: string) { try { return new URL(u).hostname.replace(/^www\./, 
 function IssueStatus({ s }: { s: string }) {
   const v = (s || 'open').toLowerCase();
   const tone = /resolv|closed|outcome|done/.test(v) ? 'chip-accent' : /stall|block|paused/.test(v) ? 'chip-warn' : '';
-  return <span className={`chip ${tone}`} data-testid="status-issue">{v.replace(/[_-]/g, ' ')}</span>;
+  return <span className={`chip min-w-0 max-w-full !whitespace-normal break-words ${tone}`} data-testid="status-issue">{v.replace(/[_-]/g, ' ')}</span>;
 }
 
 /** Back-link from any article/topic/initiative/event/task to its issue hub. Renders nothing without data.issueId. */
@@ -39,7 +39,7 @@ export function RelatedIssue({ record, className = '' }: { record: Pick<ContentR
     <Link href={`/issues/${i.id}`} className={`issue-tab min-h-[136px] sm:min-h-[96px] group ${className}`} data-testid={`link-related-issue-${i.id}`}>
       <span className="kicker shrink-0">Part of an issue</span>
       <span className="font-display text-lg leading-snug min-w-0 line-clamp-2 link-u" title={i.title}>{i.title}</span>
-      <span className="ml-auto flex gap-2 items-center shrink-0"><IssueStatus s={i.status === 'published' ? str(i.data, 'status') : i.status} /><ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" /></span>
+      <span className="ml-auto flex min-w-0 max-w-full gap-2 items-center"><IssueStatus s={i.status === 'published' ? str(i.data, 'status') : i.status} /><ArrowRight size={15} className="shrink-0 transition-transform group-hover:translate-x-0.5" /></span>
     </Link>
   );
 }

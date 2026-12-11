@@ -55,10 +55,11 @@ export async function checkSelfhost(input,pid){
     assert(response.ok,"Read-only smoke response failed: "+path);
     if(path==="/api/site"){
       const body=await response.json(),site=body.data||body;
+      assert.equal(site.name,"Community","Fresh installation must use the neutral site name.");
       assert.equal(site.setupRequired,true,"This smoke scope requires an inactive-owner fresh fixture.");
       assert.notEqual(site.launch?.state,"open","This smoke scope requires a closed fixture.");
     }
-    if(path==="/")assert((await response.text()).includes("FutureSpeak.AI"),"Neutral title was not found.");
+    if(path==="/")assert((await response.text()).includes("Community"),"Neutral title was not found.");
     checks.push({path,status:response.status});
   }
   return {scope:"Read-only closed/inactive-owner loopback smoke only; no user, admin, migration, restore or provider execution.",checks};
