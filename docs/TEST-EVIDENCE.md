@@ -100,6 +100,39 @@ checkpoint/key custody, human screen-reader acceptance, live provider exchanges,
 or a particular installation's production readiness. The distribution remains a
 developer preview, and ordinary restricted-evidence intake remains locked.
 
+## Verified December 11, 2026 portable preview
+
+PR [#6](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/pull/6) was
+merged as `7f66d098c97402148e1ed2330c9f380419e4c8cc`. The tested candidate
+`ce3338e194c2578a7d40cd2743a7f378bcf8c29f` and the merge have zero file differences.
+All seven PR workflows passed, including both membership jobs and every listed step.
+
+| Workflow | Exact candidate run |
+|---|---|
+| Safe source verification | [48796388771](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/48796388771) |
+| Distribution verification | [48796388810](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/48796388810) |
+| Independent runtime and upgrade | [48796388692](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/48796388692) |
+| Isolated Compose runtime | [48796388687](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/48796388687) |
+| Isolated storage conformance | [48796388664](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/48796388664) |
+| Focused operational recovery | [48796388909](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/48796388909) |
+| Portable membership lifecycle | [48796388696](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/runs/48796388696) |
+
+The candidate's distribution log reports 2,261 files including the manifest, zero
+matches in the defined credential/installation-identity screen and zero known
+dependency advisories at verification time. The independently rebuilt container
+reported the identical archive digest. The new guarded first-run initializer was
+used in the actual Compose startup, migration, non-root runtime, synthetic
+registration, worker, restart and populated recovery scenario.
+
+- Source-tree SHA-256: `eb00c1481701b30996a950af4618d538d4a5c547ef2f5d53173cd4f9c6cfe3f0`
+- Deterministic source-archive SHA-256: `0fb3a864bfc2b4abe4e3845476e3c4bcdd8213f3905c2834d08401e2920bcdb5`
+- Archive size: 1,365,041 bytes.
+
+These hashes describe that checkpoint, not future documentation revisions or
+GitHub's separately generated archive format. The screen is not an exhaustive
+secret audit; actual provider authorization, operator security and manual
+accessibility remain unverified. Restricted-evidence intake remains locked.
+
 ## Local execution limits
 
 Some managed development environments cannot create the isolated network

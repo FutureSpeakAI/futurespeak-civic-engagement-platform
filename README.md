@@ -83,6 +83,7 @@ eligibility determination. See [policy semantics](docs/MEMBERSHIP-POLICY.md),
 |---|---|
 | System, deployment, entities and lifecycle diagrams | [Architecture](docs/ARCHITECTURE.md) |
 | Hosting options and deployment contract | [Hosting matrix](docs/HOSTING-MATRIX.md) |
+| Download and source verification | [Download and verify](docs/DOWNLOAD-AND-VERIFY.md) |
 | First install and prerequisites | [Quickstart](docs/QUICKSTART.md), [Installation](docs/INSTALLATION.md) |
 | Environment and safe defaults | [Configuration](docs/CONFIGURATION.md) |
 | Workers, monitoring, backup, upgrade and recovery | [Operations](docs/OPERATIONS.md) |

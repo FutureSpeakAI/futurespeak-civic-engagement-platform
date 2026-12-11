@@ -42,3 +42,20 @@ jobs:
           set -e
           node --input-type=module -e 'import fs from "node:fs";const a=JSON.parse(fs.readFileSync(process.env.FCEP_DISTRIBUTION+"/audit.json","utf8"));if(!a.metadata?.vulnerabilities||a.error)throw Error("Advisory audit did not return a usable report");console.log(JSON.stringify({vulnerabilities:a.metadata.vulnerabilities,advisories:Object.values(a.advisories||{}).map(v=>({module:v.module_name,severity:v.severity,id:v.github_advisory_id||v.id,url:v.url}))}));if(Object.values(a.metadata.vulnerabilities).some(n=>Number(n)>0))process.exitCode=1;'
           test "$result" -eq 0
+      - name: Prepare public source download receipt
+        run: |
+          set -euo pipefail
+          cd "$FCEP_DISTRIBUTION"
+          sha256sum futurespeak-source.tar.gz > SHA256SUMS
+          printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT
+      - name: Retain verified public source archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-public-source
+          path: |
+            ${{ env.FCEP_DISTRIBUTION }}/futurespeak-source.tar.gz
+            ${{ env.FCEP_DISTRIBUTION }}/SHA256SUMS
+            ${{ env.FCEP_DISTRIBUTION }}/SOURCE-COMMIT
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
