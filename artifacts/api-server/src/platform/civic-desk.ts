@@ -66,7 +66,7 @@ export function civicOccurrenceView(row:any){
 }
 function escapeIcs(s:string){return s.replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;").replace(/\r/g,"");}
 export function civicCalendarIcs(rows:any[]){
- const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//FutureSpeak.AI//Sourced civic calendar//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+ const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Civic Engagement Platform//Sourced civic calendar//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
  for(const row of rows){
   const d=row.data,view=civicOccurrenceView(row);
   const utc=(s:string)=>new Date(s).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");

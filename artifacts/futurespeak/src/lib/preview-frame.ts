@@ -40,7 +40,7 @@ function installGateway() {
     const read = (url: string) => original(url, { method: 'GET', credentials: 'include', signal, headers: { accept: 'application/json' } });
     if (path === '/api/preview/demo-file.pdf' && method === 'GET') return original(`${BASE}${path}`, { credentials: 'include', signal });
     if (path.startsWith('/api/preview/') || path.startsWith('/api/auth/')) return deny('Account and preview controls are not available inside the read-only frame.');
-    // Public brand configuration (name, colours, modules) is not member data; read it as-is so the frame keeps the FutureSpeak.AI look.
+    // Public brand configuration (name, colours, modules) is not member data; read it as-is so the frame reflects the installation’s configured appearance.
     if (path === '/api/site' && method === 'GET') {
       const res = await original(`${BASE}${path}`, { credentials: 'include', signal });
       if (!res.ok) return res;

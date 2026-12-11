@@ -6,7 +6,7 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "a370fc8e8ecfd530ce364b798f74e5e432c440213cb42d25d9de46ce0fbc5a98",
+      "sha256": "83740c76a845d41504555552704b4630ebb772e8028b8a4d923a5863dbcc9868",
       "files": 236
     },
     "dependencies": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "0ac21eb4ed492b5216696b0d7c7ede5442ffebcb0c8569bdaecd9c1c1d61d4e0",
+  "treeContentSha256": "80629a216e2acf71c4c80dfaba4f3f0acf2db938d4a263d40c535ce5fab77741",
   "files": [
     {
       "path": ".dockerignore",
@@ -11548,8 +11548,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/civic-desk.ts",
-      "bytes": 17478,
-      "sha256": "5e4187d6bbc4ba96647781735b84c664a44ce8f345a03d05307cd1897e818fb8",
+      "bytes": 17489,
+      "sha256": "375e63a1e3f9999bacf5e7515f1a029b6e7e415f0d183d8f4e3f522459476042",
       "mode": "100644"
     },
     {
@@ -11782,8 +11782,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/newsletter.ts",
-      "bytes": 4844,
-      "sha256": "fcfdf0400123890368ef293c1498b5bd4725b548aecfe68378f76238d8ea64cd",
+      "bytes": 4848,
+      "sha256": "82165561b76800d90d8179870675c54a29bcf5ae564b6a6f948e3929916fd8e3",
       "mode": "100644"
     },
     {
@@ -11878,8 +11878,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/preview-samples.ts",
-      "bytes": 10321,
-      "sha256": "f2f459d822d874debebaf632b5aa7a44f22a0c717f7e277af9d0c87f66d1f084",
+      "bytes": 10329,
+      "sha256": "39e3381f5cab1fd2e2def3591972f8a8935ba1a081844c1856c74f97299e0998",
       "mode": "100644"
     },
     {
@@ -11890,8 +11890,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/public.ts",
-      "bytes": 6550,
-      "sha256": "4122231f86ab0099496d9b065376f7f29e0312d39d89c52bd44f75fe8e9855dd",
+      "bytes": 6561,
+      "sha256": "869ffe02a920001e0a86219520c1f7a819b8a1eb5e9db8b5af0744e9e2d4e1a8",
       "mode": "100644"
     },
     {
@@ -12352,14 +12352,14 @@
     },
     {
       "path": "artifacts/futurespeak/src/components/preview-workspace.tsx",
-      "bytes": 9700,
-      "sha256": "f14f0d5a7f574429adfcc1a39ecc3d995953f0aca41ce4653fc4b0748a37bef7",
+      "bytes": 9695,
+      "sha256": "d18904ea84a4eaf9b2b544009c9d2d52f0b66d618cddb9a94cc50d1d25baa012",
       "mode": "100644"
     },
     {
       "path": "artifacts/futurespeak/src/components/private-participation-tools-view.tsx",
       "bytes": 34125,
-      "sha256": "058225faed0d3150f99e598823299fdb345495874b63ea6e4fa0cae5871c9fb6",
+      "sha256": "8c5d59320828ce1408d70e2ba8f4864e9ccc79ae7e8e075dda020048bd095f12",
       "mode": "100644"
     },
     {
@@ -12790,8 +12790,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/lib/preview-frame.ts",
-      "bytes": 5021,
-      "sha256": "bacd30fc18aa4f46b88e51e914aaaeeeef93234ee71bb95839270b01b82b348f",
+      "bytes": 5043,
+      "sha256": "49ecaf0dd68388f5d79b7bf1651951feffbf2bc07e20808a50e6b7fb6c6a456b",
       "mode": "100644"
     },
     {

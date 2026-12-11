@@ -19,7 +19,7 @@ export const sampleRetention={accessDays:30,syntheticOnly:true,intakeAvailable:t
   unavailableReason:"Ordinary evidence intake remains closed."};
 export const sampleReasons={accepted:"Documented requirement accepted",missing:"Required source missing",participation:"Participation event not documented",residency:"Current municipal residency not documented",mismatch:"Record details do not match",redaction:"Provide only minimal redacted evidence",policy:"Policy no longer current"};
 export type SampleRecord=Record<string,any>;
-const body="This is a wholly fictional FutureSpeak.AI interface example. It describes an imaginary neighborhood meeting and contains no real applicant, voter or resident information. The source document is a designated demonstration PDF. No external action or publication occurs in this read-only workspace.";
+const body="This is a wholly fictional community platform interface example. It describes an imaginary neighborhood meeting and contains no real applicant, voter or resident information. The source document is a designated demonstration PDF. No external action or publication occurs in this read-only workspace.";
 export function sampleRecord(id:string,kind:string,title:string,status="published",data:Record<string,any>={},extra:Record<string,any>={}):SampleRecord{
   return {id,kind,title,body,status,category:"Community",authorId:sampleAuthor,authorName:"Sample member",author_id:sampleAuthor,
     parent:null,version:3,createdAt:sampleTime,updatedAt:sampleTime,demonstration:true,replyCount:0,reactions:0,
@@ -68,7 +68,7 @@ export const sampleFiles={items:[{id:"preview-file-pdf",filename:"fictional-meet
 
 /** A complete fixed one-page PDF, constructed in memory, never a stored upload. */
 export function previewDocument():Buffer{
-  const stream="BT /F1 12 Tf 40 740 Td (Wholly fictional FutureSpeak.AI preview document.) Tj 0 -20 Td (No real applicant, voter or resident information.) Tj ET\n";
+  const stream="BT /F1 12 Tf 40 740 Td (Wholly fictional community platform preview document.) Tj 0 -20 Td (No real applicant, voter or resident information.) Tj ET\n";
   const objects=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
     "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",`<< /Length ${Buffer.byteLength(stream)} >>\nstream\n${stream}endstream`];
