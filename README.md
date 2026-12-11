@@ -36,7 +36,7 @@ For a new local Compose evaluation, use the [generated-secret quickstart](docs/Q
 
 Fresh installations have **no default accounts**, inactive ownership, a closed
 community, no enabled external delivery/payments, and locked eligibility intake.
-Optional generic demonstration seeding is explicit, not automatic.
+The blank site uses a neutral **Community** identity; the operator chooses its own name, logo, colors, contacts and policy. Source-level project attribution and license notices are preserved. Optional generic demonstration seeding is explicit, not automatic.
 
 ## What you can evaluate
 

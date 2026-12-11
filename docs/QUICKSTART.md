@@ -45,6 +45,7 @@ manifest verifier to include secrets; verify clean source separately.
 Open http://localhost:3000 for the default local installation. Complete the
 owner MFA/setup steps below and retire the one-time setup value. For a public
 deployment, retain the installed authentication key securely for recovery.
+The blank site is named **Community**, with no configured organization logo, contacts or adopted membership policy. Choose the organization identity in owner Settings after setup. Software authorship and AGPL notices remain in the source distribution, not as mandatory installation branding.
 No community opens automatically.
 
 ## Install with Node

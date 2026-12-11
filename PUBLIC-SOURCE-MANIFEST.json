@@ -22,7 +22,7 @@
       "files": 16
     },
     "helpers": {
-      "sha256": "c3cfa49315566e4b0b671416f16052e1342eef8b9725b3fe6c0eb014f8793a4b",
+      "sha256": "8e0fd6fd8ce4253d55aa6e993cb5e50d98cb2e5c09056cae67966f77e08af52d",
       "files": 21
     },
     "assets": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "3f89d1bdf586f441d833a34a2e6a427bbac8fb203db9ed6d64cd70882828f887",
+  "treeContentSha256": "0ac21eb4ed492b5216696b0d7c7ede5442ffebcb0c8569bdaecd9c1c1d61d4e0",
   "files": [
     {
       "path": ".dockerignore",
@@ -52,8 +52,8 @@
     },
     {
       "path": ".github/workflows/container-verification.yml",
-      "bytes": 8103,
-      "sha256": "ee6a7646be76779a7ff9c5394737a3af126a719c796fb2c6ac439d4c7982d5cb",
+      "bytes": 8004,
+      "sha256": "a1d0f9e726274f6cecf559930e74316df446f0ae15a3ae60369645fed193fbca",
       "mode": "100644"
     },
     {
@@ -11266,8 +11266,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7555,
-      "sha256": "c90b3af9760b969b002963c36fd923fcda8ac9fd286a4ed36ed09526406069f9",
+      "bytes": 7747,
+      "sha256": "2e3d9d425406eb32c8babb6963cec14f732e15c2a2fed0977b6e32d324f9d76e",
       "mode": "100644"
     },
     {
@@ -13036,8 +13036,8 @@
     },
     {
       "path": "docs/QUICKSTART.md",
-      "bytes": 5603,
-      "sha256": "286ce9982bce9e657e328adf15471d0e7e7505e9814b8dc3823a54fcdbe146af",
+      "bytes": 5895,
+      "sha256": "272b80121faa01ecfe5d8a5d59cbce34d596bc273eb7880329bcdda27bf22c3c",
       "mode": "100644"
     },
     {
@@ -13444,14 +13444,14 @@
     },
     {
       "path": "scripts/check-selfhost.mjs",
-      "bytes": 3937,
-      "sha256": "bdc6721fbaf3edd54a11b272f70e5144a683f8f2bdbdea2072c4e8680cdc1bea",
+      "bytes": 4028,
+      "sha256": "c2cce332af12e05ed870317f62a2f446edc1ebe381ba2f3f80a3fb35ddcd229f",
       "mode": "100644"
     },
     {
       "path": "scripts/check-selfhost.test.mjs",
-      "bytes": 1341,
-      "sha256": "f28bf68352e39216d76e056acc8f105b93a18bbcd9df3188d7d08e3e10d97762",
+      "bytes": 1353,
+      "sha256": "34606805b743c2d0564f2ff32034ad7bc5e80b0ed7c52ed6eb912ac1239b28f5",
       "mode": "100644"
     },
     {
@@ -13564,8 +13564,8 @@
     },
     {
       "path": "scripts/verify-public-delta.mjs",
-      "bytes": 1032,
-      "sha256": "5e6d6537fb07a3fa5f213b0d950994aff14f54247d70e0d94185aebb006ecff0",
+      "bytes": 1730,
+      "sha256": "a06cc00efde1bfa1d8327a8802f81821a306d021bc181ae5f83018a87972877b",
       "mode": "100644"
     },
     {
