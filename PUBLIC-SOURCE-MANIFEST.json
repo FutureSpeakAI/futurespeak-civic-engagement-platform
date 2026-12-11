@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "f988458049a11eca26628db83754ae208db462be22bd0827d6a7dc0212c0e20c",
+  "treeContentSha256": "71f2d77f901cdf5fa19ddc9ccf277180175984419193322b4d328e7ca1591876",
   "files": [
     {
       "path": ".dockerignore",
@@ -11266,8 +11266,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7837,
-      "sha256": "4ef16e855dc2b1b1d9934175995c9828a16a877d2605eb6548a6c388e6d185e6",
+      "bytes": 12479,
+      "sha256": "2f3df5f9e2eab818df039d54d9ccdb5da6937914b1f8f560d9f776d056821d0a",
       "mode": "100644"
     },
     {
@@ -13128,6 +13128,12 @@
       "path": "docs/USER-GUIDE.md",
       "bytes": 4503,
       "sha256": "c432aeba7dc5db785fb6c2b1e7de2eaff47bfa0e95a8b3165b263f9de28503d7",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/civic-platform-banner.svg",
+      "bytes": 2451,
+      "sha256": "21451627a8345017cdc0400425f922b440a05c2e83924a02426dc9f965b3ec68",
       "mode": "100644"
     },
     {
