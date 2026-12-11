@@ -40,7 +40,7 @@ const DevelopmentPreview = lazy(() => import('@/pages/development-preview'));
 const PreviewFrame = lazy(() => import('@/pages/preview-frame'));
 
 function RouteFallback() {
-  return <Page narrow><div className="min-h-[60dvh]" aria-busy="true" aria-label="Loading"><Skeleton lines={5} /></div></Page>;
+  return <Page narrow><div className="min-h-[60dvh]" role="status" aria-busy="true" aria-label="Loading"><Skeleton lines={5} /></div></Page>;
 }
 import { IssuesList, IssuePage } from '@/components/issues';
 import { usePrelaunch, useGateWatch } from '@/lib/prelaunch';

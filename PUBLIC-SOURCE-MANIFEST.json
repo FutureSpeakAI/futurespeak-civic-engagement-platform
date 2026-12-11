@@ -6,7 +6,7 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "6aebce0449b3440b6187a2d1e8f6f683cd68162fd07bcc032ad4fd7c3270c9d6",
+      "sha256": "3fe959a2c88640d709420c38f5523e246d5830b5e199ace418583aa485d9cc07",
       "files": 236
     },
     "dependencies": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "3644ac4060eb0dde7cc2343eec9f982c77c4be8036abcd95467909d571cf218b",
+  "treeContentSha256": "da0bbef6cd0a95d0d81f5002b8ec9a7b79148e7682dfad7310f9dda163a20b29",
   "files": [
     {
       "path": ".dockerignore",
@@ -12124,8 +12124,8 @@
     },
     {
       "path": "artifacts/api-server/tests/integration/public-browser-a11y.mjs",
-      "bytes": 6929,
-      "sha256": "d7cea8dcb61847f7f4eb21b5f47f08848d52f79fe24c94c68d4be6596a904b20",
+      "bytes": 7066,
+      "sha256": "1ef398882200f9561d9f94d99ff9130d759caa815801a1c9a00dc9b13c50c1a0",
       "mode": "100644"
     },
     {
@@ -12256,14 +12256,14 @@
     },
     {
       "path": "artifacts/futurespeak/src/App.tsx",
-      "bytes": 11833,
-      "sha256": "adc499b0f96a1db520df1350b9a0a892cc7c98b68c33c5735c7fdeba9b8e3b06",
+      "bytes": 11847,
+      "sha256": "6778d911567d27b3b6c9d9ea84d619c4c755304ab70868fc2ec8b472c0336d09",
       "mode": "100644"
     },
     {
       "path": "artifacts/futurespeak/src/components/civic-calendar-view.tsx",
-      "bytes": 17953,
-      "sha256": "fa29387684ae220e0090149a80214f7a225bc291b58aa169d244310c261285e4",
+      "bytes": 18483,
+      "sha256": "a82dfbe4aceb10392919f9d8d2712c6d6dbc581852b57ea6d776a063e30fc707",
       "mode": "100644"
     },
     {
@@ -12304,8 +12304,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/components/issues.tsx",
-      "bytes": 16740,
-      "sha256": "5f8c00c36f737ad138d4496f53189dcfc5e061eb05d97faca11738b0fcd96349",
+      "bytes": 16809,
+      "sha256": "54d7de1ca6fd2bb9f7ad224389f62537539f51165bca4b5d3ca24187f38ca5ec",
       "mode": "100644"
     },
     {
@@ -12382,8 +12382,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/components/shell.tsx",
-      "bytes": 25035,
-      "sha256": "b6dbf9360297f80bdf8d8f3d52801ac06874edaf0e551c3e26fb6e95f466ce71",
+      "bytes": 25143,
+      "sha256": "98757e0e0a1cef7ff6b39eba323def58a8f542d4235712fdb063c52fe8131b18",
       "mode": "100644"
     },
     {

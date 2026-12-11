@@ -275,11 +275,11 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [site?.primary, site?.accent, site?.name]);
   return (
     <div className="min-h-[100dvh] flex flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-ink">Skip to content</a>
+      <a href="#main" onClick={() => document.getElementById("main")?.focus({ preventScroll: true })} className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-ink">Skip to content</a>
       <SetupBanner />
       <RestrictionBanner />
       <Header />
-      <main id="main" className="flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1">{children}</main>
       <Footer />
     </div>
   );
@@ -305,7 +305,7 @@ export function PageHead({ kicker, title, lede, children }: { kicker?: string; t
 
 export function Skeleton({ lines = 4 }: { lines?: number }) {
   return (
-    <div className="space-y-3" aria-busy="true" aria-label="Loading">
+    <div className="space-y-3" role="status" aria-busy="true" aria-label="Loading">
       <div className="skel h-8 w-2/3" />
       {Array.from({ length: lines }).map((_, i) => <div key={i} className="skel h-4" style={{ width: `${92 - i * 9}%` }} />)}
     </div>

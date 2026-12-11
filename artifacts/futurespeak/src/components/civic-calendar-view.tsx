@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { Accessibility, CalendarDays, Clock3, ExternalLink, MapPin, Radio, Video } from 'lucide-react';
 import { Link } from 'wouter';
+import { eventSchedule, isValidZone } from '@/lib/tz';
 
 export interface CivicSourceLink {
   label?: string;
@@ -138,6 +139,13 @@ function dateTimeLabel(event: CivicCalendarRecord): string {
   const time = formatWhen(event.startsAt, event.timezone, { hour: 'numeric', minute: '2-digit', timeZoneName: event.timezone ? 'short' : undefined });
   if (!date) return 'Date and time not confirmed';
   if (event.isDeadline) return `Due ${date} · ${time ?? 'Time not listed'}`;
+  // Match event details and RSVP: include each endpoint's UTC offset for DST changes.
+  // Preserve date-only, deadline and unconfirmed-time handling above.
+  if (event.timezone && isValidZone(event.timezone) && validDate(event.startsAt)) {
+    const end = validDate(event.endsAt);
+    const schedule = eventSchedule({startsAt:event.startsAt,endsAt:end ? event.endsAt : null,timezone:event.timezone});
+    return schedule.label + (end ? '' : ' · End time not listed');
+  }
   const end = formatWhen(event.endsAt, event.timezone, { hour: 'numeric', minute: '2-digit', timeZoneName: event.timezone ? 'short' : undefined });
   return `${date} · ${time ?? 'Start time not listed'}${end ? ` – ${end}` : ' · End time not listed'}`;
 }
