@@ -1,5 +1,6 @@
 import type {PoolClient} from "pg";
 import {query,assert} from "./database";
+import {PAYMENT_APPLICATION} from "./payment-application";
 export const processorId=(value:any):string|null=>typeof value==="string"?value:value?.id||null;
 export async function recordSettlement(client:PoolClient,paymentId:string,object:any,kind:"invoice"|"checkout",status:"paid"|"failed"|"pending",fallbackCreated?:number){
   const amount=kind==="invoice"?(status==="paid"?object.amount_paid:object.amount_due):object.amount_total;
@@ -19,9 +20,9 @@ export async function recordInvoice(client:PoolClient,object:any,paid:boolean,ev
   const subscription=processorId(object.parent?.subscription_details?.subscription)||processorId(object.subscription);
   if(!subscription)return; // Not an application subscription invoice.
   const metadata=object.parent?.subscription_details?.metadata||object.subscription_details?.metadata||{};
-  const [payment]=await query("SELECT * FROM payments WHERE subscription_id=$1 OR(id=$2 AND subscription_id IS NULL) FOR UPDATE",[subscription,metadata.application==="FutureSpeak.AI"?metadata.paymentId||"":""],client);
+  const [payment]=await query("SELECT * FROM payments WHERE subscription_id=$1 OR(id=$2 AND subscription_id IS NULL) FOR UPDATE",[subscription,metadata.application===PAYMENT_APPLICATION?metadata.paymentId||"":""],client);
   if(!payment){
-    assert(metadata.application!=="FutureSpeak.AI",503,"Related checkout has not arrived yet. Retry this payment notification.");
+    assert(metadata.application!==PAYMENT_APPLICATION,503,"Related checkout has not arrived yet. Retry this payment notification.");
     return; // Other software may use the same processor account.
   }
   await query("UPDATE payments SET subscription_id=coalesce(subscription_id,$2),customer_id=coalesce(customer_id,$3) WHERE id=$1",[payment.id,subscription,processorId(object.customer)],client);

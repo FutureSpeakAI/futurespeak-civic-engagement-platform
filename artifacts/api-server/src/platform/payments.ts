@@ -5,6 +5,7 @@ import { requireActor, type Actor } from "./auth";
 import { origin,defaults,privateConfig } from "./config";
 import {createHash} from "node:crypto";
 import {processorId,recordSettlement,recordInvoice} from "./payment-ledger";
+import {PAYMENT_APPLICATION} from "./payment-application";
 import {assertExternalPaymentsAllowed} from "./external-effects";
 
 /** Configuration readiness, not a claim of a verified provider connection. */
@@ -39,8 +40,8 @@ export async function checkout(who: Actor | null, value: any) {
   const requestId=String(value.requestId||`${Math.floor(Date.now()/120000)}:${amount}:${!!value.recurring}`).slice(0,100);
   const id="pay_"+createHash("sha256").update(`${who.id}:${requestId}`).digest("hex").slice(0,40);
   const session=await stripe.checkout.sessions.create({mode:value.recurring?"subscription":"payment",customer_email:who.email,
-    client_reference_id:who.id,metadata:{paymentId:id,userId:who.id,application:"FutureSpeak.AI"},
-    ...(value.recurring?{subscription_data:{metadata:{paymentId:id,application:"FutureSpeak.AI"}}}:{payment_intent_data:{metadata:{paymentId:id,application:"FutureSpeak.AI"}}}),
+    client_reference_id:who.id,metadata:{paymentId:id,userId:who.id,application:PAYMENT_APPLICATION},
+    ...(value.recurring?{subscription_data:{metadata:{paymentId:id,application:PAYMENT_APPLICATION}}}:{payment_intent_data:{metadata:{paymentId:id,application:PAYMENT_APPLICATION}}}),
     line_items:[{quantity:1,price_data:{currency:"usd",unit_amount:amount,product_data:{name:settings.supportWording||defaults.supportWording},...(value.recurring?{recurring:{interval:"month" as const}}:{})}}],
     success_url:`${origin}/support?checkout=returned`,cancel_url:`${origin}/support?checkout=cancelled`,
   },{idempotencyKey:`support:${who.id}:${requestId}`});
@@ -68,7 +69,7 @@ export async function reconcile(event: Stripe.Event) {
     else if(event.type==="charge.refunded") {
       const intent=processorId(object.payment_intent);const status=object.amount_refunded>=object.amount?"refunded":"partially_refunded";
       let entries=await query("SELECT * FROM payment_transactions WHERE payment_intent_id=$1",[intent],client);
-      if(!entries.length&&object.metadata?.application==="FutureSpeak.AI"){
+      if(!entries.length&&object.metadata?.application===PAYMENT_APPLICATION){
         const [payment]=await query("SELECT * FROM payments WHERE id=$1",[object.metadata.paymentId],client);
         assert(payment,503,"Related checkout is not available yet. Retry this notification.");
         if(!payment.recurring){

@@ -21,7 +21,16 @@ for(const f of manifest.files){
   // definitions are separate from the installed application experience.
   if(/^artifacts\/(?:api-server\/(?:src|migrations)|futurespeak\/(?:src|public))\//.test(f.path)||f.path==="artifacts/futurespeak/index.html"){
     const identity=/(?:blue[\s_-]*hive|bee[\s_-]*cave|futurespeak\.ai)/i;
-    if(identity.test(f.path)||identity.test(text))found.push({path:f.path,category:"installation-identity"});
+    // One exact, non-display payment protocol constant is retained for existing
+    // processor events and rollback. Do not exempt the file or other occurrences.
+    const compatibilityLine="export const PAYMENT_APPLICATION = \"FutureSpeak.AI\";";
+    let visibleIdentityText=text;
+    if(f.path==="artifacts/api-server/src/platform/payment-application.ts"){
+      const lines=text.split("\n");
+      if(lines.filter(line=>line===compatibilityLine).length!==1)found.push({path:f.path,category:"payment-protocol-compatibility"});
+      visibleIdentityText=lines.filter(line=>line!==compatibilityLine).join("\n");
+    }
+    if(identity.test(f.path)||identity.test(visibleIdentityText))found.push({path:f.path,category:"installation-identity"});
   }
 }
 console.log(JSON.stringify({scope:"high-confidence source credential patterns and runtime installation-identity screen; not exhaustive",findings:found}));

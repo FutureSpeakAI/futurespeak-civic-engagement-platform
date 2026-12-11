@@ -6,8 +6,8 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "83740c76a845d41504555552704b4630ebb772e8028b8a4d923a5863dbcc9868",
-      "files": 236
+      "sha256": "f06adf61c188dac97150527c3246bd46855da5f92c6196e7ff2326b3dc056927",
+      "files": 237
     },
     "dependencies": {
       "sha256": "6d8aa6e05900d04bf37c5a59f2ff17ca8260044d8e20431d7df875628ab7a896",
@@ -22,7 +22,7 @@
       "files": 16
     },
     "helpers": {
-      "sha256": "8e0fd6fd8ce4253d55aa6e993cb5e50d98cb2e5c09056cae67966f77e08af52d",
+      "sha256": "8022ad3619cd925d6e69a7275c13c81032236d69fbb32244b5819246b3ae4d04",
       "files": 21
     },
     "assets": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "80629a216e2acf71c4c80dfaba4f3f0acf2db938d4a263d40c535ce5fab77741",
+  "treeContentSha256": "eb00c1481701b30996a950af4618d538d4a5c547ef2f5d53173cd4f9c6cfe3f0",
   "files": [
     {
       "path": ".dockerignore",
@@ -11817,9 +11817,15 @@
       "mode": "100644"
     },
     {
+      "path": "artifacts/api-server/src/platform/payment-application.ts",
+      "bytes": 134,
+      "sha256": "f563d937bd560fe950dd5a4c443e11ec92feda135aec4c38591e7750854acbbb",
+      "mode": "100644"
+    },
+    {
       "path": "artifacts/api-server/src/platform/payment-ledger.ts",
-      "bytes": 3614,
-      "sha256": "446087a23c60ef04dd394ed4539402b761bfbd92743c78d2ff8af9cd7cb45760",
+      "bytes": 3679,
+      "sha256": "d5f4345fd725720652a5a53c6da744d2b1b079474ce804f140ca52f3284ee2e7",
       "mode": "100644"
     },
     {
@@ -11830,8 +11836,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/payments.ts",
-      "bytes": 10605,
-      "sha256": "248d6fc5e4ac13e519ea8ac16ab6038a6253b371222eb1fbf803eef72b9a1913",
+      "bytes": 10676,
+      "sha256": "0632bba5f4931023960b64896b229226fc1275656f59eccf3441a19793b76d76",
       "mode": "100644"
     },
     {
@@ -12156,6 +12162,12 @@
       "path": "artifacts/api-server/tests/logger-paths.test.ts",
       "bytes": 1661,
       "sha256": "cb69cd486eb0080bf5811ade62f3428fd54019f058672901973e622c049a44a0",
+      "mode": "100644"
+    },
+    {
+      "path": "artifacts/api-server/tests/payment-application.test.ts",
+      "bytes": 306,
+      "sha256": "ae0d29f83e9a457e511dd24804f151651a4467c3bbd5e2665e915a4fd591601a",
       "mode": "100644"
     },
     {
@@ -12982,8 +12994,8 @@
     },
     {
       "path": "docs/INTEGRATIONS.md",
-      "bytes": 5116,
-      "sha256": "1a22755aae151f8b17836b51e46d7650d6e8d9b26860d4c230f336aca9699e7e",
+      "bytes": 5619,
+      "sha256": "51244ad08ea5d0b5e562f0caaa7f4107efda8f51b0be7a53f7f6baa2de56b821",
       "mode": "100644"
     },
     {
@@ -13564,8 +13576,8 @@
     },
     {
       "path": "scripts/verify-public-delta.mjs",
-      "bytes": 1730,
-      "sha256": "a06cc00efde1bfa1d8327a8802f81821a306d021bc181ae5f83018a87972877b",
+      "bytes": 2365,
+      "sha256": "285f329928b7878452306d40396dd72deed3860c4fecb5d83d2b2154edd51278",
       "mode": "100644"
     },
     {

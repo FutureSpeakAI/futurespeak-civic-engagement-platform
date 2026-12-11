@@ -20,6 +20,10 @@ change APIs, pricing, permissions or availability independently of this license.
 | LinkedIn | Authorized author identity and explicit supported API version |
 | X | Authorized publishing token and provider-specific access requirements |
 
+## Compatibility identifiers
+
+The Stripe metadata application identifier is a stable internal protocol constant, not an installation name or publisher identity. Preserve it across upgrades and rollbacks so existing verified processor events remain reconcilable. Calendar event UID namespaces and webhook usernames are likewise stable protocol identifiers. These public constants are not secrets. Actual provider accounts, credentials, payee names, and operator branding are installation configuration.
+
 ## Native Postmark feedback
 
 `POST /api/mail/feedback/postmark` uses dedicated **HTTP Basic** authentication
