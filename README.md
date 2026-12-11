@@ -1,54 +1,141 @@
 # FutureSpeak Civic Engagement Platform
 
-Self-hosted publication, discussion and civic-organizing software powered by the
-FutureSpeak.AI application. Each operator runs an independent installation,
-database and storage. No central participant registry, license server, paid
-identity subscription or FutureSpeak-hosted service is required for the core.
+**Build your community. Own your infrastructure. Keep your independence.**
 
-**Developer preview.** Suitable for evaluating a self-hosted installation with
-synthetic data. The public v1.0 acceptance gates are still open. Read the
-[current release status](docs/RELEASE-STATUS.md) before inviting participants or
-describing a capability as production-ready. A source release never opens an
-installed community or enables a provider.
+Open-source, self-hosted software for independent civic journalism, community
+discussion and organizing. Created through a human–AI collaboration at
+[FutureSpeak.AI](https://futurespeak.ai/).
 
-**Original code: AGPL-3.0-only.** Commercial operation is permitted subject to the
-license. Preserve third-party notices. This is software you may keep and operate;
-it is not a promise of perpetual hosting, updates, security support or continued
-availability of optional providers. See [licensing and attribution](docs/LICENSE-AND-ATTRIBUTION.md).
+[FutureSpeak.AI](https://futurespeak.ai/) ·
+[Blue Hive: real-world implementation](https://bluehive.network/) ·
+[Quickstart](docs/QUICKSTART.md) ·
+[Download & verify](docs/DOWNLOAD-AND-VERIFY.md) ·
+[Release status](docs/RELEASE-STATUS.md)
 
-## Start here
+[![Safe source verification](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions/workflows/safe-source.yml/badge.svg?branch=main)](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions)
+[![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
 
-**Reference environment:** Linux, Node.js 24, pnpm 10.26.1 and PostgreSQL 16+.
-Native Linux and Docker Compose have separate automated installation, runtime
-and recovery checks. Check the [current commit's workflows](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions)
-and [verification scope](docs/RELEASE-VERIFICATION.md); a passing run on an older
-commit is not a passing result for the code you downloaded.
+> **Release status: developer preview.** Native Linux and Docker Compose,
+> independent storage, upgrades, recovery and representative membership
+> workflows have been tested with isolated synthetic fixtures. This is not an
+> unconditional production v1.0 certification. Read the
+> [current release status](docs/RELEASE-STATUS.md) before inviting participants.
+> Real restricted-evidence intake is locked.
 
-For a new local Compose evaluation, use the [generated-secret quickstart](docs/QUICKSTART.md#fast-path-new-compose-installation). Compare [hosting arrangements and their support boundaries](docs/HOSTING-MATRIX.md) before selecting infrastructure.
+## Why this exists
 
-1. Read the [support and storage limits](docs/STORAGE.md), especially membership evidence.
-2. Follow [quickstart](docs/QUICKSTART.md) and [installation](docs/INSTALLATION.md).
-3. Set protected [configuration](docs/CONFIGURATION.md); never commit your `.env`.
-4. Run explicit migrations; start web and a separately supervised durable worker.
-5. Register your own account, enroll an authenticator and use the one-time owner setup.
-6. Configure your own organization, contacts and policies. First registration is
-   only a member; it does not confer ownership or open the community.
+Communities deserve the ability to publish information, deliberate, organize
+and hold institutions accountable without renting their entire civic life from a
+social media company.
+
+FutureSpeak Civic Engagement Platform brings publishing, civic reference,
+discussion and organizing into one independently operated application. A local
+publication, neighborhood organization, nonprofit, advocacy organization or
+other civic group can use the software to establish its own digital home, with
+its own editorial standards, identity, data and operating policies.
+
+There is no mandatory FutureSpeak account, central participant registry, hosted
+identity subscription or license server. Each installation has its own
+PostgreSQL database and storage. The open-source license lets operators inspect,
+modify and run the application on infrastructure they control, subject to its
+terms. Infrastructure and optional third-party services can still incur costs.
+
+The software is not tied to any particular political party or locality. The
+distributed application starts with a neutral **Community** identity. It does
+not include Blue Hive's articles, artwork, membership records, adopted policies,
+accounts, database or credentials.
+
+## What you can build
+
+| Area | Capabilities |
+|---|---|
+| Independent publishing | Articles, editorial review, version history, scheduled work and public information |
+| Community discussion | Moderated discussions, reporting, restrictions and appeals |
+| Civic reference | Source-linked records, directories, meeting preparation and participation resources |
+| Organizing | Initiatives, events, tasks and community workflows |
+| Membership and identity | Local accounts, authenticator MFA, distinct staff roles and configurable human-reviewed membership policies |
+| Administration | Site identity, policies, scoped staff permissions, operational controls and separate opening decisions |
+| Infrastructure | Persistent local or S3-compatible general media, durable jobs, corresponding-source export and documented recovery |
+
+These are implemented capabilities with different release and operational
+boundaries. Some integrations require separately configured credentials and
+verification. Restricted-evidence adapters and their synthetic tests do **not**
+authorize real-world collection of private records.
+
+## Blue Hive: the project in practice
+
+[Blue Hive](https://bluehive.network/) is FutureSpeak.AI's independent local
+civic publication and a real-world implementation of this software in Bee Cave,
+Texas. It demonstrates how civic journalism and accessible public information
+can be brought together with independently controlled community infrastructure.
+
+The reusable platform and Blue Hive are separate projects. The public repository
+contains the software, not Blue Hive's private installation or political
+identity. Blue Hive's public editorial experience does not imply that its
+community membership, evidence intake, delivery or payment features are open.
+
+Visit [FutureSpeak.AI](https://futurespeak.ai/) to learn about the company and
+its wider work in applied AI, software engineering and independent technology.
+
+## Architecture at a glance
+
+```mermaid
+flowchart TD
+    R["Readers, contributors and staff"] --> W["Web application and API"]
+    W --> DB["Independent PostgreSQL database"]
+    W --> M["Persistent media storage"]
+    J["Separately supervised durable worker"] --> DB
+    J --> M
+    J -. "Optional; separately enabled" .-> P["External service providers"]
+```
+
+The core is designed for Linux and Docker Compose, not a specific hosting
+vendor. The web process and durable worker use the same release and protected
+configuration. Use a dedicated database, persistent storage and HTTPS for public
+operation. General media and restricted evidence have different storage and
+recovery requirements. See the [architecture](docs/ARCHITECTURE.md) and
+[hosting matrix](docs/HOSTING-MATRIX.md) for the supported deployment contract.
+
+## Quickstart: a new local evaluation
+
+**Reference environment:** Linux, Node.js 24, pnpm 10.26.1, PostgreSQL 16+;
+the Compose path requires Docker with Compose and Node.js 24 on the setup host.
+
+Choose a verified revision using [Download & verify](docs/DOWNLOAD-AND-VERIFY.md),
+then run the following in a fresh checkout, with no existing environment file:
+
+```sh
+git clone https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform.git
+cd futurespeak-civic-engagement-platform
+# Pin the verified revision you selected before generating credentials.
+node scripts/source-manifest.mjs . --check
+node scripts/verify-public-delta.mjs .
+node scripts/init-installation.mjs
+docker compose config --quiet
+docker compose up --build -d
+```
+
+Open [http://localhost:3000](http://localhost:3000). The initializer creates
+independent random database, authentication and one-time owner secrets in a
+protected local environment file. It refuses to overwrite an existing
+environment. Never commit or share that file.
+
+1. Register your own account and enroll an authenticator.
+2. Complete the one-time owner setup according to the
+   [Quickstart](docs/QUICKSTART.md).
+3. Configure your organization, contacts, branding and policies.
+4. Review the [owner readiness](docs/OWNER-READINESS.md),
+   [security](docs/SECURITY-PRIVACY.md) and
+   [operations](docs/OPERATIONS.md) guides before considering community opening.
 
 Fresh installations have **no default accounts**, inactive ownership, a closed
-community, no enabled external delivery/payments, and locked eligibility intake.
-The blank site uses a neutral **Community** identity; the operator chooses its own name, logo, colors, contacts and policy. Source-level project attribution and license notices are preserved. Optional generic demonstration seeding is explicit, not automatic.
+community, no enabled external delivery or payments, and locked evidence intake.
+First registration only creates a member; it does not grant ownership.
+Optional fictional demonstration data is explicit, not automatic.
 
-## What you can evaluate
-
-- Publication and editorial review, versioned articles and scheduled work.
-- Moderated discussions, reporting, restrictions and appeals.
-- Civic sources, meeting preparation, directories and organizing workflows.
-- Local accounts, authenticator MFA, distinct staff roles and scoped administration.
-- Operator-configured membership policies and synthetic local/S3 evidence review.
-- Independent media storage, durable jobs, source export and documented recovery.
-
-These capabilities have different operational gates. Provider credentials,
-real-world policies and opening a community are installation-specific decisions.
+For native Linux, public HTTPS hosting, upgrades, managed infrastructure,
+separate workers or recovery, follow the complete documentation rather than
+treating the local example as a production deployment recipe.
 
 ## Membership with or without documents
 
@@ -77,6 +164,24 @@ bounded human-review workflow, not an arbitrary rules engine or automated legal
 eligibility determination. See [policy semantics](docs/MEMBERSHIP-POLICY.md),
 [storage](docs/STORAGE.md) and [administration](docs/ADMIN-GUIDE.md).
 
+## Trust, privacy and verification
+
+The project separates software verification from an operator's decision to open
+a real community. Authorization, MFA, role separation, source integrity,
+encrypted storage primitives, backup and recovery are explicitly tested within
+their documented scopes. The deterministic source manifest and credential-pattern
+screen help prevent private installation material from entering the distribution.
+
+Review the [GitHub Actions results](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/actions)
+for the exact revision you are installing. A passing older run is not proof of
+a new release, and automated checks do not establish that no unknown security
+vulnerabilities or secrets exist.
+
+Live provider authorization, real-world membership policy review, manual
+assistive-technology testing and complete independent restricted-evidence
+recovery remain separate acceptance requirements. Ordinary restricted-evidence
+intake stays locked. Do not solicit personal evidence.
+
 ## Documentation
 
 | Topic | Guide |
@@ -102,20 +207,48 @@ eligibility determination. See [policy semantics](docs/MEMBERSHIP-POLICY.md),
 Architecture diagrams use Mermaid, rendered by GitHub. They describe implemented
 relationships and safety gates, not proof of provider approval or legal compliance.
 
-## Attribution
+## Created by humans and AI, together
 
-- Stephen C. Webster — Project Manager
-- ChatGPT (OpenAI GPT-6) — AI Senior Developer (AI-assisted contribution)
-- Replit Agent — implementation contributor
+This platform was conceived and built through collaboration between:
 
-The model designation in the requested credit is project-lead supplied attribution,
-not independently verified runtime/model provenance. See [attribution](docs/LICENSE-AND-ATTRIBUTION.md).
+- **[Stephen C. Webster](https://futurespeak.ai/about)** — Founder of
+  FutureSpeak.AI, project creator and human project lead. Stephen established
+  the civic mission, directed the architecture and editorial requirements,
+  made product decisions and supervised implementation and verification.
+- **[ChatGPT](https://chatgpt.com/) (OpenAI)** — AI development collaborator and
+  co-creator in the practical engineering sense, contributing to architecture,
+  software implementation, testing, code review, release verification and
+  technical documentation under human direction.
 
-## Release status
+**Additional implementation contribution:** Replit Agent.
 
-Passing automated checks establish their recorded synthetic scenarios. They do
-not establish OAuth approval, live email/social/payment exchange, spoken
-assistive-technology acceptance, production ingress security or legally effective
-policies. Ordinary restricted-evidence intake remains locked pending complete
-operational recovery and acceptance. See the release status for the remaining
-work; this preview is not a public v1.0 completion claim.
+The collaboration is intentionally disclosed. AI assistance is not a substitute
+for human accountability, independent review or tested evidence. These credits
+describe the creation process; they do not imply AI legal authorship,
+an endorsement by OpenAI or Replit, or a transfer of copyright.
+See [licensing and attribution](docs/LICENSE-AND-ATTRIBUTION.md) for the full
+project credits and third-party notices.
+
+## Contribute
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[development guide](docs/DEVELOPMENT.md). Use
+[GitHub Issues](https://github.com/FutureSpeakAI/futurespeak-civic-engagement-platform/issues)
+for reproducible bugs and proposals. Report security issues privately according
+to [SECURITY.md](SECURITY.md). Never submit production credentials or personal
+membership records in a public issue.
+
+## License
+
+Original application code: **GNU Affero General Public License v3.0 only
+(AGPL-3.0-only)**. Commercial operation is permitted subject to the license.
+Preserve applicable notices and offer corresponding source as required.
+Third-party components retain their respective licenses.
+
+[Full license](LICENSE) · [Notices](NOTICE.md) ·
+[Licensing and attribution](docs/LICENSE-AND-ATTRIBUTION.md)
+
+Software ownership is not a promise of perpetual hosting, support, updates,
+security maintenance or optional-provider availability.
+
+**A project of [FutureSpeak.AI](https://futurespeak.ai/).**
