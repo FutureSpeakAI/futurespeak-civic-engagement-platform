@@ -6,7 +6,7 @@ import {resolve} from "node:path";
 import {validateOrigin,makeEnvironment,writeFreshEnvironment} from "./init-installation.mjs";
 const revision="sha256:"+"a".repeat(64);
 const template=await readFile(new URL("../.env.example",import.meta.url),"utf8");
-const parse=s=>Object.fromEntries(s.split("\n").filter(x=>/^[A-Z_]+=/.test(x)).map(x=>[x.slice(0,x.indexOf("=")),x.slice(x.indexOf("=")+1)]));
+const parse=s=>Object.fromEntries(s.split("\n").filter(x=>/^[A-Z_][A-Z0-9_]*=/.test(x)).map(x=>[x.slice(0,x.indexOf("=")),x.slice(x.indexOf("=")+1)]));
 test("origin is root HTTPS or explicit local HTTP",()=>{
   assert.equal(validateOrigin("https://publication.example.invalid/"),"https://publication.example.invalid");
   assert.equal(validateOrigin("http://localhost:3000"),"http://localhost:3000");

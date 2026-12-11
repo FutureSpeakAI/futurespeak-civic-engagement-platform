@@ -22,7 +22,7 @@
       "files": 16
     },
     "helpers": {
-      "sha256": "a14270d3d0da2ffbc858f8f25ce2f44dc183be1ffb80e9670947ad7a79c3f48e",
+      "sha256": "c3cfa49315566e4b0b671416f16052e1342eef8b9725b3fe6c0eb014f8793a4b",
       "files": 21
     },
     "assets": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "da0bbef6cd0a95d0d81f5002b8ec9a7b79148e7682dfad7310f9dda163a20b29",
+  "treeContentSha256": "bb8047cb0a7445b1d7a24e0707b57c06ff8a01f52ed30e75556af01e6df99879",
   "files": [
     {
       "path": ".dockerignore",
@@ -13498,8 +13498,8 @@
     },
     {
       "path": "scripts/init-installation.test.mjs",
-      "bytes": 2928,
-      "sha256": "db69a3f087785aff0d7897c54222920ab86c00eddf5511564886cbcdd1329961",
+      "bytes": 2937,
+      "sha256": "25c4562bbf4e323f51d8e8afb7762c2499d136e79be6c4f13628aa77105ec599",
       "mode": "100644"
     },
     {
