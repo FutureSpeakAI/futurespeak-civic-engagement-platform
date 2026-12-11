@@ -6,7 +6,7 @@
   ],
   "fingerprints": {
     "application": {
-      "sha256": "3fe959a2c88640d709420c38f5523e246d5830b5e199ace418583aa485d9cc07",
+      "sha256": "a370fc8e8ecfd530ce364b798f74e5e432c440213cb42d25d9de46ce0fbc5a98",
       "files": 236
     },
     "dependencies": {
@@ -30,7 +30,7 @@
       "files": 2
     }
   },
-  "treeContentSha256": "bb8047cb0a7445b1d7a24e0707b57c06ff8a01f52ed30e75556af01e6df99879",
+  "treeContentSha256": "3f89d1bdf586f441d833a34a2e6a427bbac8fb203db9ed6d64cd70882828f887",
   "files": [
     {
       "path": ".dockerignore",
@@ -11494,8 +11494,8 @@
     },
     {
       "path": "artifacts/api-server/src/app.ts",
-      "bytes": 10764,
-      "sha256": "d27a0848917fa046a23a02fb249acdb601044b3aba62a33042bbe18bed7670da",
+      "bytes": 10754,
+      "sha256": "4abf2fd8bcd8370f3ab0a9f26ac238c3792a563b3d80e2caafbc5aa8dd6381c8",
       "mode": "100644"
     },
     {
@@ -11542,8 +11542,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/auth.ts",
-      "bytes": 10901,
-      "sha256": "dcc44497e030dcb88bb7d7ec54d089108489cc8398dfad7e744db70b724d301e",
+      "bytes": 10891,
+      "sha256": "5dd7829f50f5043105145872098a2d4d92be349705bb1aed03ae434ea0904419",
       "mode": "100644"
     },
     {
@@ -11578,8 +11578,8 @@
     },
     {
       "path": "artifacts/api-server/src/platform/config.ts",
-      "bytes": 4394,
-      "sha256": "759ede885d51733d985833aad732eee7a6b347889298bcf7334c340b75e0eb4b",
+      "bytes": 4389,
+      "sha256": "f029e4ea26b14ef6f5f50ac18b818d94cd4217385e9238f6a8d1ab5845ebe4bf",
       "mode": "100644"
     },
     {
@@ -12226,8 +12226,8 @@
     },
     {
       "path": "artifacts/futurespeak/index.html",
-      "bytes": 1007,
-      "sha256": "484bd5975abe6099a46d38b58c8573fd8912982257cf40d2b9184773f7814ee5",
+      "bytes": 992,
+      "sha256": "2270c492f58356fab53cb46792c1579336a1001c5b52ea055a775215f546e4d2",
       "mode": "100644"
     },
     {
@@ -12382,8 +12382,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/components/shell.tsx",
-      "bytes": 25143,
-      "sha256": "98757e0e0a1cef7ff6b39eba323def58a8f542d4235712fdb063c52fe8131b18",
+      "bytes": 25162,
+      "sha256": "9cad4635972aa44eae9da8b14248faae1989bb205f9353b4f2e80b9875fb80c7",
       "mode": "100644"
     },
     {
@@ -12772,8 +12772,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/lib/fs.ts",
-      "bytes": 13517,
-      "sha256": "e9cdc4bb16ff0f616aafe4b3ce3404ebe32744dc8481e8047f4c36bb6b5af83c",
+      "bytes": 13512,
+      "sha256": "731053aac895ec1cbe6b4c97a69aa6334039c4ebd18a9b18e1655b1caf22453b",
       "mode": "100644"
     },
     {
@@ -12868,8 +12868,8 @@
     },
     {
       "path": "artifacts/futurespeak/src/pages/prelaunch.tsx",
-      "bytes": 58009,
-      "sha256": "20eba0aeddf6efb6cfbd7f1fbde38d8897aab3449cb94e2d6ac13633e15de4fc",
+      "bytes": 58065,
+      "sha256": "48a7704314d7069f25d8e623cf1d695134a86adac9da876a0492f96e90bf6aec",
       "mode": "100644"
     },
     {

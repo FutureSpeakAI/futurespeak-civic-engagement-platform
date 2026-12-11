@@ -190,7 +190,7 @@ function Footer() {
         <div className="mx-auto max-w-[1320px] px-4 md:px-8 py-5 meta flex flex-wrap gap-4 justify-between">
           <span>{name}</span>
           {!gated && <span>Event times show the event’s timezone and UTC offset.</span>}
-          <span data-testid="text-powered-by">Powered by FutureSpeak.AI</span>
+          <span data-testid="text-powered-by">Independent, self-hosted community software.</span>
         </div>
       </div>
     </footer>

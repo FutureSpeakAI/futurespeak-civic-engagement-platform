@@ -138,7 +138,7 @@ if(process.env.NODE_ENV==="production"){
     try{
       let html=await readFile(resolve(publicDirectory,"index.html"),"utf8");
       const {site}=await import("./platform/routes");const cfg=await site();
-      html=html.replace("<title>FutureSpeak.AI</title>",`<title>${escape(cfg.name)}</title>`).replaceAll('content="FutureSpeak.AI"',`content="${escape(cfg.name)}"`);
+      html=html.replace("<title>Community</title>",`<title>${escape(cfg.name)}</title>`).replaceAll('content="Community"',`content="${escape(cfg.name)}"`);
       const match=req.path.match(/^\/(?:news|community|initiatives|events|issues)\/([a-zA-Z0-9_-]+)/);
       if(match){
         const {record,readable}=await import("./platform/content");

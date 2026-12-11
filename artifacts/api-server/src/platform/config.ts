@@ -24,7 +24,7 @@ export function socialConfigured(platform:string){
   return (required[platform.toUpperCase()]||[]).length>0&&(required[platform.toUpperCase()]||[]).every(key=>!!process.env[key]);
 }
 export const defaults = {
-  name: "FutureSpeak.AI",
+  name: "Community",
   tagline: "Read. Discuss. Organize.",
   timezone: "UTC",
   primary: "#183de0",
